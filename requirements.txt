@@ -1,0 +1,9 @@
+streamlit>=1.38,<2
+pandas>=2.2
+plotly>=5.23
+openpyxl>=3.1
+ddgs>=9.0
+python-dotenv>=1.0
+sqlalchemy>=2.0
+psycopg[binary]>=3.1
+pymysql>=1.1
