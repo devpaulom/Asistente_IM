@@ -1,0 +1,17 @@
+﻿vendedor_id,vendedor,equipe,cargo,base_regional,data_admissao
+1,Ana Souza,Campo,Executiva de Vendas,Sudeste,2018-03-12
+2,Bruno Lima,Campo,Executivo de Vendas,Sudeste,2019-07-01
+3,Carla Nunes,Key Account,Gerente de Contas,Sudeste,2016-11-23
+4,Diego Alves,Campo,Executivo de Vendas,Sul,2020-01-15
+5,Elisa Prado,Campo,Executiva de Vendas,Sul,2021-05-10
+6,Felipe Costa,Campo,Executivo de Vendas,Nordeste,2019-02-04
+7,Gabriela Reis,Key Account,Gerente de Contas,Nordeste,2017-09-19
+8,Henrique Melo,Campo,Executivo de Vendas,Centro-Oeste,2020-08-03
+9,Isabela Freitas,Campo,Executiva de Vendas,Centro-Oeste,2022-02-14
+10,João Batista,Campo,Executivo de Vendas,Norte,2018-06-25
+11,Karina Lopes,Campo,Executiva de Vendas,Norte,2021-10-05
+12,Lucas Martins,E-commerce,Analista de Vendas,Nacional,2020-04-20
+13,Marina Dias,E-commerce,Analista de Vendas,Nacional,2022-07-11
+14,Nelson Rocha,E-commerce,Coordenador de Vendas,Nacional,2015-12-01
+15,Olívia Campos,Key Account,Gerente de Contas,Nacional,2016-08-30
+16,Paulo Sérgio,Key Account,Gerente de Contas,Nacional,2014-03-17

@@ -62,9 +62,42 @@ def aplicar_filtros(pergunta: str, df):
     resultado = df
     descricoes: list[str] = []
 
+    def _sem_registros(descricao: str):
+        vazio = resultado.iloc[0:0].copy()
+        vazio.attrs["filtro_sem_registros"] = True
+        return vazio, [descricao]
+
     anos = re.findall(r"\b(20\d{2})\b", texto)
     meses = sorted({num for nome, num in MESES_PT.items() if _contem_termo(texto, nome)})
     ultimos = re.search(r"\bultimos\s+(\d+)\s+meses\b", texto)
+    colunas_temporais = [
+        coluna for coluna in df.columns
+        if any(p in _texto_norm(coluna) for p in COLUNAS_TEMPORAIS)
+    ]
+
+    def _tem_valor_temporal(trechos: list[str]) -> bool:
+        for coluna in colunas_temporais:
+            serie = df[coluna].astype(str)
+            if any(
+                serie.str.contains(re.escape(trecho), case=False, regex=True).any()
+                for trecho in trechos
+            ):
+                return True
+        return False
+
+    # Um ano/mês pedido que não existe deve gerar "sem registros", nunca um
+    # relatório de toda a base (isso enganaria quem está analisando).
+    if anos and not _tem_valor_temporal(anos):
+        return _sem_registros(f"ano {'/'.join(anos)} (sem registros)")
+    if meses:
+        trechos_mes = (
+            [f"-{mes:02d}" for mes in meses]
+            + [f"/{mes:02d}" for mes in meses]
+            + [nome for nome, numero in MESES_PT.items() if numero in meses]
+        )
+        if not _tem_valor_temporal(trechos_mes):
+            rotulo = ", ".join(f"{mes:02d}" for mes in meses)
+            return _sem_registros(f"mês {rotulo} (sem registros)")
 
     for coluna in df.columns:
         nome = _texto_norm(coluna)
@@ -98,7 +131,10 @@ def aplicar_filtros(pergunta: str, df):
                 aplicados.append(f"últimos {quantidade} períodos")
 
         if aplicados:
-            descricoes.append(f"{coluna}: {', '.join(aplicados)}")
+            rotulo = ", ".join(aplicados)
+            descricoes.append(
+                rotulo if rotulo.startswith(("ano ", "mês ", "últimos ")) else f"{coluna}: {rotulo}"
+            )
 
     for coluna in df.columns:
         if pd.api.types.is_numeric_dtype(df[coluna]):
@@ -117,7 +153,47 @@ def aplicar_filtros(pergunta: str, df):
             resultado = resultado[resultado[coluna].isin(valores)]
             descricoes.append(f"{coluna} = {', '.join(str(v) for v in valores)}")
 
-    return resultado, descricoes
+    # Categoria citada explicitamente mas inexistente também é "sem registros".
+    colunas_categoricas = [
+        coluna for coluna in df.columns
+        if not pd.api.types.is_numeric_dtype(df[coluna]) and coluna not in colunas_temporais
+    ]
+    valores_conhecidos: set[str] = set()
+    for coluna in colunas_categoricas:
+        valores_conhecidos.update(
+            _texto_norm(valor) for valor in df[coluna].dropna().unique()
+        )
+
+    for coluna in colunas_categoricas:
+        nome = _texto_norm(coluna)
+        if nome not in ("regiao", "canal", "produto"):
+            continue
+        valores_coluna = {_texto_norm(v) for v in df[coluna].dropna().unique()}
+        padrao = rf"\b{nome}\s+(?:de\s+|do\s+|da\s+|no\s+|na\s+)?([\wÀ-ÿ-]+)"
+        for encontrado in re.finditer(padrao, texto, flags=re.IGNORECASE):
+            valor = encontrado.group(1)
+            if len(valor) < 3 or valor in {"de", "do", "da", "por", "com", "ou", "nos"}:
+                continue
+            if _texto_norm(valor) not in valores_coluna:
+                return _sem_registros(f"{coluna} = {valor} (sem registros)")
+
+    ignorar = {
+        "dashboard", "painel", "visao", "geral", "relatorio", "tabela", "lista",
+        "med", "media", "max", "maximo", "min", "minimo", "participacao",
+        "evolucao", "tendencia", "receita", "venda", "vendas", "faturamento",
+        "cliente", "clientes", "produto", "produtos", "regiao", "regioes",
+        "canal", "canais", "ultimos", "meses", "ano", "quantos", "qual",
+        "quais", "como", "crie", "mostre", "compare", "analise",
+    }
+    for encontrado in re.finditer(r"\b(?:na|no|em)\s+([A-ZÀ-Ý][\wÀ-ÿ-]*)", pergunta):
+        valor = encontrado.group(1)
+        normalizado = _texto_norm(valor)
+        if normalizado in valores_conhecidos or normalizado in ignorar or normalizado in MESES_PT:
+            continue
+        return _sem_registros(f"valor = {valor} (sem registros)")
+
+    # A mesma condição pode aparecer em colunas como "mes" e "ano".
+    return resultado, list(dict.fromkeys(descricoes))
 
 
 def _singular(palavra: str) -> str:
@@ -161,6 +237,16 @@ def _formatar(valor) -> str:
     if isinstance(valor, numbers.Real) and not isinstance(valor, bool):
         return f"{valor:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
     return str(valor)
+
+
+def _rotulo_fonte(fonte: str) -> str:
+    """Evita 'fonte Fonte testes' quando o nome da origem já começa com 'fonte'."""
+    return fonte if fonte.strip().casefold().startswith("fonte") else f"fonte {fonte}"
+
+
+def _formatar_pct(valor: float) -> str:
+    """Percentual com uma casa decimal no padrão brasileiro."""
+    return f"{valor:.1f}%".replace(".", ",")
 
 
 def _eh_percentual(coluna: str) -> bool:
@@ -226,6 +312,96 @@ def _registros_json(tabela: pd.DataFrame) -> list[dict]:
     ]
 
 
+def _insights_resumo(
+    df: pd.DataFrame,
+    visivel: pd.DataFrame,
+    coluna_valor: str,
+    grupos: list[str],
+    metrica: str | None,
+    agregacao: str,
+    nome_metrica: str,
+    temporal: str | None,
+    eh_temporal: bool,
+) -> list[str]:
+    """Gera observações acionáveis para acompanhar gráficos e tabelas."""
+    if visivel.empty or coluna_valor not in visivel.columns:
+        return []
+
+    ordenado = visivel.sort_values(coluna_valor, ascending=False)
+    topo = ordenado.iloc[0]
+    rotulo_topo = " / ".join(str(topo[grupo]) for grupo in grupos)
+    insights: list[str] = []
+
+    if eh_temporal:
+        insights.append(
+            f"Pico em **{rotulo_topo}**, com **{_formatar(topo[coluna_valor])}**."
+        )
+        if temporal and metrica and temporal in df.columns:
+            serie = (
+                df.dropna(subset=[temporal])
+                .groupby(temporal)[metrica]
+                .agg(agregacao)
+                .sort_index()
+            )
+            if len(serie) >= 2 and float(serie.iloc[0]):
+                variacao = (float(serie.iloc[-1]) / float(serie.iloc[0]) - 1) * 100
+                direcao = "cresceu" if variacao >= 0 else "recuou"
+                insights.append(
+                    f"De **{serie.index[0]}** a **{serie.index[-1]}**, "
+                    f"{nome_metrica.lower()} {direcao} **{_formatar_pct(abs(variacao))}**."
+                )
+        if len(ordenado) > 1:
+            media = float(ordenado[coluna_valor].mean())
+            if media:
+                acima = (float(topo[coluna_valor]) / media - 1) * 100
+                if abs(acima) >= 5:
+                    insights.append(
+                        f"O pico está **{_formatar_pct(abs(acima))}** "
+                        f"{'acima' if acima >= 0 else 'abaixo'} da média dos períodos "
+                        f"(**{_formatar(media)}**)."
+                    )
+        return insights[:4]
+
+    total = float(ordenado[coluna_valor].sum())
+    if len(ordenado) > 1:
+        segundo = ordenado.iloc[1]
+        rotulo_segundo = " / ".join(str(segundo[grupo]) for grupo in grupos)
+        if float(segundo[coluna_valor]):
+            diferenca = (float(topo[coluna_valor]) / float(segundo[coluna_valor]) - 1) * 100
+            insights.append(
+                f"**{rotulo_topo}** lidera, **{_formatar_pct(abs(diferenca))}** "
+                f"{'acima' if diferenca >= 0 else 'abaixo'} de **{rotulo_segundo}**."
+            )
+
+    if total and metrica and not _eh_percentual(metrica):
+        participacao = float(topo[coluna_valor]) / total * 100
+        if participacao >= 15:
+            insights.append(
+                f"**{rotulo_topo}** concentra **{_formatar_pct(participacao)}** do total de "
+                f"{nome_metrica.lower()}."
+            )
+
+    if len(ordenado) > 2:
+        menor = ordenado.iloc[-1]
+        rotulo_menor = " / ".join(str(menor[grupo]) for grupo in grupos)
+        insights.append(
+            f"**{rotulo_menor}** tem o menor resultado: "
+            f"**{_formatar(menor[coluna_valor])}**."
+        )
+
+    media = float(ordenado[coluna_valor].mean())
+    if media and len(ordenado) > 1:
+        diferenca = (float(topo[coluna_valor]) / media - 1) * 100
+        if abs(diferenca) >= 5:
+            insights.append(
+                f"O líder está **{_formatar_pct(abs(diferenca))}** "
+                f"{'acima' if diferenca >= 0 else 'abaixo'} da média entre os grupos "
+                f"(**{_formatar(media)}**)."
+            )
+
+    return insights[:4]
+
+
 def construir_dashboard(
     pergunta: str,
     df: pd.DataFrame,
@@ -274,10 +450,11 @@ def construir_dashboard(
     dimensoes = [d for d in (citadas or sorted(categoricas, key=pontuacao, reverse=True)) if d != tempo][:2]
 
     blocos: list[dict] = []
+    insights_dashboard: list[str] = []
 
     if tempo:
         serie_resumo, coluna = _resumo_grupos(
-            df, [tempo], metrica, agregacao, limite=24, manter_ordem=True
+            df, [tempo], metrica, agregacao, limite=36, manter_ordem=True
         )
         blocos.append(
             {
@@ -288,6 +465,12 @@ def construir_dashboard(
                 "y": coluna,
                 "data": _registros_json(serie_resumo),
             }
+        )
+        insights_dashboard.extend(
+            _insights_resumo(
+                df, serie_resumo, coluna, [tempo], metrica, agregacao,
+                nome_metrica, tempo, True,
+            )
         )
 
     tem_participacao = _tem(pergunta, *PALAVRAS_PARTICIPACAO)
@@ -303,6 +486,13 @@ def construir_dashboard(
                 "data": _registros_json(agrupado),
             }
         )
+        if indice == 0:
+            insights_dashboard.extend(
+                _insights_resumo(
+                    df, agrupado, coluna, [dimensao], metrica, agregacao,
+                    nome_metrica, tempo, False,
+                )
+            )
 
     if dimensoes:
         tabela, coluna = _resumo_grupos(df, dimensoes[:2], metrica, agregacao, limite=12)
@@ -317,22 +507,20 @@ def construir_dashboard(
                 ],
             }
         )
-        primeira_linha = tabela.iloc[0]
-        rotulo_top = " / ".join(str(primeira_linha[d]) for d in dimensoes[:2])
+
+    if insights_dashboard:
         blocos.append(
             {
                 "type": "insight",
-                "text": (
-                    f"{rotulo_top} aparece no topo do painel com "
-                    f"{_formatar(primeira_linha[coluna])} em {nome_metrica.lower()}."
-                ),
+                "title": "Insights principais",
+                "text": "\n".join(f"- {item}" for item in insights_dashboard[:4]),
             }
         )
 
     descricao_dims = ", ".join(dimensoes) if dimensoes else "colunas disponíveis"
     answer = (
         f"Criei um dashboard com **{len(kpis)} indicadores** e **{len(blocos)} painéis** "
-        f"a partir de **{len(df):,} registros** da fonte *{fonte}*. "
+        f"a partir de **{len(df):,} registros** da {_rotulo_fonte(fonte)}. "
         f"Dimensões destacadas: {descricao_dims}"
         + (f"; período: {tempo}." if tempo else ".")
     )
@@ -356,7 +544,7 @@ def analisar(
     pergunta: str,
     df: pd.DataFrame | None,
     web_results: list[dict] | None = None,
-    fonte: str = "Demo (integrada)",
+    fonte: str = "Fonte testes",
     filtros: list[str] | None = None,
 ) -> dict:
     """Produz {"answer": str, "blocks": list} a partir da pergunta e dos dados."""
@@ -379,9 +567,14 @@ def analisar(
             "blocks": [],
         }
 
+    if df is not None and df.empty and getattr(df, "attrs", {}).get("filtro_sem_registros"):
+        return {
+            "answer": "Não encontrei registros com os filtros interpretados da pergunta.",
+            "blocks": [],
+        }
     if df is None or df.empty:
         df = demo_dataframe()
-        avisos.append("Não havia dados carregados; usei o dataset de demonstração.")
+        avisos.append("Não havia dados carregados; usei o dataset de testes.")
     else:
         df = df.copy()
 
@@ -404,8 +597,21 @@ def analisar(
     def pontuacao(coluna: str) -> int:
         return len(tokens_pergunta & _tokens(coluna))
 
-    numericas = df.select_dtypes(include=["number"]).columns.tolist()
-    categoricas = [coluna for coluna in df.columns if coluna not in numericas]
+    def eh_chave(coluna: str) -> bool:
+        """Chaves de dimensão não são medidas nem dimensões de análise."""
+        nome = normalizar(coluna)
+        return re.search(r"(^|_)(id|num|cod|codigo)$", nome) is not None
+
+    colunas_chave = [coluna for coluna in df.columns if eh_chave(coluna)]
+    numericas = [
+        coluna for coluna in df.select_dtypes(include=["number"]).columns
+        if coluna not in colunas_chave
+        and normalizar(coluna) not in {"ano", "mes", "data", "periodo"}
+    ]
+    categoricas = [
+        coluna for coluna in df.columns
+        if coluna not in numericas and coluna not in colunas_chave
+    ]
 
     def eh_temporal(coluna: str) -> bool:
         nome = normalizar(coluna)
@@ -419,6 +625,19 @@ def analisar(
     metrica = max(numericas, key=pontuacao, default=None) if numericas else None
     if numericas and pontuacao(metrica) == 0:
         metrica = _metrica_padrao(numericas)
+    if (
+        _tem(pergunta, *PALAVRAS_PARTICIPACAO)
+        and metrica
+        and _eh_percentual(metrica)
+    ):
+        # "participação por região" é participação da receita, não a média de
+        # uma coluna de percentual pré-calculada linha a linha.
+        receitas = [
+            coluna for coluna in numericas
+            if any(termo in normalizar(coluna) for termo in ("receita", "faturamento", "venda"))
+        ]
+        if receitas:
+            metrica = receitas[0]
 
     evolucao = _tem(pergunta, *PALAVRAS_EVOLUCAO)
     pede_tabela = _tem(pergunta, *PALAVRAS_TABELA)
@@ -429,9 +648,19 @@ def analisar(
             pontuacao, fonte, avisos,
         )
 
-    # Dimensão: em perguntas temporais, o tempo manda; senão, a coluna citada.
+    # Dimensão: em perguntas temporais, o tempo manda; se a pergunta citar uma
+    # granularidade (mês, ano, data), usa a coluna citada em vez da data diária.
     if evolucao and temporais:
-        dimensao = temporais[0]
+        citadas = [
+            coluna
+            for coluna in temporais
+            if pontuacao(coluna) > 0
+            and (
+                normalizar(coluna) in {"data", "mes", "ano", "periodo", "semana"}
+                or normalizar(coluna).startswith("data_")
+            )
+        ]
+        dimensao = max(citadas, key=pontuacao) if citadas else temporais[0]
     elif categoricas:
         dimensao = max(categoricas, key=pontuacao)
     else:
@@ -466,7 +695,17 @@ def analisar(
     # Em séries temporais, uma segunda dimensão citada vira a cor da linha.
     cor = None
     if tipo_grafico == "line":
-        candidatos = [c for c in categoricas if c != dimensao and pontuacao(c) > 0]
+        rotulos_dimensao = {
+            f"nome_{normalizar(dimensao)}",
+            f"{normalizar(dimensao)}_nome",
+        }
+        candidatos = [
+            c
+            for c in categoricas
+            if c != dimensao
+            and pontuacao(c) > 0
+            and normalizar(c) not in rotulos_dimensao
+        ]
         if candidatos:
             cor = max(candidatos, key=pontuacao)
 
@@ -502,10 +741,28 @@ def analisar(
         resumo = resumo.sort_values(coluna_valor, ascending=False)
 
     total_grupos = len(resumo)
-    limite = 60 if tipo_grafico == "line" else (12 if tipo_grafico == "pie" else 20)
-    visivel = resumo.tail(limite) if tipo_grafico == "line" else resumo.head(limite)
-    if total_grupos > limite:
-        avisos.append(f"Mostrando {limite} de {total_grupos} grupos; use uma pergunta mais específica para ver todos.")
+    truncado = False
+    if tipo_grafico == "line":
+        # Em séries com cor, cada período tem várias linhas; limite por período,
+        # não por linha, para não cortar 3 anos de histórico em 12 meses.
+        periodos = resumo[dimensao].dropna().unique().tolist()
+        limite_periodos = 60
+        visivel = resumo
+        if len(periodos) > limite_periodos:
+            selecionados = set(periodos[-limite_periodos:])
+            visivel = resumo[resumo[dimensao].isin(selecionados)]
+            truncado = True
+            avisos.append(
+                f"Mostrando os últimos {limite_periodos} de {len(periodos)} períodos."
+            )
+    else:
+        limite = 12 if tipo_grafico == "pie" else 20
+        visivel = resumo.head(limite)
+        truncado = total_grupos > limite
+        if truncado:
+            avisos.append(
+                f"Mostrando {limite} de {total_grupos} grupos; use uma pergunta mais específica para ver todos."
+            )
 
     # Blocos visuais.
     blocos: list[dict] = []
@@ -528,7 +785,7 @@ def analisar(
             }
         )
 
-    if tipo_grafico is None or total_grupos > limite:
+    if tipo_grafico is None or (tipo_grafico in ("bar", "pie") and truncado):
         blocos.append(
             {
                 "type": "table",
@@ -549,7 +806,7 @@ def analisar(
 
     primeira = visivel.loc[visivel[coluna_valor].idxmax()]
     rotulo_top = " / ".join(str(primeira[c]) for c in grupos)
-    partes = [f"Analisei **{len(df):,} registros** da fonte *{fonte}*."]
+    partes = [f"Analisei **{len(df):,} registros** da {_rotulo_fonte(fonte)}."]
 
     if metrica and agregacao == "mean":
         partes.append(
@@ -567,17 +824,24 @@ def analisar(
         f"({coluna_valor.lower()})."
     )
 
-    media_grupos = visivel[coluna_valor].mean()
-    if len(visivel) > 1 and media_grupos:
-        diferenca = (float(primeira[coluna_valor]) / float(media_grupos) - 1) * 100
-        direcao = "acima" if diferenca >= 0 else "abaixo"
+    nome_metrica = metrica.replace("_", " ").capitalize() if metrica else "Registros"
+    insights = _insights_resumo(
+        df,
+        visivel,
+        coluna_valor,
+        grupos,
+        metrica,
+        agregacao,
+        nome_metrica,
+        dimensao if tipo_grafico == "line" and dimensao in temporais else None,
+        tipo_grafico == "line",
+    )
+    if insights:
         blocos.append(
             {
                 "type": "insight",
-                "text": (
-                    f"{rotulo_top} está {abs(diferenca):.1f}% {direcao} da média "
-                    f"entre os grupos analisados ({_formatar(media_grupos)})."
-                ),
+                "title": "Insights",
+                "text": "\n".join(f"- {item}" for item in insights),
             }
         )
 

@@ -1,0 +1,14 @@
+﻿loja_id,loja,cidade_loja,uf_loja,canal,tipo,area_m2
+1,Loja Paulista,São Paulo,SP,Loja física,Flagship,2200
+2,Loja Campinas,Campinas,SP,Loja física,Padrão,900
+3,Loja Rio Centro,Rio de Janeiro,RJ,Loja física,Flagship,1800
+4,Loja Savassi,Belo Horizonte,MG,Loja física,Padrão,850
+5,Loja Batel,Curitiba,PR,Loja física,Padrão,780
+6,Loja Moinhos,Porto Alegre,RS,Loja física,Padrão,820
+7,Loja Salvador,Salvador,BA,Loja física,Padrão,760
+8,Loja Recife,Recife,PE,Loja física,Compacta,520
+9,Loja Manaus,Manaus,AM,Loja física,Compacta,480
+10,Loja Goiânia,Goiânia,GO,Loja física,Padrão,700
+11,Loja Online,São Paulo,SP,Online,E-commerce,0
+12,Marketplace,São Paulo,SP,Marketplace,Digital,0
+13,Distribuidores,Curitiba,PR,Distribuidores,Atacado,0

@@ -24,7 +24,7 @@ PERGUNTAS = [
 ]
 
 for pergunta in PERGUNTAS:
-    resposta = analisar(pergunta, df, [], "Demo (integrada)")
+    resposta = analisar(pergunta, df, [], "Fonte testes")
     print(f"\n--- {pergunta}")
     print(resposta["answer"][:320].replace("\n", " | "))
     for bloco in resposta["blocks"]:

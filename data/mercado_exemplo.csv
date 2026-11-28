@@ -1,181 +1,1621 @@
-﻿mes,regiao,canal,produto,receita_milhoes,unidades_vendidas,ticket_medio,clientes_ativos,participacao_pct
-2025-01,Norte,Online,Premium,4.09,46673,87.63,28879,11.02
-2025-01,Norte,Loja física,Premium,3.06,18850,162.33,13556,11.02
-2025-01,Norte,Distribuidores,Básico,2.72,28896,94.13,18940,11.02
-2025-01,Nordeste,Online,Premium,5.9,54649,107.96,36961,16.43
-2025-01,Nordeste,Loja física,Premium,4.71,44484,105.88,31693,16.43
-2025-01,Nordeste,Distribuidores,Básico,4.11,38002,108.15,26499,16.43
-2025-01,Centro-Oeste,Online,Premium,5.77,67343,85.68,50605,15.73
-2025-01,Centro-Oeste,Loja física,Premium,4.54,37604,120.73,22143,15.73
-2025-01,Centro-Oeste,Distribuidores,Básico,3.78,31411,120.34,18004,15.73
-2025-01,Sudeste,Online,Premium,11.46,65865,173.99,46166,33.68
-2025-01,Sudeste,Loja física,Premium,10.28,63605,161.62,43509,33.68
-2025-01,Sudeste,Distribuidores,Básico,8.43,67575,124.75,46492,33.68
-2025-01,Sul,Online,Premium,8.82,58823,149.94,45024,23.14
-2025-01,Sul,Loja física,Premium,6.78,42646,158.98,23943,23.14
-2025-01,Sul,Distribuidores,Básico,5.13,44457,115.39,25338,23.14
-2025-02,Norte,Online,Premium,3.9,40790,95.61,25269,10.7
-2025-02,Norte,Loja física,Premium,3.33,27005,123.31,17351,10.7
-2025-02,Norte,Distribuidores,Básico,2.48,21941,113.03,17205,10.7
-2025-02,Nordeste,Online,Premium,6.64,44575,148.96,26423,18.17
-2025-02,Nordeste,Loja física,Premium,5.38,52662,102.16,33959,18.17
-2025-02,Nordeste,Distribuidores,Básico,4.48,29434,152.2,20287,18.17
-2025-02,Centro-Oeste,Online,Premium,5.76,33198,173.5,24699,14.87
-2025-02,Centro-Oeste,Loja física,Premium,4.29,48545,88.37,30528,14.87
-2025-02,Centro-Oeste,Distribuidores,Básico,3.45,32197,107.15,25298,14.87
-2025-02,Sudeste,Online,Premium,13.22,111995,118.04,79948,33.83
-2025-02,Sudeste,Loja física,Premium,9.81,54189,181.03,36020,33.83
-2025-02,Sudeste,Distribuidores,Básico,7.68,69251,110.9,47806,33.83
-2025-02,Sul,Online,Premium,8.2,56018,146.38,43383,22.44
-2025-02,Sul,Loja física,Premium,6.71,62112,108.03,49651,22.44
-2025-02,Sul,Distribuidores,Básico,5.46,57747,94.55,32441,22.44
-2025-03,Norte,Online,Premium,3.89,25782,150.88,19285,10.7
-2025-03,Norte,Loja física,Premium,3.27,35671,91.67,23022,10.7
-2025-03,Norte,Distribuidores,Básico,2.86,20347,140.56,16130,10.7
-2025-03,Nordeste,Online,Premium,6.99,81081,86.21,59203,17.89
-2025-03,Nordeste,Loja física,Premium,5.44,38477,141.38,23729,17.89
-2025-03,Nordeste,Distribuidores,Básico,4.32,44669,96.71,29423,17.89
-2025-03,Centro-Oeste,Online,Premium,5.66,30569,185.15,23506,14.89
-2025-03,Centro-Oeste,Loja física,Premium,4.39,31913,137.56,18977,14.89
-2025-03,Centro-Oeste,Distribuidores,Básico,3.89,22052,176.4,13773,14.89
-2025-03,Sudeste,Online,Premium,12.97,87082,148.94,51222,33.87
-2025-03,Sudeste,Loja física,Premium,10.58,74701,141.63,55626,33.87
-2025-03,Sudeste,Distribuidores,Básico,8.16,95932,85.06,60536,33.87
-2025-03,Sul,Online,Premium,8.01,43875,182.56,33769,22.65
-2025-03,Sul,Loja física,Premium,7.31,62324,117.29,35180,22.65
-2025-03,Sul,Distribuidores,Básico,5.89,31936,184.43,18248,22.65
-2025-04,Norte,Online,Premium,4.21,45626,92.27,33770,11.24
-2025-04,Norte,Loja física,Premium,3.52,35743,98.48,23905,11.24
-2025-04,Norte,Distribuidores,Básico,2.72,24107,112.83,18516,11.24
-2025-04,Nordeste,Online,Premium,6.64,61917,107.24,42402,18.13
-2025-04,Nordeste,Loja física,Premium,5.57,52487,106.12,32958,18.13
-2025-04,Nordeste,Distribuidores,Básico,4.64,30279,153.24,19969,18.13
-2025-04,Centro-Oeste,Online,Premium,5.81,59461,97.71,36043,14.92
-2025-04,Centro-Oeste,Loja física,Premium,4.52,30796,146.77,18709,14.92
-2025-04,Centro-Oeste,Distribuidores,Básico,3.54,38290,92.45,27100,14.92
-2025-04,Sudeste,Online,Premium,12.35,68584,180.07,52460,32.12
-2025-04,Sudeste,Loja física,Premium,9.62,87462,109.99,62731,32.12
-2025-04,Sudeste,Distribuidores,Básico,7.89,79785,98.89,62541,32.12
-2025-04,Sul,Online,Premium,8.93,66329,134.63,49491,23.59
-2025-04,Sul,Loja física,Premium,7.41,70578,104.99,40528,23.59
-2025-04,Sul,Distribuidores,Básico,5.59,43172,129.48,28785,23.59
-2025-05,Norte,Online,Premium,4.45,28580,155.7,22750,11.14
-2025-05,Norte,Loja física,Premium,3.21,25219,127.28,16009,11.14
-2025-05,Norte,Distribuidores,Básico,2.9,26100,111.11,15596,11.14
-2025-05,Nordeste,Online,Premium,6.78,52436,129.3,32491,17.58
-2025-05,Nordeste,Loja física,Premium,5.25,28855,181.94,19066,17.58
-2025-05,Nordeste,Distribuidores,Básico,4.63,32427,142.78,18244,17.58
-2025-05,Centro-Oeste,Online,Premium,6.37,36867,172.78,29207,16.0
-2025-05,Centro-Oeste,Loja física,Premium,5.04,28947,174.11,17124,16.0
-2025-05,Centro-Oeste,Distribuidores,Básico,3.76,34996,107.44,22756,16.0
-2025-05,Sudeste,Online,Premium,12.2,97764,124.79,77852,32.29
-2025-05,Sudeste,Loja física,Premium,10.11,60419,167.33,40103,32.29
-2025-05,Sudeste,Distribuidores,Básico,8.3,44739,185.52,35740,32.29
-2025-05,Sul,Online,Premium,9.06,56473,160.43,33245,22.99
-2025-05,Sul,Loja física,Premium,6.95,37223,186.71,25862,22.99
-2025-05,Sul,Distribuidores,Básico,5.78,35343,163.54,19943,22.99
-2025-06,Norte,Online,Premium,4.42,32075,137.8,24478,10.66
-2025-06,Norte,Loja física,Premium,3.3,17753,185.88,10119,10.66
-2025-06,Norte,Distribuidores,Básico,2.65,17968,147.48,12915,10.66
-2025-06,Nordeste,Online,Premium,6.65,68142,97.59,52644,16.82
-2025-06,Nordeste,Loja física,Premium,5.33,36155,147.42,25483,16.82
-2025-06,Nordeste,Distribuidores,Básico,4.39,30008,146.29,20426,16.82
-2025-06,Centro-Oeste,Online,Premium,6.41,60216,106.45,43900,15.13
-2025-06,Centro-Oeste,Loja física,Premium,4.6,36346,126.56,26093,15.13
-2025-06,Centro-Oeste,Distribuidores,Básico,3.71,31387,118.2,23162,15.13
-2025-06,Sudeste,Online,Premium,12.44,93449,133.12,74723,33.08
-2025-06,Sudeste,Loja física,Premium,11.53,124393,92.69,75044,33.08
-2025-06,Sudeste,Distribuidores,Básico,8.22,44920,182.99,34598,33.08
-2025-06,Sul,Online,Premium,9.68,78190,123.8,46088,24.32
-2025-06,Sul,Loja física,Premium,7.69,48404,158.87,34024,24.32
-2025-06,Sul,Distribuidores,Básico,6.3,40996,153.67,22627,24.32
-2025-07,Norte,Online,Premium,4.66,40024,116.43,28651,11.17
-2025-07,Norte,Loja física,Premium,3.79,38244,99.1,22137,11.17
-2025-07,Norte,Distribuidores,Básico,2.66,18589,143.09,11489,11.17
-2025-07,Nordeste,Online,Premium,7.18,44777,160.35,26906,17.86
-2025-07,Nordeste,Loja física,Premium,5.77,51188,112.72,34405,17.86
-2025-07,Nordeste,Distribuidores,Básico,4.81,27669,173.84,15856,17.86
-2025-07,Centro-Oeste,Online,Premium,6.02,52783,114.05,29077,15.25
-2025-07,Centro-Oeste,Loja física,Premium,5.09,33508,151.9,20623,15.25
-2025-07,Centro-Oeste,Distribuidores,Básico,4.05,28335,142.93,18613,15.25
-2025-07,Sudeste,Online,Premium,12.51,134660,92.9,103792,33.06
-2025-07,Sudeste,Loja física,Premium,11.56,81242,142.29,61634,33.06
-2025-07,Sudeste,Distribuidores,Básico,8.8,87518,100.55,50923,33.06
-2025-07,Sul,Online,Premium,8.99,50114,179.39,37536,22.67
-2025-07,Sul,Loja física,Premium,7.85,43759,179.39,26365,22.67
-2025-07,Sul,Distribuidores,Básico,5.7,59505,95.79,44332,22.67
-2025-08,Norte,Online,Premium,4.78,37440,127.67,26401,11.27
-2025-08,Norte,Loja física,Premium,3.4,18615,182.64,14261,11.27
-2025-08,Norte,Distribuidores,Básico,3.1,18221,170.13,14036,11.27
-2025-08,Nordeste,Online,Premium,6.63,40840,162.34,25853,17.57
-2025-08,Nordeste,Loja física,Premium,6.14,36281,169.23,27791,17.57
-2025-08,Nordeste,Distribuidores,Básico,4.82,42651,113.01,31853,17.57
-2025-08,Centro-Oeste,Online,Premium,5.8,32846,176.58,25115,14.36
-2025-08,Centro-Oeste,Loja física,Premium,4.73,27702,170.74,18423,14.36
-2025-08,Centro-Oeste,Distribuidores,Básico,3.84,22787,168.51,13829,14.36
-2025-08,Sudeste,Online,Premium,12.74,121010,105.28,76486,33.42
-2025-08,Sudeste,Loja física,Premium,11.68,62620,186.52,38810,33.42
-2025-08,Sudeste,Distribuidores,Básico,9.03,71119,126.97,56560,33.42
-2025-08,Sul,Online,Premium,9.48,51628,183.62,29884,23.38
-2025-08,Sul,Loja física,Premium,8.11,78168,103.75,61802,23.38
-2025-08,Sul,Distribuidores,Básico,5.81,60282,96.38,39704,23.38
-2025-09,Norte,Online,Premium,4.74,40189,117.94,28194,10.96
-2025-09,Norte,Loja física,Premium,3.67,29254,125.45,20306,10.96
-2025-09,Norte,Distribuidores,Básico,2.81,17626,159.42,9701,10.96
-2025-09,Nordeste,Online,Premium,7.79,55037,141.54,40169,17.78
-2025-09,Nordeste,Loja física,Premium,6.06,38991,155.42,24995,17.78
-2025-09,Nordeste,Distribuidores,Básico,4.35,28111,154.74,17781,17.78
-2025-09,Centro-Oeste,Online,Premium,6.1,35049,174.04,25583,14.59
-2025-09,Centro-Oeste,Loja física,Premium,4.87,41457,117.47,27034,14.59
-2025-09,Centro-Oeste,Distribuidores,Básico,3.96,34126,116.04,19855,14.59
-2025-09,Sudeste,Online,Premium,13.84,75323,183.74,54182,34.01
-2025-09,Sudeste,Loja física,Premium,11.93,79730,149.63,49850,34.01
-2025-09,Sudeste,Distribuidores,Básico,9.04,106302,85.04,66090,34.01
-2025-09,Sul,Online,Premium,9.47,64907,145.9,46322,22.67
-2025-09,Sul,Loja física,Premium,7.62,57977,131.43,34984,22.67
-2025-09,Sul,Distribuidores,Básico,6.11,34016,179.62,25478,22.67
-2025-10,Norte,Online,Premium,4.4,46858,93.9,31810,10.95
-2025-10,Norte,Loja física,Premium,3.8,31616,120.19,23857,10.95
-2025-10,Norte,Distribuidores,Básico,3.09,19853,155.64,12034,10.95
-2025-10,Nordeste,Online,Premium,7.05,80516,87.56,49212,17.09
-2025-10,Nordeste,Loja física,Premium,5.9,33865,174.22,19242,17.09
-2025-10,Nordeste,Distribuidores,Básico,4.68,30966,151.13,18536,17.09
-2025-10,Centro-Oeste,Online,Premium,6.59,48133,136.91,29409,15.61
-2025-10,Centro-Oeste,Loja física,Premium,5.24,61229,85.58,45171,15.61
-2025-10,Centro-Oeste,Distribuidores,Básico,4.27,44391,96.19,29133,15.61
-2025-10,Sudeste,Online,Premium,13.5,72740,185.59,49426,32.11
-2025-10,Sudeste,Loja física,Premium,10.57,95079,111.17,72458,32.11
-2025-10,Sudeste,Distribuidores,Básico,9.05,53502,169.15,38355,32.11
-2025-10,Sul,Online,Premium,10.49,71109,147.52,55999,24.23
-2025-10,Sul,Loja física,Premium,8.27,55380,149.33,40417,24.23
-2025-10,Sul,Distribuidores,Básico,6.23,36176,172.21,24851,24.23
-2025-11,Norte,Online,Premium,5.62,34461,163.08,23042,11.21
-2025-11,Norte,Loja física,Premium,4.07,36679,110.96,26020,11.21
-2025-11,Norte,Distribuidores,Básico,3.53,25261,139.74,17851,11.21
-2025-11,Nordeste,Online,Premium,8.12,87180,93.14,54176,16.69
-2025-11,Nordeste,Loja física,Premium,6.49,54735,118.57,37495,16.69
-2025-11,Nordeste,Distribuidores,Básico,5.08,46486,109.28,33632,16.69
-2025-11,Centro-Oeste,Online,Premium,7.51,81861,91.74,53365,15.22
-2025-11,Centro-Oeste,Loja física,Premium,5.85,45468,128.66,27358,15.22
-2025-11,Centro-Oeste,Distribuidores,Básico,4.59,25498,180.01,17747,15.22
-2025-11,Sudeste,Online,Premium,16.7,95450,174.96,70766,34.06
-2025-11,Sudeste,Loja física,Premium,12.7,148329,85.62,94624,34.06
-2025-11,Sudeste,Distribuidores,Básico,10.78,61737,174.61,48670,34.06
-2025-11,Sul,Online,Premium,10.92,66793,163.49,45855,22.83
-2025-11,Sul,Loja física,Premium,9.0,83210,108.16,50330,22.83
-2025-11,Sul,Distribuidores,Básico,7.01,79613,88.05,50477,22.83
-2025-12,Norte,Online,Premium,5.52,43311,127.45,25608,10.9
-2025-12,Norte,Loja física,Premium,4.27,43394,98.4,30617,10.9
-2025-12,Norte,Distribuidores,Básico,3.17,25085,126.37,17336,10.9
-2025-12,Nordeste,Online,Premium,7.91,51872,152.49,30289,16.76
-2025-12,Nordeste,Loja física,Premium,6.8,75321,90.28,48565,16.76
-2025-12,Nordeste,Distribuidores,Básico,5.22,43747,119.32,32386,16.76
-2025-12,Centro-Oeste,Online,Premium,7.24,44157,163.96,33470,14.85
-2025-12,Centro-Oeste,Loja física,Premium,5.67,60576,93.6,33610,14.85
-2025-12,Centro-Oeste,Distribuidores,Básico,4.75,25001,189.99,15937,14.85
-2025-12,Sudeste,Online,Premium,16.83,100760,167.03,71835,33.82
-2025-12,Sudeste,Loja física,Premium,13.68,74062,184.71,44425,33.82
-2025-12,Sudeste,Distribuidores,Básico,9.71,96138,101.0,55909,33.82
-2025-12,Sul,Online,Premium,11.54,80016,144.22,48368,23.66
-2025-12,Sul,Loja física,Premium,9.28,56065,165.52,33187,23.66
-2025-12,Sul,Distribuidores,Básico,7.32,44762,163.53,25900,23.66
+﻿mes,ano,regiao,canal,produto,receita_milhoes,unidades_vendidas,ticket_medio,clientes_ativos,participacao_pct
+2024-01,2024,Norte,Online,Básico,3.07,43239,71.0,26754,10.94
+2024-01,2024,Norte,Online,Premium,3.82,25206,151.55,18127,10.94
+2024-01,2024,Norte,Online,Enterprise,6.16,32054,192.17,21010,10.94
+2024-01,2024,Norte,Loja física,Básico,2.22,28190,78.75,19065,10.94
+2024-01,2024,Norte,Loja física,Premium,2.96,25983,113.92,18512,10.94
+2024-01,2024,Norte,Loja física,Enterprise,4.67,22147,210.86,15443,10.94
+2024-01,2024,Norte,Distribuidores,Básico,2.02,28750,70.26,21604,10.94
+2024-01,2024,Norte,Distribuidores,Premium,2.64,21321,123.82,12555,10.94
+2024-01,2024,Norte,Distribuidores,Enterprise,3.98,17523,227.12,10043,10.94
+2024-01,2024,Nordeste,Online,Básico,4.47,43022,103.9,30155,17.38
+2024-01,2024,Nordeste,Online,Premium,6.69,44281,151.08,30290,17.38
+2024-01,2024,Nordeste,Online,Enterprise,9.94,42662,232.99,29351,17.38
+2024-01,2024,Nordeste,Loja física,Básico,4.03,42537,94.74,32558,17.38
+2024-01,2024,Nordeste,Loja física,Premium,5.16,34556,149.32,19401,17.38
+2024-01,2024,Nordeste,Loja física,Enterprise,7.07,32062,220.51,18273,17.38
+2024-01,2024,Nordeste,Distribuidores,Básico,2.93,39573,74.04,24515,17.38
+2024-01,2024,Nordeste,Distribuidores,Premium,4.17,33216,125.54,21342,17.38
+2024-01,2024,Nordeste,Distribuidores,Enterprise,5.64,25945,217.38,20345,17.38
+2024-01,2024,Centro-Oeste,Online,Básico,4.22,44717,94.37,26507,15.07
+2024-01,2024,Centro-Oeste,Online,Premium,5.7,51148,111.44,32983,15.07
+2024-01,2024,Centro-Oeste,Online,Enterprise,8.6,31899,269.6,21985,15.07
+2024-01,2024,Centro-Oeste,Loja física,Básico,3.4,32783,103.71,24390,15.07
+2024-01,2024,Centro-Oeste,Loja física,Premium,4.21,41173,102.25,25892,15.07
+2024-01,2024,Centro-Oeste,Loja física,Enterprise,6.14,29302,209.54,23023,15.07
+2024-01,2024,Centro-Oeste,Distribuidores,Básico,2.8,33902,82.59,24201,15.07
+2024-01,2024,Centro-Oeste,Distribuidores,Premium,3.46,21094,164.02,14021,15.07
+2024-01,2024,Centro-Oeste,Distribuidores,Enterprise,4.91,22887,214.53,15799,15.07
+2024-01,2024,Sudeste,Online,Básico,8.84,94666,93.38,73314,33.47
+2024-01,2024,Sudeste,Online,Premium,12.05,104464,115.35,83506,33.47
+2024-01,2024,Sudeste,Online,Enterprise,17.79,92305,192.73,51855,33.47
+2024-01,2024,Sudeste,Loja física,Básico,6.89,72450,95.1,54194,33.47
+2024-01,2024,Sudeste,Loja física,Premium,9.68,92675,104.45,59812,33.47
+2024-01,2024,Sudeste,Loja física,Enterprise,15.34,60374,254.08,47862,33.47
+2024-01,2024,Sudeste,Distribuidores,Básico,6.22,88277,70.46,64458,33.47
+2024-01,2024,Sudeste,Distribuidores,Premium,8.07,58652,137.59,36171,33.47
+2024-01,2024,Sudeste,Distribuidores,Enterprise,11.62,59400,195.62,39126,33.47
+2024-01,2024,Sul,Online,Básico,6.23,57605,108.15,44296,23.14
+2024-01,2024,Sul,Online,Premium,8.06,59686,135.04,35493,23.14
+2024-01,2024,Sul,Online,Enterprise,12.95,42899,301.87,26795,23.14
+2024-01,2024,Sul,Loja física,Básico,5.14,54472,94.36,32040,23.14
+2024-01,2024,Sul,Loja física,Premium,6.98,50667,137.76,37729,23.14
+2024-01,2024,Sul,Loja física,Enterprise,9.76,54198,180.08,34201,23.14
+2024-01,2024,Sul,Distribuidores,Básico,3.71,34621,107.16,26647,23.14
+2024-01,2024,Sul,Distribuidores,Premium,5.64,46408,121.53,26196,23.14
+2024-01,2024,Sul,Distribuidores,Enterprise,8.24,26362,312.57,15063,23.14
+2024-02,2024,Norte,Online,Básico,3.03,41638,72.77,30818,11.16
+2024-02,2024,Norte,Online,Premium,4.22,38719,108.99,25896,11.16
+2024-02,2024,Norte,Online,Enterprise,5.92,27267,217.11,20944,11.16
+2024-02,2024,Norte,Loja física,Básico,2.4,30584,78.47,20944,11.16
+2024-02,2024,Norte,Loja física,Premium,3.36,29453,114.08,18494,11.16
+2024-02,2024,Norte,Loja física,Enterprise,5.07,18709,270.98,12339,11.16
+2024-02,2024,Norte,Distribuidores,Básico,1.95,26055,74.84,15793,11.16
+2024-02,2024,Norte,Distribuidores,Premium,2.52,17849,141.18,10843,11.16
+2024-02,2024,Norte,Distribuidores,Enterprise,3.59,18900,189.94,13376,11.16
+2024-02,2024,Nordeste,Online,Básico,4.63,43588,106.22,33340,17.31
+2024-02,2024,Nordeste,Online,Premium,6.01,51517,116.66,36950,17.31
+2024-02,2024,Nordeste,Online,Enterprise,8.93,44982,198.52,35260,17.31
+2024-02,2024,Nordeste,Loja física,Básico,3.91,43977,88.91,32813,17.31
+2024-02,2024,Nordeste,Loja física,Premium,5.42,47824,113.33,27462,17.31
+2024-02,2024,Nordeste,Loja física,Enterprise,7.4,30923,239.3,20618,17.31
+2024-02,2024,Nordeste,Distribuidores,Básico,3.21,33116,96.93,26361,17.31
+2024-02,2024,Nordeste,Distribuidores,Premium,3.86,30113,128.18,19116,17.31
+2024-02,2024,Nordeste,Distribuidores,Enterprise,6.33,29467,214.81,17608,17.31
+2024-02,2024,Centro-Oeste,Online,Básico,4.14,47651,86.88,29526,15.27
+2024-02,2024,Centro-Oeste,Online,Premium,5.34,32436,164.63,21433,15.27
+2024-02,2024,Centro-Oeste,Online,Enterprise,8.54,33223,257.05,18692,15.27
+2024-02,2024,Centro-Oeste,Loja física,Básico,3.61,34899,103.44,27648,15.27
+2024-02,2024,Centro-Oeste,Loja física,Premium,4.76,29860,159.41,17664,15.27
+2024-02,2024,Centro-Oeste,Loja física,Enterprise,6.44,30678,209.92,19948,15.27
+2024-02,2024,Centro-Oeste,Distribuidores,Básico,2.48,29121,85.16,23189,15.27
+2024-02,2024,Centro-Oeste,Distribuidores,Premium,3.43,22146,154.88,14699,15.27
+2024-02,2024,Centro-Oeste,Distribuidores,Enterprise,5.1,16241,314.02,12974,15.27
+2024-02,2024,Sudeste,Online,Básico,9.38,94996,98.74,55924,32.98
+2024-02,2024,Sudeste,Online,Premium,11.99,71449,167.81,49642,32.98
+2024-02,2024,Sudeste,Online,Enterprise,18.1,63571,284.72,35872,32.98
+2024-02,2024,Sudeste,Loja física,Básico,7.54,83675,90.11,63859,32.98
+2024-02,2024,Sudeste,Loja física,Premium,9.37,56023,167.25,31934,32.98
+2024-02,2024,Sudeste,Loja física,Enterprise,13.66,51879,263.3,37290,32.98
+2024-02,2024,Sudeste,Distribuidores,Básico,5.7,76203,74.8,58872,32.98
+2024-02,2024,Sudeste,Distribuidores,Premium,7.61,53735,141.62,37874,32.98
+2024-02,2024,Sudeste,Distribuidores,Enterprise,11.36,43406,261.71,29546,32.98
+2024-02,2024,Sul,Online,Básico,6.8,86989,78.17,63419,23.28
+2024-02,2024,Sul,Online,Premium,8.12,63581,127.71,45646,23.28
+2024-02,2024,Sul,Online,Enterprise,11.9,53063,224.26,39158,23.28
+2024-02,2024,Sul,Loja física,Básico,4.74,53662,88.33,42908,23.28
+2024-02,2024,Sul,Loja física,Premium,7.32,69628,105.13,42005,23.28
+2024-02,2024,Sul,Loja física,Enterprise,9.46,30451,310.66,23453,23.28
+2024-02,2024,Sul,Distribuidores,Básico,4.32,50955,84.78,30034,23.28
+2024-02,2024,Sul,Distribuidores,Premium,5.71,38257,149.25,26891,23.28
+2024-02,2024,Sul,Distribuidores,Enterprise,8.48,31226,271.56,17235,23.28
+2024-03,2024,Norte,Online,Básico,3.23,39399,81.98,28203,11.18
+2024-03,2024,Norte,Online,Premium,4.38,40036,109.4,23175,11.18
+2024-03,2024,Norte,Online,Enterprise,5.57,21635,257.45,13372,11.18
+2024-03,2024,Norte,Loja física,Básico,2.5,25329,98.7,15220,11.18
+2024-03,2024,Norte,Loja física,Premium,3.35,28274,118.48,19003,11.18
+2024-03,2024,Norte,Loja física,Enterprise,5.06,16954,298.45,9715,11.18
+2024-03,2024,Norte,Distribuidores,Básico,1.94,23929,81.07,13182,11.18
+2024-03,2024,Norte,Distribuidores,Premium,2.74,18948,144.6,11662,11.18
+2024-03,2024,Norte,Distribuidores,Enterprise,3.95,15355,257.24,10087,11.18
+2024-03,2024,Nordeste,Online,Básico,4.51,61772,73.01,47612,17.58
+2024-03,2024,Nordeste,Online,Premium,6.95,50293,138.19,38154,17.58
+2024-03,2024,Nordeste,Online,Enterprise,9.59,47775,200.73,27798,17.58
+2024-03,2024,Nordeste,Loja física,Básico,3.8,35862,105.96,26861,17.58
+2024-03,2024,Nordeste,Loja física,Premium,5.52,33881,162.92,20413,17.58
+2024-03,2024,Nordeste,Loja física,Enterprise,7.27,37399,194.39,27863,17.58
+2024-03,2024,Nordeste,Distribuidores,Básico,3.33,38604,86.26,27222,17.58
+2024-03,2024,Nordeste,Distribuidores,Premium,3.95,23926,165.09,18330,17.58
+2024-03,2024,Nordeste,Distribuidores,Enterprise,6.52,22213,293.51,17111,17.58
+2024-03,2024,Centro-Oeste,Online,Básico,3.9,39211,99.46,24822,15.02
+2024-03,2024,Centro-Oeste,Online,Premium,6.02,38550,156.16,29529,15.02
+2024-03,2024,Centro-Oeste,Online,Enterprise,8.57,39429,217.35,29447,15.02
+2024-03,2024,Centro-Oeste,Loja física,Básico,3.17,30222,104.89,23109,15.02
+2024-03,2024,Centro-Oeste,Loja física,Premium,4.31,27424,157.16,18239,15.02
+2024-03,2024,Centro-Oeste,Loja física,Enterprise,6.33,21726,291.35,13185,15.02
+2024-03,2024,Centro-Oeste,Distribuidores,Básico,2.5,32162,77.73,20328,15.02
+2024-03,2024,Centro-Oeste,Distribuidores,Premium,3.81,22721,167.68,14082,15.02
+2024-03,2024,Centro-Oeste,Distribuidores,Enterprise,5.34,22631,235.95,17998,15.02
+2024-03,2024,Sudeste,Online,Básico,9.46,87942,107.57,50903,33.45
+2024-03,2024,Sudeste,Online,Premium,13.49,119911,112.5,94805,33.45
+2024-03,2024,Sudeste,Online,Enterprise,17.51,89712,195.18,59087,33.45
+2024-03,2024,Sudeste,Loja física,Básico,7.8,94488,82.55,66288,33.45
+2024-03,2024,Sudeste,Loja física,Premium,10.05,79158,126.96,54947,33.45
+2024-03,2024,Sudeste,Loja física,Enterprise,13.98,50066,279.23,27557,33.45
+2024-03,2024,Sudeste,Distribuidores,Básico,6.43,70242,91.54,51266,33.45
+2024-03,2024,Sudeste,Distribuidores,Premium,8.34,56757,146.94,36384,33.45
+2024-03,2024,Sudeste,Distribuidores,Enterprise,10.84,39708,272.99,25117,33.45
+2024-03,2024,Sul,Online,Básico,6.24,60046,103.92,43829,22.77
+2024-03,2024,Sul,Online,Premium,8.3,68228,121.65,44491,22.77
+2024-03,2024,Sul,Online,Enterprise,12.24,55287,221.39,32167,22.77
+2024-03,2024,Sul,Loja física,Básico,5.08,47207,107.61,33957,22.77
+2024-03,2024,Sul,Loja física,Premium,7.3,51016,143.09,31897,22.77
+2024-03,2024,Sul,Loja física,Enterprise,10.02,55648,180.06,34597,22.77
+2024-03,2024,Sul,Distribuidores,Básico,4.07,43669,93.2,31165,22.77
+2024-03,2024,Sul,Distribuidores,Premium,5.46,41695,130.95,25159,22.77
+2024-03,2024,Sul,Distribuidores,Enterprise,7.92,25867,306.17,19374,22.77
+2024-04,2024,Norte,Online,Básico,2.94,40059,73.39,27194,11.14
+2024-04,2024,Norte,Online,Premium,4.23,34262,123.46,25854,11.14
+2024-04,2024,Norte,Online,Enterprise,6.25,22794,274.19,13816,11.14
+2024-04,2024,Norte,Loja física,Básico,2.37,33389,70.98,20407,11.14
+2024-04,2024,Norte,Loja física,Premium,3.3,20692,159.48,11757,11.14
+2024-04,2024,Norte,Loja física,Enterprise,4.74,17675,268.17,10580,11.14
+2024-04,2024,Norte,Distribuidores,Básico,2.05,22833,89.78,13950,11.14
+2024-04,2024,Norte,Distribuidores,Premium,2.72,27094,100.39,19988,11.14
+2024-04,2024,Norte,Distribuidores,Enterprise,4.01,20572,194.92,13501,11.14
+2024-04,2024,Nordeste,Online,Básico,4.7,43389,108.32,29482,17.67
+2024-04,2024,Nordeste,Online,Premium,6.13,52196,117.44,39777,17.67
+2024-04,2024,Nordeste,Online,Enterprise,9.51,32546,292.2,23332,17.67
+2024-04,2024,Nordeste,Loja física,Básico,4.27,45512,93.82,35841,17.67
+2024-04,2024,Nordeste,Loja física,Premium,5.61,39260,142.89,28652,17.67
+2024-04,2024,Nordeste,Loja física,Enterprise,7.67,25887,296.28,17783,17.67
+2024-04,2024,Nordeste,Distribuidores,Básico,3.37,33784,99.75,22590,17.67
+2024-04,2024,Nordeste,Distribuidores,Premium,4.06,34609,117.31,24552,17.67
+2024-04,2024,Nordeste,Distribuidores,Enterprise,6.39,25258,252.98,17849,17.67
+2024-04,2024,Centro-Oeste,Online,Básico,4.12,56361,73.1,35024,15.02
+2024-04,2024,Centro-Oeste,Online,Premium,5.49,44860,122.38,30730,15.02
+2024-04,2024,Centro-Oeste,Online,Enterprise,7.78,36632,212.38,26502,15.02
+2024-04,2024,Centro-Oeste,Loja física,Básico,3.53,48642,72.57,31709,15.02
+2024-04,2024,Centro-Oeste,Loja física,Premium,4.59,35553,129.1,21392,15.02
+2024-04,2024,Centro-Oeste,Loja física,Enterprise,6.53,21292,306.68,14819,15.02
+2024-04,2024,Centro-Oeste,Distribuidores,Básico,2.82,27045,104.27,20051,15.02
+2024-04,2024,Centro-Oeste,Distribuidores,Premium,3.58,35653,100.41,22744,15.02
+2024-04,2024,Centro-Oeste,Distribuidores,Enterprise,5.5,18365,299.48,14478,15.02
+2024-04,2024,Sudeste,Online,Básico,9.39,93993,99.9,64529,33.14
+2024-04,2024,Sudeste,Online,Premium,12.9,111746,115.44,67590,33.14
+2024-04,2024,Sudeste,Online,Enterprise,18.21,98935,184.06,62727,33.14
+2024-04,2024,Sudeste,Loja física,Básico,7.83,90866,86.17,53725,33.14
+2024-04,2024,Sudeste,Loja física,Premium,10.1,92720,108.93,65419,33.14
+2024-04,2024,Sudeste,Loja física,Enterprise,13.61,57875,235.16,39997,33.14
+2024-04,2024,Sudeste,Distribuidores,Básico,5.63,58823,95.71,34348,33.14
+2024-04,2024,Sudeste,Distribuidores,Premium,8.07,77955,103.52,50263,33.14
+2024-04,2024,Sudeste,Distribuidores,Enterprise,11.23,49743,225.76,36825,33.14
+2024-04,2024,Sul,Online,Básico,6.38,63749,100.08,48320,23.04
+2024-04,2024,Sul,Online,Premium,8.33,78785,105.73,43713,23.04
+2024-04,2024,Sul,Online,Enterprise,12.66,39563,319.99,25221,23.04
+2024-04,2024,Sul,Loja física,Básico,5.33,52641,101.25,37529,23.04
+2024-04,2024,Sul,Loja física,Premium,7.22,43371,166.47,26015,23.04
+2024-04,2024,Sul,Loja física,Enterprise,9.29,46143,201.33,26834,23.04
+2024-04,2024,Sul,Distribuidores,Básico,4.28,46240,92.56,27951,23.04
+2024-04,2024,Sul,Distribuidores,Premium,5.73,37285,153.68,22070,23.04
+2024-04,2024,Sul,Distribuidores,Enterprise,8.19,28766,284.71,16644,23.04
+2024-05,2024,Norte,Online,Básico,3.3,30389,108.59,17535,11.07
+2024-05,2024,Norte,Online,Premium,3.87,31762,121.84,22847,11.07
+2024-05,2024,Norte,Online,Enterprise,6.52,27682,235.53,20173,11.07
+2024-05,2024,Norte,Loja física,Básico,2.34,23970,97.62,16942,11.07
+2024-05,2024,Norte,Loja física,Premium,3.14,20380,154.07,15541,11.07
+2024-05,2024,Norte,Loja física,Enterprise,4.94,25082,196.95,19964,11.07
+2024-05,2024,Norte,Distribuidores,Básico,2.1,25032,83.89,16448,11.07
+2024-05,2024,Norte,Distribuidores,Premium,2.63,19421,135.42,12338,11.07
+2024-05,2024,Norte,Distribuidores,Enterprise,4.11,13926,295.13,8026,11.07
+2024-05,2024,Nordeste,Online,Básico,5.38,56382,95.42,42691,18.0
+2024-05,2024,Nordeste,Online,Premium,6.9,52881,130.48,38785,18.0
+2024-05,2024,Nordeste,Online,Enterprise,10.41,47793,217.81,35942,18.0
+2024-05,2024,Nordeste,Loja física,Básico,4.03,45108,89.34,29721,18.0
+2024-05,2024,Nordeste,Loja física,Premium,5.54,46636,118.79,35579,18.0
+2024-05,2024,Nordeste,Loja física,Enterprise,8.16,42471,192.13,32719,18.0
+2024-05,2024,Nordeste,Distribuidores,Básico,3.08,34766,88.59,24425,18.0
+2024-05,2024,Nordeste,Distribuidores,Premium,4.19,41074,102.01,31328,18.0
+2024-05,2024,Nordeste,Distribuidores,Enterprise,5.88,28040,209.7,21014,18.0
+2024-05,2024,Centro-Oeste,Online,Básico,4.21,40015,105.21,29022,14.83
+2024-05,2024,Centro-Oeste,Online,Premium,5.56,55208,100.71,43449,14.83
+2024-05,2024,Centro-Oeste,Online,Enterprise,7.8,27776,280.81,18669,14.83
+2024-05,2024,Centro-Oeste,Loja física,Básico,3.6,36877,97.62,26237,14.83
+2024-05,2024,Centro-Oeste,Loja física,Premium,4.6,29580,155.51,16957,14.83
+2024-05,2024,Centro-Oeste,Loja física,Enterprise,6.39,23081,276.85,14461,14.83
+2024-05,2024,Centro-Oeste,Distribuidores,Básico,2.8,31485,88.93,21495,14.83
+2024-05,2024,Centro-Oeste,Distribuidores,Premium,3.64,23912,152.22,15129,14.83
+2024-05,2024,Centro-Oeste,Distribuidores,Enterprise,5.52,25329,217.93,15522,14.83
+2024-05,2024,Sudeste,Online,Básico,9.04,116344,77.7,67466,32.96
+2024-05,2024,Sudeste,Online,Premium,12.91,84186,153.35,50199,32.96
+2024-05,2024,Sudeste,Online,Enterprise,17.77,71713,247.79,52432,32.96
+2024-05,2024,Sudeste,Loja física,Básico,8.29,91108,90.99,56555,32.96
+2024-05,2024,Sudeste,Loja física,Premium,9.61,84602,113.59,51342,32.96
+2024-05,2024,Sudeste,Loja física,Enterprise,14.13,77645,181.98,53072,32.96
+2024-05,2024,Sudeste,Distribuidores,Básico,5.94,54510,108.97,37521,32.96
+2024-05,2024,Sudeste,Distribuidores,Premium,8.48,77912,108.84,59767,32.96
+2024-05,2024,Sudeste,Distribuidores,Enterprise,11.9,39380,302.18,27310,32.96
+2024-05,2024,Sul,Online,Básico,6.55,74754,87.62,44560,23.14
+2024-05,2024,Sul,Online,Premium,8.15,49134,165.87,32891,23.14
+2024-05,2024,Sul,Online,Enterprise,13.38,56670,236.1,32218,23.14
+2024-05,2024,Sul,Loja física,Básico,5.38,74577,72.14,43799,23.14
+2024-05,2024,Sul,Loja física,Premium,7.09,58464,121.27,46682,23.14
+2024-05,2024,Sul,Loja física,Enterprise,9.56,33307,287.02,23367,23.14
+2024-05,2024,Sul,Distribuidores,Básico,4.41,55801,79.03,37980,23.14
+2024-05,2024,Sul,Distribuidores,Premium,5.57,42522,130.99,32531,23.14
+2024-05,2024,Sul,Distribuidores,Enterprise,8.78,39416,222.75,27798,23.14
+2024-06,2024,Norte,Online,Básico,3.24,32530,99.6,25597,10.76
+2024-06,2024,Norte,Online,Premium,4.04,35200,114.77,25171,10.76
+2024-06,2024,Norte,Online,Enterprise,5.81,28434,204.33,16172,10.76
+2024-06,2024,Norte,Loja física,Básico,2.34,26584,88.02,18567,10.76
+2024-06,2024,Norte,Loja física,Premium,3.28,28227,116.2,20513,10.76
+2024-06,2024,Norte,Loja física,Enterprise,5.08,20857,243.56,15055,10.76
+2024-06,2024,Norte,Distribuidores,Básico,2.17,21377,101.51,15097,10.76
+2024-06,2024,Norte,Distribuidores,Premium,2.78,16811,165.36,11032,10.76
+2024-06,2024,Norte,Distribuidores,Enterprise,3.96,14630,270.67,11369,10.76
+2024-06,2024,Nordeste,Online,Básico,5.33,73153,72.86,43268,17.28
+2024-06,2024,Nordeste,Online,Premium,6.55,42970,152.43,29748,17.28
+2024-06,2024,Nordeste,Online,Enterprise,9.47,47971,197.41,34643,17.28
+2024-06,2024,Nordeste,Loja física,Básico,4.18,38807,107.71,26199,17.28
+2024-06,2024,Nordeste,Loja física,Premium,5.4,51121,105.63,28625,17.28
+2024-06,2024,Nordeste,Loja física,Enterprise,7.75,34424,225.13,21087,17.28
+2024-06,2024,Nordeste,Distribuidores,Básico,3.03,27931,108.48,21199,17.28
+2024-06,2024,Nordeste,Distribuidores,Premium,4.38,26296,166.56,21033,17.28
+2024-06,2024,Nordeste,Distribuidores,Enterprise,6.44,29577,217.73,16564,17.28
+2024-06,2024,Centro-Oeste,Online,Básico,4.55,51227,88.82,36518,15.19
+2024-06,2024,Centro-Oeste,Online,Premium,6.22,55190,112.7,38430,15.19
+2024-06,2024,Centro-Oeste,Online,Enterprise,8.64,34721,248.84,19888,15.19
+2024-06,2024,Centro-Oeste,Loja física,Básico,3.41,40921,83.33,29362,15.19
+2024-06,2024,Centro-Oeste,Loja física,Premium,4.93,40051,123.09,28973,15.19
+2024-06,2024,Centro-Oeste,Loja física,Enterprise,6.53,20907,312.33,15751,15.19
+2024-06,2024,Centro-Oeste,Distribuidores,Básico,2.82,31976,88.19,20101,15.19
+2024-06,2024,Centro-Oeste,Distribuidores,Premium,3.63,21618,167.91,14074,15.19
+2024-06,2024,Centro-Oeste,Distribuidores,Enterprise,5.42,17025,318.34,12162,15.19
+2024-06,2024,Sudeste,Online,Básico,9.81,113371,86.53,67670,33.71
+2024-06,2024,Sudeste,Online,Premium,12.7,83033,152.95,58650,33.71
+2024-06,2024,Sudeste,Online,Enterprise,19.61,94052,208.5,64642,33.71
+2024-06,2024,Sudeste,Loja física,Básico,8.32,95063,87.52,68879,33.71
+2024-06,2024,Sudeste,Loja física,Premium,9.76,58053,168.12,40765,33.71
+2024-06,2024,Sudeste,Loja física,Enterprise,14.43,71375,202.17,49085,33.71
+2024-06,2024,Sudeste,Distribuidores,Básico,6.28,85175,73.73,67975,33.71
+2024-06,2024,Sudeste,Distribuidores,Premium,8.86,66969,132.3,38799,33.71
+2024-06,2024,Sudeste,Distribuidores,Enterprise,12.69,50806,249.77,37045,33.71
+2024-06,2024,Sul,Online,Básico,6.67,82406,80.94,62519,23.06
+2024-06,2024,Sul,Online,Premium,9.56,81667,117.06,56171,23.06
+2024-06,2024,Sul,Online,Enterprise,12.63,40865,309.06,27668,23.06
+2024-06,2024,Sul,Loja física,Básico,5.65,54035,104.56,33451,23.06
+2024-06,2024,Sul,Loja física,Premium,7.43,57574,129.05,45112,23.06
+2024-06,2024,Sul,Loja física,Enterprise,10.31,34963,294.88,21701,23.06
+2024-06,2024,Sul,Distribuidores,Básico,4.12,44073,93.48,35246,23.06
+2024-06,2024,Sul,Distribuidores,Premium,5.67,51358,110.4,35162,23.06
+2024-06,2024,Sul,Distribuidores,Enterprise,8.03,31212,257.27,21406,23.06
+2024-07,2024,Norte,Online,Básico,3.19,38494,82.87,22987,11.23
+2024-07,2024,Norte,Online,Premium,4.42,31564,140.03,19203,11.23
+2024-07,2024,Norte,Online,Enterprise,6.49,34871,186.11,25671,11.23
+2024-07,2024,Norte,Loja física,Básico,2.66,25961,102.46,16784,11.23
+2024-07,2024,Norte,Loja física,Premium,3.52,22356,157.45,17777,11.23
+2024-07,2024,Norte,Loja física,Enterprise,4.97,26838,185.18,18131,11.23
+2024-07,2024,Norte,Distribuidores,Básico,2.09,19944,104.79,15327,11.23
+2024-07,2024,Norte,Distribuidores,Premium,2.72,19880,136.82,13204,11.23
+2024-07,2024,Norte,Distribuidores,Enterprise,4.12,17354,237.4,12385,11.23
+2024-07,2024,Nordeste,Online,Básico,4.84,54516,88.78,43193,17.4
+2024-07,2024,Nordeste,Online,Premium,6.66,44851,148.49,31954,17.4
+2024-07,2024,Nordeste,Online,Enterprise,10.47,34978,299.33,26752,17.4
+2024-07,2024,Nordeste,Loja física,Básico,4.02,48627,82.67,35482,17.4
+2024-07,2024,Nordeste,Loja física,Premium,5.69,35326,161.07,19746,17.4
+2024-07,2024,Nordeste,Loja física,Enterprise,7.38,27500,268.36,21456,17.4
+2024-07,2024,Nordeste,Distribuidores,Básico,3.54,35446,99.87,23340,17.4
+2024-07,2024,Nordeste,Distribuidores,Premium,4.09,28331,144.36,21762,17.4
+2024-07,2024,Nordeste,Distribuidores,Enterprise,6.28,22658,277.16,17579,17.4
+2024-07,2024,Centro-Oeste,Online,Básico,4.1,40255,101.85,25092,14.77
+2024-07,2024,Centro-Oeste,Online,Premium,5.78,52454,110.19,35815,14.77
+2024-07,2024,Centro-Oeste,Online,Enterprise,8.64,29695,290.95,17594,14.77
+2024-07,2024,Centro-Oeste,Loja física,Básico,3.3,31479,104.83,22190,14.77
+2024-07,2024,Centro-Oeste,Loja física,Premium,4.52,27577,163.9,16154,14.77
+2024-07,2024,Centro-Oeste,Loja física,Enterprise,6.8,31545,215.56,19363,14.77
+2024-07,2024,Centro-Oeste,Distribuidores,Básico,2.61,25540,102.19,19801,14.77
+2024-07,2024,Centro-Oeste,Distribuidores,Premium,3.88,34936,111.06,23072,14.77
+2024-07,2024,Centro-Oeste,Distribuidores,Enterprise,5.34,20361,262.26,14450,14.77
+2024-07,2024,Sudeste,Online,Básico,9.73,121625,80.0,92596,33.45
+2024-07,2024,Sudeste,Online,Premium,12.5,98479,126.93,66059,33.45
+2024-07,2024,Sudeste,Online,Enterprise,18.24,70134,260.07,48652,33.45
+2024-07,2024,Sudeste,Loja física,Básico,8.5,103899,81.81,82546,33.45
+2024-07,2024,Sudeste,Loja física,Premium,10.77,90344,119.21,62471,33.45
+2024-07,2024,Sudeste,Loja física,Enterprise,15.69,55197,284.25,31035,33.45
+2024-07,2024,Sudeste,Distribuidores,Básico,6.41,71325,89.87,55350,33.45
+2024-07,2024,Sudeste,Distribuidores,Premium,8.12,52077,155.92,36545,33.45
+2024-07,2024,Sudeste,Distribuidores,Enterprise,11.9,44216,269.13,31182,33.45
+2024-07,2024,Sul,Online,Básico,6.93,70113,98.84,50116,23.16
+2024-07,2024,Sul,Online,Premium,9.46,65703,143.98,50975,23.16
+2024-07,2024,Sul,Online,Enterprise,13.32,59664,223.25,39390,23.16
+2024-07,2024,Sul,Loja física,Básico,5.46,54990,99.29,31483,23.16
+2024-07,2024,Sul,Loja física,Premium,6.95,45627,152.32,27098,23.16
+2024-07,2024,Sul,Loja física,Enterprise,9.8,38353,255.52,30409,23.16
+2024-07,2024,Sul,Distribuidores,Básico,4.33,40642,106.54,30791,23.16
+2024-07,2024,Sul,Distribuidores,Premium,5.52,34996,157.73,23463,23.16
+2024-07,2024,Sul,Distribuidores,Enterprise,8.74,30718,284.52,19496,23.16
+2024-08,2024,Norte,Online,Básico,3.05,28105,108.52,16446,11.24
+2024-08,2024,Norte,Online,Premium,4.66,29086,160.21,21263,11.24
+2024-08,2024,Norte,Online,Enterprise,6.77,21463,315.42,16121,11.24
+2024-08,2024,Norte,Loja física,Básico,2.55,25091,101.63,13887,11.24
+2024-08,2024,Norte,Loja física,Premium,3.49,26471,131.84,19011,11.24
+2024-08,2024,Norte,Loja física,Enterprise,5.17,19744,261.84,14918,11.24
+2024-08,2024,Norte,Distribuidores,Básico,2.23,30001,74.33,18254,11.24
+2024-08,2024,Norte,Distribuidores,Premium,2.56,15812,161.9,10915,11.24
+2024-08,2024,Norte,Distribuidores,Enterprise,4.29,20332,210.99,11503,11.24
+2024-08,2024,Nordeste,Online,Básico,5.45,51231,106.38,32047,17.41
+2024-08,2024,Nordeste,Online,Premium,6.81,62033,109.78,48793,17.41
+2024-08,2024,Nordeste,Online,Enterprise,9.71,39000,248.97,22397,17.41
+2024-08,2024,Nordeste,Loja física,Básico,4.4,58332,75.43,38698,17.41
+2024-08,2024,Nordeste,Loja física,Premium,5.68,37363,152.02,29385,17.41
+2024-08,2024,Nordeste,Loja física,Enterprise,7.91,27859,283.92,16398,17.41
+2024-08,2024,Nordeste,Distribuidores,Básico,3.27,44213,73.96,29726,17.41
+2024-08,2024,Nordeste,Distribuidores,Premium,4.36,26168,166.61,14606,17.41
+2024-08,2024,Nordeste,Distribuidores,Enterprise,6.28,25942,242.07,20432,17.41
+2024-08,2024,Centro-Oeste,Online,Básico,4.73,63944,73.97,46130,15.2
+2024-08,2024,Centro-Oeste,Online,Premium,6.0,35618,168.45,22783,15.2
+2024-08,2024,Centro-Oeste,Online,Enterprise,8.5,41148,206.57,23888,15.2
+2024-08,2024,Centro-Oeste,Loja física,Básico,3.78,42862,88.19,30675,15.2
+2024-08,2024,Centro-Oeste,Loja física,Premium,4.88,34414,141.8,19111,15.2
+2024-08,2024,Centro-Oeste,Loja física,Enterprise,7.23,33769,214.1,19636,15.2
+2024-08,2024,Centro-Oeste,Distribuidores,Básico,2.89,39730,72.74,29451,15.2
+2024-08,2024,Centro-Oeste,Distribuidores,Premium,3.64,31619,115.12,24265,15.2
+2024-08,2024,Centro-Oeste,Distribuidores,Enterprise,5.38,26811,200.66,20782,15.2
+2024-08,2024,Sudeste,Online,Básico,9.17,87885,104.34,51515,33.4
+2024-08,2024,Sudeste,Online,Premium,12.49,106252,117.55,63073,33.4
+2024-08,2024,Sudeste,Online,Enterprise,19.75,107564,183.61,59559,33.4
+2024-08,2024,Sudeste,Loja física,Básico,8.34,104879,79.52,66172,33.4
+2024-08,2024,Sudeste,Loja física,Premium,10.07,97135,103.67,71435,33.4
+2024-08,2024,Sudeste,Loja física,Enterprise,15.47,54397,284.39,36394,33.4
+2024-08,2024,Sudeste,Distribuidores,Básico,6.66,73566,90.53,42466,33.4
+2024-08,2024,Sudeste,Distribuidores,Premium,8.5,51149,166.18,28686,33.4
+2024-08,2024,Sudeste,Distribuidores,Enterprise,12.88,42736,301.38,29075,33.4
+2024-08,2024,Sul,Online,Básico,6.76,62269,108.56,35194,22.75
+2024-08,2024,Sul,Online,Premium,9.05,70642,128.11,50969,22.75
+2024-08,2024,Sul,Online,Enterprise,13.14,42751,307.36,24298,22.75
+2024-08,2024,Sul,Loja física,Básico,5.08,53853,94.33,30503,22.75
+2024-08,2024,Sul,Loja física,Premium,7.0,48503,144.32,33325,22.75
+2024-08,2024,Sul,Loja física,Enterprise,10.24,32075,319.25,21895,22.75
+2024-08,2024,Sul,Distribuidores,Básico,4.33,45956,94.22,26415,22.75
+2024-08,2024,Sul,Distribuidores,Premium,6.0,37570,159.7,26777,22.75
+2024-08,2024,Sul,Distribuidores,Enterprise,8.79,31290,280.92,18891,22.75
+2024-09,2024,Norte,Online,Básico,3.26,41192,79.14,26145,11.05
+2024-09,2024,Norte,Online,Premium,4.35,33689,129.12,19329,11.05
+2024-09,2024,Norte,Online,Enterprise,6.28,22993,273.12,14797,11.05
+2024-09,2024,Norte,Loja física,Básico,2.48,23194,106.92,13145,11.05
+2024-09,2024,Norte,Loja física,Premium,3.69,34638,106.53,19887,11.05
+2024-09,2024,Norte,Loja física,Enterprise,5.28,17980,293.65,12389,11.05
+2024-09,2024,Norte,Distribuidores,Básico,2.13,23036,92.46,14568,11.05
+2024-09,2024,Norte,Distribuidores,Premium,2.64,21162,124.75,15159,11.05
+2024-09,2024,Norte,Distribuidores,Enterprise,4.23,14028,301.53,10244,11.05
+2024-09,2024,Nordeste,Online,Básico,5.63,59880,94.02,38198,17.56
+2024-09,2024,Nordeste,Online,Premium,7.07,61537,114.89,43948,17.56
+2024-09,2024,Nordeste,Online,Enterprise,9.68,49602,195.15,37764,17.56
+2024-09,2024,Nordeste,Loja física,Básico,4.1,40796,100.5,28293,17.56
+2024-09,2024,Nordeste,Loja física,Premium,5.86,36818,159.16,29220,17.56
+2024-09,2024,Nordeste,Loja física,Enterprise,8.52,32042,265.9,22771,17.56
+2024-09,2024,Nordeste,Distribuidores,Básico,3.1,28928,107.16,21909,17.56
+2024-09,2024,Nordeste,Distribuidores,Premium,4.31,38266,112.63,27768,17.56
+2024-09,2024,Nordeste,Distribuidores,Enterprise,6.29,27638,227.58,15243,17.56
+2024-09,2024,Centro-Oeste,Online,Básico,4.79,51699,92.65,33614,15.2
+2024-09,2024,Centro-Oeste,Online,Premium,5.68,39356,144.32,21947,15.2
+2024-09,2024,Centro-Oeste,Online,Enterprise,9.08,43213,210.12,28302,15.2
+2024-09,2024,Centro-Oeste,Loja física,Básico,3.52,41509,84.8,30318,15.2
+2024-09,2024,Centro-Oeste,Loja física,Premium,5.04,36069,139.73,20604,15.2
+2024-09,2024,Centro-Oeste,Loja física,Enterprise,6.49,32122,202.04,22628,15.2
+2024-09,2024,Centro-Oeste,Distribuidores,Básico,2.97,36721,80.88,26273,15.2
+2024-09,2024,Centro-Oeste,Distribuidores,Premium,3.85,29402,130.94,18179,15.2
+2024-09,2024,Centro-Oeste,Distribuidores,Enterprise,5.82,29704,195.93,19529,15.2
+2024-09,2024,Sudeste,Online,Básico,9.72,100061,97.14,67206,32.87
+2024-09,2024,Sudeste,Online,Premium,13.79,133649,103.18,86713,32.87
+2024-09,2024,Sudeste,Online,Enterprise,19.78,109233,181.08,68309,32.87
+2024-09,2024,Sudeste,Loja física,Básico,7.68,101735,75.49,62453,32.87
+2024-09,2024,Sudeste,Loja física,Premium,10.45,103938,100.54,76576,32.87
+2024-09,2024,Sudeste,Loja física,Enterprise,14.77,63328,233.23,45970,32.87
+2024-09,2024,Sudeste,Distribuidores,Básico,6.44,62324,103.33,46839,32.87
+2024-09,2024,Sudeste,Distribuidores,Premium,8.0,49900,160.32,27972,32.87
+2024-09,2024,Sudeste,Distribuidores,Enterprise,11.5,37221,308.96,28493,32.87
+2024-09,2024,Sul,Online,Básico,6.97,74994,92.94,54548,23.32
+2024-09,2024,Sul,Online,Premium,9.06,83842,108.06,46550,23.32
+2024-09,2024,Sul,Online,Enterprise,12.94,44286,292.19,31200,23.32
+2024-09,2024,Sul,Loja física,Básico,5.8,54312,106.79,31068,23.32
+2024-09,2024,Sul,Loja física,Premium,7.75,66222,117.03,46171,23.32
+2024-09,2024,Sul,Loja física,Enterprise,10.69,45410,235.41,28497,23.32
+2024-09,2024,Sul,Distribuidores,Básico,4.29,51488,83.32,30482,23.32
+2024-09,2024,Sul,Distribuidores,Premium,5.88,54454,107.98,36891,23.32
+2024-09,2024,Sul,Distribuidores,Enterprise,9.07,39622,228.91,28997,23.32
+2024-10,2024,Norte,Online,Básico,3.49,34015,102.6,20717,10.87
+2024-10,2024,Norte,Online,Premium,4.18,36727,113.81,25730,10.87
+2024-10,2024,Norte,Online,Enterprise,6.69,24616,271.77,14628,10.87
+2024-10,2024,Norte,Loja física,Básico,2.78,30971,89.76,22875,10.87
+2024-10,2024,Norte,Loja física,Premium,3.69,28077,131.42,21929,10.87
+2024-10,2024,Norte,Loja física,Enterprise,5.19,19297,268.94,13626,10.87
+2024-10,2024,Norte,Distribuidores,Básico,2.25,23661,95.09,13906,10.87
+2024-10,2024,Norte,Distribuidores,Premium,2.64,20160,130.95,12614,10.87
+2024-10,2024,Norte,Distribuidores,Enterprise,3.96,21079,187.86,14266,10.87
+2024-10,2024,Nordeste,Online,Básico,5.14,58356,88.08,32925,17.64
+2024-10,2024,Nordeste,Online,Premium,7.44,70608,105.37,54090,17.64
+2024-10,2024,Nordeste,Online,Enterprise,10.82,40661,266.1,27518,17.64
+2024-10,2024,Nordeste,Loja física,Básico,4.21,45676,92.17,34163,17.64
+2024-10,2024,Nordeste,Loja física,Premium,6.01,45710,131.48,34394,17.64
+2024-10,2024,Nordeste,Loja física,Enterprise,8.39,37287,225.01,24941,17.64
+2024-10,2024,Nordeste,Distribuidores,Básico,3.2,44156,72.47,25428,17.64
+2024-10,2024,Nordeste,Distribuidores,Premium,4.81,38777,124.04,28252,17.64
+2024-10,2024,Nordeste,Distribuidores,Enterprise,6.56,32131,204.16,19662,17.64
+2024-10,2024,Centro-Oeste,Online,Básico,4.52,51609,87.58,35129,14.75
+2024-10,2024,Centro-Oeste,Online,Premium,5.76,45678,126.1,28353,14.75
+2024-10,2024,Centro-Oeste,Online,Enterprise,8.71,38307,227.37,26794,14.75
+2024-10,2024,Centro-Oeste,Loja física,Básico,3.83,39941,95.89,22625,14.75
+2024-10,2024,Centro-Oeste,Loja física,Premium,4.56,30917,147.49,19200,14.75
+2024-10,2024,Centro-Oeste,Loja física,Enterprise,7.32,26919,271.92,20904,14.75
+2024-10,2024,Centro-Oeste,Distribuidores,Básico,3.1,37201,83.33,25880,14.75
+2024-10,2024,Centro-Oeste,Distribuidores,Premium,3.68,29560,124.49,23409,14.75
+2024-10,2024,Centro-Oeste,Distribuidores,Enterprise,5.83,24822,234.87,17344,14.75
+2024-10,2024,Sudeste,Online,Básico,10.89,132192,82.38,85154,33.78
+2024-10,2024,Sudeste,Online,Premium,14.21,90555,156.92,64975,33.78
+2024-10,2024,Sudeste,Online,Enterprise,20.72,73104,283.43,52733,33.78
+2024-10,2024,Sudeste,Loja física,Básico,8.18,85350,95.84,55976,33.78
+2024-10,2024,Sudeste,Loja física,Premium,10.62,84702,125.38,50403,33.78
+2024-10,2024,Sudeste,Loja física,Enterprise,15.02,48037,312.67,32260,33.78
+2024-10,2024,Sudeste,Distribuidores,Básico,6.23,82516,75.5,46975,33.78
+2024-10,2024,Sudeste,Distribuidores,Premium,9.17,85636,107.08,63603,33.78
+2024-10,2024,Sudeste,Distribuidores,Enterprise,13.27,43691,303.72,24442,33.78
+2024-10,2024,Sul,Online,Básico,6.78,67362,100.65,39256,22.95
+2024-10,2024,Sul,Online,Premium,9.1,81716,111.36,61927,22.95
+2024-10,2024,Sul,Online,Enterprise,14.04,47873,293.27,28311,22.95
+2024-10,2024,Sul,Loja física,Básico,5.51,63751,86.43,45842,22.95
+2024-10,2024,Sul,Loja física,Premium,7.11,54237,131.09,33693,22.95
+2024-10,2024,Sul,Loja física,Enterprise,11.19,46077,242.85,31493,22.95
+2024-10,2024,Sul,Distribuidores,Básico,4.32,42212,102.34,28166,22.95
+2024-10,2024,Sul,Distribuidores,Premium,6.26,49781,125.75,39166,22.95
+2024-10,2024,Sul,Distribuidores,Enterprise,9.28,37933,244.64,23535,22.95
+2024-11,2024,Norte,Online,Básico,3.69,40504,91.1,32061,10.88
+2024-11,2024,Norte,Online,Premium,5.27,33762,156.09,19737,10.88
+2024-11,2024,Norte,Online,Enterprise,6.98,25873,269.77,19884,10.88
+2024-11,2024,Norte,Loja física,Básico,3.04,41025,74.1,31239,10.88
+2024-11,2024,Norte,Loja física,Premium,4.24,35348,119.95,26185,10.88
+2024-11,2024,Norte,Loja física,Enterprise,5.61,18289,306.74,10732,10.88
+2024-11,2024,Norte,Distribuidores,Básico,2.38,22065,107.86,13360,10.88
+2024-11,2024,Norte,Distribuidores,Premium,3.19,25628,124.47,14266,10.88
+2024-11,2024,Norte,Distribuidores,Enterprise,4.32,17260,250.28,10510,10.88
+2024-11,2024,Nordeste,Online,Básico,6.47,76117,85.0,42400,17.7
+2024-11,2024,Nordeste,Online,Premium,8.55,53861,158.74,38375,17.7
+2024-11,2024,Nordeste,Online,Enterprise,12.14,60925,199.26,37878,17.7
+2024-11,2024,Nordeste,Loja física,Básico,5.05,51614,97.84,30178,17.7
+2024-11,2024,Nordeste,Loja física,Premium,6.61,50304,131.4,27733,17.7
+2024-11,2024,Nordeste,Loja física,Enterprise,8.65,40077,215.83,30408,17.7
+2024-11,2024,Nordeste,Distribuidores,Básico,3.87,39055,99.09,26633,17.7
+2024-11,2024,Nordeste,Distribuidores,Premium,4.8,39943,120.17,24975,17.7
+2024-11,2024,Nordeste,Distribuidores,Enterprise,6.88,28813,238.78,21565,17.7
+2024-11,2024,Centro-Oeste,Online,Básico,5.14,69058,74.43,53608,14.94
+2024-11,2024,Centro-Oeste,Online,Premium,7.01,69303,101.15,47045,14.94
+2024-11,2024,Centro-Oeste,Online,Enterprise,9.59,47926,200.1,31502,14.94
+2024-11,2024,Centro-Oeste,Loja física,Básico,4.22,53001,79.62,34670,14.94
+2024-11,2024,Centro-Oeste,Loja física,Premium,5.66,53401,105.99,42382,14.94
+2024-11,2024,Centro-Oeste,Loja física,Enterprise,7.45,29371,253.65,19879,14.94
+2024-11,2024,Centro-Oeste,Distribuidores,Básico,3.57,38732,92.17,25083,14.94
+2024-11,2024,Centro-Oeste,Distribuidores,Premium,4.39,30380,144.5,24159,14.94
+2024-11,2024,Centro-Oeste,Distribuidores,Enterprise,6.15,33741,182.27,25208,14.94
+2024-11,2024,Sudeste,Online,Básico,11.24,113169,99.32,80017,33.02
+2024-11,2024,Sudeste,Online,Premium,16.03,105836,151.46,67007,33.02
+2024-11,2024,Sudeste,Online,Enterprise,20.66,80564,256.44,60695,33.02
+2024-11,2024,Sudeste,Loja física,Básico,8.74,86389,101.17,57548,33.02
+2024-11,2024,Sudeste,Loja física,Premium,12.68,87921,144.22,66193,33.02
+2024-11,2024,Sudeste,Loja física,Enterprise,16.58,57435,288.67,38160,33.02
+2024-11,2024,Sudeste,Distribuidores,Básico,7.13,99372,71.75,59610,33.02
+2024-11,2024,Sudeste,Distribuidores,Premium,9.11,55098,165.34,37403,33.02
+2024-11,2024,Sudeste,Distribuidores,Enterprise,15.38,60073,256.02,36844,33.02
+2024-11,2024,Sul,Online,Básico,8.2,105615,77.64,67513,23.45
+2024-11,2024,Sul,Online,Premium,10.98,68364,160.61,43273,23.45
+2024-11,2024,Sul,Online,Enterprise,14.32,61852,231.52,47772,23.45
+2024-11,2024,Sul,Loja física,Básico,6.55,61915,105.79,40038,23.45
+2024-11,2024,Sul,Loja física,Premium,9.04,67097,134.73,45248,23.45
+2024-11,2024,Sul,Loja física,Enterprise,13.01,51483,252.7,38627,23.45
+2024-11,2024,Sul,Distribuidores,Básico,5.23,71487,73.16,50084,23.45
+2024-11,2024,Sul,Distribuidores,Premium,7.07,51165,138.18,32249,23.45
+2024-11,2024,Sul,Distribuidores,Enterprise,9.09,33354,272.53,20900,23.45
+2024-12,2024,Norte,Online,Básico,3.87,44462,87.04,32121,10.97
+2024-12,2024,Norte,Online,Premium,4.95,48076,102.96,36898,10.97
+2024-12,2024,Norte,Online,Enterprise,7.18,22455,319.74,13891,10.97
+2024-12,2024,Norte,Loja física,Básico,3.28,30392,107.92,17285,10.97
+2024-12,2024,Norte,Loja física,Premium,4.15,33086,125.43,24823,10.97
+2024-12,2024,Norte,Loja física,Enterprise,6.05,19305,313.39,11306,10.97
+2024-12,2024,Norte,Distribuidores,Básico,2.48,24493,101.25,13684,10.97
+2024-12,2024,Norte,Distribuidores,Premium,3.02,19546,154.5,12540,10.97
+2024-12,2024,Norte,Distribuidores,Enterprise,4.62,17809,259.41,12488,10.97
+2024-12,2024,Nordeste,Online,Básico,6.24,57804,107.95,37168,17.38
+2024-12,2024,Nordeste,Online,Premium,8.42,60069,140.17,40988,17.38
+2024-12,2024,Nordeste,Online,Enterprise,11.53,42555,270.94,26060,17.38
+2024-12,2024,Nordeste,Loja física,Básico,4.55,45760,99.43,30877,17.38
+2024-12,2024,Nordeste,Loja física,Premium,6.35,45578,139.32,28050,17.38
+2024-12,2024,Nordeste,Loja física,Enterprise,9.02,37198,242.48,29724,17.38
+2024-12,2024,Nordeste,Distribuidores,Básico,3.75,35158,106.66,23654,17.38
+2024-12,2024,Nordeste,Distribuidores,Premium,4.86,30432,159.7,20176,17.38
+2024-12,2024,Nordeste,Distribuidores,Enterprise,7.98,32931,242.32,18834,17.38
+2024-12,2024,Centro-Oeste,Online,Básico,5.38,51820,103.82,32641,15.17
+2024-12,2024,Centro-Oeste,Online,Premium,6.8,65040,104.55,44587,15.17
+2024-12,2024,Centro-Oeste,Online,Enterprise,10.74,35896,299.19,26130,15.17
+2024-12,2024,Centro-Oeste,Loja física,Básico,4.47,46801,95.51,35026,15.17
+2024-12,2024,Centro-Oeste,Loja física,Premium,5.59,51520,108.5,30924,15.17
+2024-12,2024,Centro-Oeste,Loja física,Enterprise,7.62,26217,290.65,14591,15.17
+2024-12,2024,Centro-Oeste,Distribuidores,Básico,3.38,39877,84.76,29944,15.17
+2024-12,2024,Centro-Oeste,Distribuidores,Premium,4.5,31503,142.84,18005,15.17
+2024-12,2024,Centro-Oeste,Distribuidores,Enterprise,6.27,19597,319.94,14300,15.17
+2024-12,2024,Sudeste,Online,Básico,11.7,116105,100.77,87756,33.81
+2024-12,2024,Sudeste,Online,Premium,14.47,86095,168.07,61177,33.81
+2024-12,2024,Sudeste,Online,Enterprise,22.34,81171,275.22,51635,33.81
+2024-12,2024,Sudeste,Loja física,Básico,9.88,97618,101.21,69303,33.81
+2024-12,2024,Sudeste,Loja física,Premium,11.79,70329,167.64,46287,33.81
+2024-12,2024,Sudeste,Loja física,Enterprise,19.2,102258,187.76,59416,33.81
+2024-12,2024,Sudeste,Distribuidores,Básico,7.04,91918,76.59,57969,33.81
+2024-12,2024,Sudeste,Distribuidores,Premium,10.27,82675,124.22,64918,33.81
+2024-12,2024,Sudeste,Distribuidores,Enterprise,15.32,51335,298.43,31450,33.81
+2024-12,2024,Sul,Online,Básico,8.14,88449,92.03,51414,22.67
+2024-12,2024,Sul,Online,Premium,10.28,74850,137.34,50571,22.67
+2024-12,2024,Sul,Online,Enterprise,14.58,46757,311.82,27518,22.67
+2024-12,2024,Sul,Loja física,Básico,6.53,66073,98.83,46335,22.67
+2024-12,2024,Sul,Loja física,Premium,8.96,64252,139.45,48594,22.67
+2024-12,2024,Sul,Loja física,Enterprise,11.39,61118,186.36,43415,22.67
+2024-12,2024,Sul,Distribuidores,Básico,5.16,53722,96.05,39847,22.67
+2024-12,2024,Sul,Distribuidores,Premium,6.7,46293,144.73,31225,22.67
+2024-12,2024,Sul,Distribuidores,Enterprise,10.05,45567,220.55,35959,22.67
+2025-01,2025,Norte,Online,Básico,3.42,33467,102.19,24137,10.73
+2025-01,2025,Norte,Online,Premium,4.43,42146,105.11,23811,10.73
+2025-01,2025,Norte,Online,Enterprise,6.57,26513,247.8,15934,10.73
+2025-01,2025,Norte,Loja física,Básico,2.79,33818,82.5,24673,10.73
+2025-01,2025,Norte,Loja física,Premium,3.8,23712,160.25,18823,10.73
+2025-01,2025,Norte,Loja física,Enterprise,4.99,21519,231.88,14856,10.73
+2025-01,2025,Norte,Distribuidores,Básico,2.13,24024,88.66,14819,10.73
+2025-01,2025,Norte,Distribuidores,Premium,2.81,26315,106.78,16382,10.73
+2025-01,2025,Norte,Distribuidores,Enterprise,4.17,15667,266.15,9589,10.73
+2025-01,2025,Nordeste,Online,Básico,5.79,75795,76.39,47891,17.62
+2025-01,2025,Nordeste,Online,Premium,7.38,60546,121.89,44851,17.62
+2025-01,2025,Nordeste,Online,Enterprise,10.57,41934,252.06,28292,17.62
+2025-01,2025,Nordeste,Loja física,Básico,4.24,59777,70.93,47003,17.62
+2025-01,2025,Nordeste,Loja física,Premium,5.84,34830,167.67,21029,17.62
+2025-01,2025,Nordeste,Loja física,Enterprise,8.26,44152,187.08,29746,17.62
+2025-01,2025,Nordeste,Distribuidores,Básico,3.71,38577,96.17,25755,17.62
+2025-01,2025,Nordeste,Distribuidores,Premium,4.69,29441,159.3,19364,17.62
+2025-01,2025,Nordeste,Distribuidores,Enterprise,7.18,25474,281.85,18875,17.62
+2025-01,2025,Centro-Oeste,Online,Básico,4.62,53708,86.02,37196,14.89
+2025-01,2025,Centro-Oeste,Online,Premium,5.98,43105,138.73,24500,14.89
+2025-01,2025,Centro-Oeste,Online,Enterprise,9.13,31809,287.02,19719,14.89
+2025-01,2025,Centro-Oeste,Loja física,Básico,4.07,41863,97.22,24268,14.89
+2025-01,2025,Centro-Oeste,Loja física,Premium,5.42,42486,127.57,31810,14.89
+2025-01,2025,Centro-Oeste,Loja física,Enterprise,7.11,22828,311.45,16863,14.89
+2025-01,2025,Centro-Oeste,Distribuidores,Básico,2.87,31761,90.36,21439,14.89
+2025-01,2025,Centro-Oeste,Distribuidores,Premium,3.73,34035,109.59,21553,14.89
+2025-01,2025,Centro-Oeste,Distribuidores,Enterprise,5.81,23813,243.98,16706,14.89
+2025-01,2025,Sudeste,Online,Básico,10.54,126804,83.12,89177,33.82
+2025-01,2025,Sudeste,Online,Premium,13.26,78304,169.34,57540,33.82
+2025-01,2025,Sudeste,Online,Enterprise,19.67,86617,227.09,65575,33.82
+2025-01,2025,Sudeste,Loja física,Básico,8.45,85917,98.35,53693,33.82
+2025-01,2025,Sudeste,Loja física,Premium,11.78,93648,125.79,67281,33.82
+2025-01,2025,Sudeste,Loja física,Enterprise,17.5,66865,261.72,50094,33.82
+2025-01,2025,Sudeste,Distribuidores,Básico,6.97,71472,97.52,39785,33.82
+2025-01,2025,Sudeste,Distribuidores,Premium,8.93,53253,167.69,39712,33.82
+2025-01,2025,Sudeste,Distribuidores,Enterprise,13.58,52056,260.87,38019,33.82
+2025-01,2025,Sul,Online,Básico,7.28,94766,76.82,67023,22.95
+2025-01,2025,Sul,Online,Premium,9.76,61430,158.88,36055,22.95
+2025-01,2025,Sul,Online,Enterprise,14.29,77486,184.42,60985,22.95
+2025-01,2025,Sul,Loja física,Básico,5.39,76172,70.76,47868,22.95
+2025-01,2025,Sul,Loja física,Premium,7.24,48806,148.34,31850,22.95
+2025-01,2025,Sul,Loja física,Enterprise,11.6,37556,308.87,28850,22.95
+2025-01,2025,Sul,Distribuidores,Básico,4.77,65802,72.49,38462,22.95
+2025-01,2025,Sul,Distribuidores,Premium,5.84,47576,122.75,34043,22.95
+2025-01,2025,Sul,Distribuidores,Enterprise,8.93,39878,223.93,23659,22.95
+2025-02,2025,Norte,Online,Básico,3.7,44210,83.69,28231,11.01
+2025-02,2025,Norte,Online,Premium,4.83,32101,150.46,22818,11.01
+2025-02,2025,Norte,Online,Enterprise,6.91,26035,265.41,15570,11.01
+2025-02,2025,Norte,Loja física,Básico,2.66,28812,92.32,17466,11.01
+2025-02,2025,Norte,Loja física,Premium,3.98,32938,120.83,20495,11.01
+2025-02,2025,Norte,Loja física,Enterprise,5.11,18335,278.7,11537,11.01
+2025-02,2025,Norte,Distribuidores,Básico,2.17,20214,107.35,15137,11.01
+2025-02,2025,Norte,Distribuidores,Premium,2.85,26260,108.53,18885,11.01
+2025-02,2025,Norte,Distribuidores,Enterprise,4.21,13271,317.22,10014,11.01
+2025-02,2025,Nordeste,Online,Básico,5.93,58034,102.18,36132,17.52
+2025-02,2025,Nordeste,Online,Premium,7.12,47469,149.99,30218,17.52
+2025-02,2025,Nordeste,Online,Enterprise,10.59,49050,215.9,32852,17.52
+2025-02,2025,Nordeste,Loja física,Básico,4.21,45990,91.54,36021,17.52
+2025-02,2025,Nordeste,Loja física,Premium,6.08,55469,109.61,39045,17.52
+2025-02,2025,Nordeste,Loja física,Enterprise,8.67,40525,213.94,29075,17.52
+2025-02,2025,Nordeste,Distribuidores,Básico,3.55,37164,95.52,20927,17.52
+2025-02,2025,Nordeste,Distribuidores,Premium,4.65,30954,150.22,17802,17.52
+2025-02,2025,Nordeste,Distribuidores,Enterprise,7.14,39506,180.73,27163,17.52
+2025-02,2025,Centro-Oeste,Online,Básico,5.1,59109,86.28,46327,15.72
+2025-02,2025,Centro-Oeste,Online,Premium,6.74,50517,133.42,30303,15.72
+2025-02,2025,Centro-Oeste,Online,Enterprise,9.9,44007,224.96,31309,15.72
+2025-02,2025,Centro-Oeste,Loja física,Básico,4.06,55178,73.58,38267,15.72
+2025-02,2025,Centro-Oeste,Loja física,Premium,5.12,33992,150.62,26655,15.72
+2025-02,2025,Centro-Oeste,Loja física,Enterprise,7.86,38433,204.51,29614,15.72
+2025-02,2025,Centro-Oeste,Distribuidores,Básico,2.89,27062,106.79,21630,15.72
+2025-02,2025,Centro-Oeste,Distribuidores,Premium,4.0,29700,134.68,23289,15.72
+2025-02,2025,Centro-Oeste,Distribuidores,Enterprise,6.34,20474,309.65,15748,15.72
+2025-02,2025,Sudeste,Online,Básico,9.79,105586,92.72,60904,33.45
+2025-02,2025,Sudeste,Online,Premium,15.26,127251,119.92,101454,33.45
+2025-02,2025,Sudeste,Online,Enterprise,20.68,83002,249.15,65126,33.45
+2025-02,2025,Sudeste,Loja física,Básico,8.97,101104,88.72,60480,33.45
+2025-02,2025,Sudeste,Loja física,Premium,10.63,95447,111.37,63446,33.45
+2025-02,2025,Sudeste,Loja física,Enterprise,15.79,76624,206.07,56253,33.45
+2025-02,2025,Sudeste,Distribuidores,Básico,7.11,76690,92.71,56698,33.45
+2025-02,2025,Sudeste,Distribuidores,Premium,8.59,53710,159.93,41585,33.45
+2025-02,2025,Sudeste,Distribuidores,Enterprise,13.83,54850,252.14,31356,33.45
+2025-02,2025,Sul,Online,Básico,7.46,96394,77.39,56405,22.3
+2025-02,2025,Sul,Online,Premium,9.41,80180,117.36,49326,22.3
+2025-02,2025,Sul,Online,Enterprise,13.44,47070,285.53,37115,22.3
+2025-02,2025,Sul,Loja física,Básico,5.62,56813,98.92,31409,22.3
+2025-02,2025,Sul,Loja física,Premium,7.94,53471,148.49,30239,22.3
+2025-02,2025,Sul,Loja física,Enterprise,10.54,47275,222.95,30792,22.3
+2025-02,2025,Sul,Distribuidores,Básico,4.65,43950,105.8,31902,22.3
+2025-02,2025,Sul,Distribuidores,Premium,6.01,55535,108.22,43263,22.3
+2025-02,2025,Sul,Distribuidores,Enterprise,8.69,32663,266.05,19753,22.3
+2025-03,2025,Norte,Online,Básico,3.3,43346,76.13,31943,10.89
+2025-03,2025,Norte,Online,Premium,4.75,36790,129.11,25286,10.89
+2025-03,2025,Norte,Online,Enterprise,6.74,26405,255.25,18906,10.89
+2025-03,2025,Norte,Loja física,Básico,2.68,33541,79.9,24776,10.89
+2025-03,2025,Norte,Loja física,Premium,3.96,37453,105.73,24782,10.89
+2025-03,2025,Norte,Loja física,Enterprise,5.6,29330,190.93,20268,10.89
+2025-03,2025,Norte,Distribuidores,Básico,2.09,22739,91.91,15380,10.89
+2025-03,2025,Norte,Distribuidores,Premium,3.02,27332,110.49,17274,10.89
+2025-03,2025,Norte,Distribuidores,Enterprise,4.35,22163,196.27,13327,10.89
+2025-03,2025,Nordeste,Online,Básico,5.66,76860,73.64,52079,17.7
+2025-03,2025,Nordeste,Online,Premium,7.81,59283,131.74,40212,17.7
+2025-03,2025,Nordeste,Online,Enterprise,10.72,56997,188.08,37936,17.7
+2025-03,2025,Nordeste,Loja física,Básico,4.69,47407,98.93,30766,17.7
+2025-03,2025,Nordeste,Loja física,Premium,6.26,41127,152.21,28565,17.7
+2025-03,2025,Nordeste,Loja física,Enterprise,8.01,35096,228.23,19862,17.7
+2025-03,2025,Nordeste,Distribuidores,Básico,3.86,35947,107.38,20391,17.7
+2025-03,2025,Nordeste,Distribuidores,Premium,5.1,49892,102.22,32540,17.7
+2025-03,2025,Nordeste,Distribuidores,Enterprise,7.21,25102,287.22,19945,17.7
+2025-03,2025,Centro-Oeste,Online,Básico,4.93,56790,86.81,45330,14.78
+2025-03,2025,Centro-Oeste,Online,Premium,6.3,39162,160.87,30416,14.78
+2025-03,2025,Centro-Oeste,Online,Enterprise,9.13,33130,275.58,23702,14.78
+2025-03,2025,Centro-Oeste,Loja física,Básico,3.88,40357,96.14,25705,14.78
+2025-03,2025,Centro-Oeste,Loja física,Premium,4.87,35389,137.61,24142,14.78
+2025-03,2025,Centro-Oeste,Loja física,Enterprise,7.72,36556,211.18,20137,14.78
+2025-03,2025,Centro-Oeste,Distribuidores,Básico,2.85,34785,81.93,24988,14.78
+2025-03,2025,Centro-Oeste,Distribuidores,Premium,4.14,30166,137.24,22800,14.78
+2025-03,2025,Centro-Oeste,Distribuidores,Enterprise,5.72,25037,228.46,15495,14.78
+2025-03,2025,Sudeste,Online,Básico,11.48,115959,99.0,67048,33.94
+2025-03,2025,Sudeste,Online,Premium,15.02,116119,129.35,86103,33.94
+2025-03,2025,Sudeste,Online,Enterprise,22.02,120862,182.19,72700,33.94
+2025-03,2025,Sudeste,Loja física,Básico,8.04,112699,71.34,78826,33.94
+2025-03,2025,Sudeste,Loja física,Premium,11.82,114302,103.41,84027,33.94
+2025-03,2025,Sudeste,Loja física,Enterprise,16.34,76782,212.81,46400,33.94
+2025-03,2025,Sudeste,Distribuidores,Básico,7.27,100608,72.26,68008,33.94
+2025-03,2025,Sudeste,Distribuidores,Premium,8.85,56329,157.11,41282,33.94
+2025-03,2025,Sudeste,Distribuidores,Enterprise,12.89,48879,263.71,35101,33.94
+2025-03,2025,Sul,Online,Básico,7.13,86877,82.07,50893,22.69
+2025-03,2025,Sul,Online,Premium,10.03,86862,115.47,54299,22.69
+2025-03,2025,Sul,Online,Enterprise,13.19,42168,312.79,32466,22.69
+2025-03,2025,Sul,Loja física,Básico,6.26,65867,95.04,43261,22.69
+2025-03,2025,Sul,Loja física,Premium,7.82,46531,168.06,36545,22.69
+2025-03,2025,Sul,Loja física,Enterprise,11.66,40205,290.01,25316,22.69
+2025-03,2025,Sul,Distribuidores,Básico,4.63,60945,75.97,39255,22.69
+2025-03,2025,Sul,Distribuidores,Premium,6.52,48967,133.15,37329,22.69
+2025-03,2025,Sul,Distribuidores,Enterprise,8.79,31498,279.06,23668,22.69
+2025-04,2025,Norte,Online,Básico,3.77,40756,92.5,32276,11.01
+2025-04,2025,Norte,Online,Premium,4.76,43514,109.39,26574,11.01
+2025-04,2025,Norte,Online,Enterprise,6.52,24099,270.54,18810,11.01
+2025-04,2025,Norte,Loja física,Básico,2.99,40569,73.7,29661,11.01
+2025-04,2025,Norte,Loja física,Premium,3.59,30221,118.79,21711,11.01
+2025-04,2025,Norte,Loja física,Enterprise,5.57,18424,302.31,10999,11.01
+2025-04,2025,Norte,Distribuidores,Básico,2.36,23845,98.97,16446,11.01
+2025-04,2025,Norte,Distribuidores,Premium,3.01,18711,160.86,11848,11.01
+2025-04,2025,Norte,Distribuidores,Enterprise,4.7,25802,182.15,20236,11.01
+2025-04,2025,Nordeste,Online,Básico,6.06,81135,74.69,64899,17.2
+2025-04,2025,Nordeste,Online,Premium,7.5,64113,116.98,44949,17.2
+2025-04,2025,Nordeste,Online,Enterprise,10.39,33720,308.12,23200,17.2
+2025-04,2025,Nordeste,Loja física,Básico,4.71,55262,85.23,37766,17.2
+2025-04,2025,Nordeste,Loja física,Premium,5.88,49699,118.31,33706,17.2
+2025-04,2025,Nordeste,Loja física,Enterprise,8.72,44992,193.81,35783,17.2
+2025-04,2025,Nordeste,Distribuidores,Básico,3.59,34655,103.59,26981,17.2
+2025-04,2025,Nordeste,Distribuidores,Premium,4.71,36517,128.98,25219,17.2
+2025-04,2025,Nordeste,Distribuidores,Enterprise,6.67,33278,200.43,20472,17.2
+2025-04,2025,Centro-Oeste,Online,Básico,5.21,55919,93.17,36593,15.05
+2025-04,2025,Centro-Oeste,Online,Premium,6.13,49800,123.09,32119,15.05
+2025-04,2025,Centro-Oeste,Online,Enterprise,9.91,39655,249.9,28299,15.05
+2025-04,2025,Centro-Oeste,Loja física,Básico,4.01,49943,80.29,37726,15.05
+2025-04,2025,Centro-Oeste,Loja física,Premium,5.58,38504,144.92,25899,15.05
+2025-04,2025,Centro-Oeste,Loja física,Enterprise,7.13,24476,291.3,14497,15.05
+2025-04,2025,Centro-Oeste,Distribuidores,Básico,3.23,36077,89.53,28112,15.05
+2025-04,2025,Centro-Oeste,Distribuidores,Premium,4.18,28841,144.93,16286,15.05
+2025-04,2025,Centro-Oeste,Distribuidores,Enterprise,5.57,18657,298.54,14669,15.05
+2025-04,2025,Sudeste,Online,Básico,11.13,110669,100.57,72277,33.57
+2025-04,2025,Sudeste,Online,Premium,15.25,131239,116.2,95383,33.57
+2025-04,2025,Sudeste,Online,Enterprise,19.31,76993,250.8,49529,33.57
+2025-04,2025,Sudeste,Loja física,Básico,8.84,91445,96.67,64389,33.57
+2025-04,2025,Sudeste,Loja física,Premium,11.53,85948,134.15,47413,33.57
+2025-04,2025,Sudeste,Loja física,Enterprise,16.91,93085,181.66,63516,33.57
+2025-04,2025,Sudeste,Distribuidores,Básico,6.69,61319,109.1,33988,33.57
+2025-04,2025,Sudeste,Distribuidores,Premium,9.71,65973,147.18,49581,33.57
+2025-04,2025,Sudeste,Distribuidores,Enterprise,14.29,73289,194.98,42073,33.57
+2025-04,2025,Sul,Online,Básico,7.0,90113,77.68,61422,23.17
+2025-04,2025,Sul,Online,Premium,10.38,87439,118.71,56767,23.17
+2025-04,2025,Sul,Online,Enterprise,14.04,59280,236.84,40977,23.17
+2025-04,2025,Sul,Loja física,Básico,6.39,80855,79.03,58297,23.17
+2025-04,2025,Sul,Loja física,Premium,8.35,57285,145.76,43797,23.17
+2025-04,2025,Sul,Loja física,Enterprise,11.94,61836,193.09,39872,23.17
+2025-04,2025,Sul,Distribuidores,Básico,4.78,66168,72.24,36548,23.17
+2025-04,2025,Sul,Distribuidores,Premium,5.99,44373,134.99,29218,23.17
+2025-04,2025,Sul,Distribuidores,Enterprise,9.59,36995,259.22,28282,23.17
+2025-05,2025,Norte,Online,Básico,3.34,36650,91.13,20547,10.89
+2025-05,2025,Norte,Online,Premium,4.55,28301,160.77,21845,10.89
+2025-05,2025,Norte,Online,Enterprise,6.89,36939,186.52,21003,10.89
+2025-05,2025,Norte,Loja física,Básico,3.06,28876,105.97,19949,10.89
+2025-05,2025,Norte,Loja física,Premium,3.53,21392,165.01,13447,10.89
+2025-05,2025,Norte,Loja física,Enterprise,5.94,22655,262.19,16720,10.89
+2025-05,2025,Norte,Distribuidores,Básico,2.37,27580,85.93,15699,10.89
+2025-05,2025,Norte,Distribuidores,Premium,2.89,24736,116.83,18766,10.89
+2025-05,2025,Norte,Distribuidores,Enterprise,4.35,14238,305.51,9011,10.89
+2025-05,2025,Nordeste,Online,Básico,5.93,78439,75.6,62525,17.31
+2025-05,2025,Nordeste,Online,Premium,7.87,58270,135.06,46241,17.31
+2025-05,2025,Nordeste,Online,Enterprise,10.23,42414,241.19,32220,17.31
+2025-05,2025,Nordeste,Loja física,Básico,4.44,44065,100.76,34754,17.31
+2025-05,2025,Nordeste,Loja física,Premium,5.98,38793,154.15,21623,17.31
+2025-05,2025,Nordeste,Loja física,Enterprise,8.5,26649,318.96,17925,17.31
+2025-05,2025,Nordeste,Distribuidores,Básico,3.56,33070,107.65,21758,17.31
+2025-05,2025,Nordeste,Distribuidores,Premium,5.0,34188,146.25,19535,17.31
+2025-05,2025,Nordeste,Distribuidores,Enterprise,7.19,24646,291.73,17949,17.31
+2025-05,2025,Centro-Oeste,Online,Básico,4.59,60259,76.17,43863,14.53
+2025-05,2025,Centro-Oeste,Online,Premium,6.7,44142,151.78,27772,14.53
+2025-05,2025,Centro-Oeste,Online,Enterprise,8.91,49300,180.73,30914,14.53
+2025-05,2025,Centro-Oeste,Loja física,Básico,3.85,47654,80.79,27788,14.53
+2025-05,2025,Centro-Oeste,Loja física,Premium,4.98,37893,131.42,26096,14.53
+2025-05,2025,Centro-Oeste,Loja física,Enterprise,7.49,40777,183.68,26035,14.53
+2025-05,2025,Centro-Oeste,Distribuidores,Básico,2.94,31303,93.92,19755,14.53
+2025-05,2025,Centro-Oeste,Distribuidores,Premium,4.12,34210,120.43,22132,14.53
+2025-05,2025,Centro-Oeste,Distribuidores,Enterprise,5.68,18552,306.16,14401,14.53
+2025-05,2025,Sudeste,Online,Básico,11.79,126937,92.88,75196,33.57
+2025-05,2025,Sudeste,Online,Premium,14.32,130514,109.72,81608,33.57
+2025-05,2025,Sudeste,Online,Enterprise,21.15,111987,188.86,73762,33.57
+2025-05,2025,Sudeste,Loja física,Básico,8.65,96788,89.37,55094,33.57
+2025-05,2025,Sudeste,Loja física,Premium,11.22,95684,117.26,67577,33.57
+2025-05,2025,Sudeste,Loja física,Enterprise,17.19,82891,207.38,47806,33.57
+2025-05,2025,Sudeste,Distribuidores,Básico,6.79,62899,107.95,39818,33.57
+2025-05,2025,Sudeste,Distribuidores,Premium,9.52,60912,156.29,38519,33.57
+2025-05,2025,Sudeste,Distribuidores,Enterprise,13.19,44838,294.17,34295,33.57
+2025-05,2025,Sul,Online,Básico,8.06,106839,75.44,67326,23.71
+2025-05,2025,Sul,Online,Premium,10.7,93810,114.06,58963,23.71
+2025-05,2025,Sul,Online,Enterprise,15.55,49268,315.62,30687,23.71
+2025-05,2025,Sul,Loja física,Básico,6.18,68942,89.64,47843,23.71
+2025-05,2025,Sul,Loja física,Premium,7.66,60639,126.32,45729,23.71
+2025-05,2025,Sul,Loja física,Enterprise,11.38,58079,195.94,40130,23.71
+2025-05,2025,Sul,Distribuidores,Básico,4.86,52923,91.83,38127,23.71
+2025-05,2025,Sul,Distribuidores,Premium,6.44,38629,166.71,25703,23.71
+2025-05,2025,Sul,Distribuidores,Enterprise,9.57,39647,241.38,24693,23.71
+2025-06,2025,Norte,Online,Básico,3.72,36200,102.76,27110,11.04
+2025-06,2025,Norte,Online,Premium,4.75,35198,134.95,24931,11.04
+2025-06,2025,Norte,Online,Enterprise,6.69,24576,272.21,17911,11.04
+2025-06,2025,Norte,Loja física,Básico,3.02,41392,72.96,33017,11.04
+2025-06,2025,Norte,Loja física,Premium,3.84,29985,128.06,20289,11.04
+2025-06,2025,Norte,Loja física,Enterprise,5.96,21528,276.84,14766,11.04
+2025-06,2025,Norte,Distribuidores,Básico,2.42,28679,84.38,22193,11.04
+2025-06,2025,Norte,Distribuidores,Premium,3.1,21428,144.67,12240,11.04
+2025-06,2025,Norte,Distribuidores,Enterprise,4.66,17128,272.06,10940,11.04
+2025-06,2025,Nordeste,Online,Básico,5.89,82067,71.77,65317,17.39
+2025-06,2025,Nordeste,Online,Premium,7.89,61655,127.97,45511,17.39
+2025-06,2025,Nordeste,Online,Enterprise,11.96,49779,240.26,27509,17.39
+2025-06,2025,Nordeste,Loja física,Básico,4.43,48988,90.43,33297,17.39
+2025-06,2025,Nordeste,Loja física,Premium,6.22,44343,140.27,29330,17.39
+2025-06,2025,Nordeste,Loja física,Enterprise,8.75,30368,288.13,21170,17.39
+2025-06,2025,Nordeste,Distribuidores,Básico,3.68,43914,83.8,24422,17.39
+2025-06,2025,Nordeste,Distribuidores,Premium,4.6,35625,129.12,28159,17.39
+2025-06,2025,Nordeste,Distribuidores,Enterprise,6.69,21463,311.69,12564,17.39
+2025-06,2025,Centro-Oeste,Online,Básico,4.82,54642,88.21,32879,15.2
+2025-06,2025,Centro-Oeste,Online,Premium,6.6,49501,133.33,32647,15.2
+2025-06,2025,Centro-Oeste,Online,Enterprise,9.9,44068,224.65,27545,15.2
+2025-06,2025,Centro-Oeste,Loja física,Básico,4.17,55898,74.6,42610,15.2
+2025-06,2025,Centro-Oeste,Loja física,Premium,5.42,36770,147.4,21734,15.2
+2025-06,2025,Centro-Oeste,Loja física,Enterprise,8.28,38664,214.15,22951,15.2
+2025-06,2025,Centro-Oeste,Distribuidores,Básico,3.01,32579,92.39,25724,15.2
+2025-06,2025,Centro-Oeste,Distribuidores,Premium,4.06,31632,128.35,18856,15.2
+2025-06,2025,Centro-Oeste,Distribuidores,Enterprise,6.28,26112,240.5,14552,15.2
+2025-06,2025,Sudeste,Online,Básico,11.26,144562,77.89,100911,33.75
+2025-06,2025,Sudeste,Online,Premium,14.49,97033,149.33,58360,33.75
+2025-06,2025,Sudeste,Online,Enterprise,22.25,75881,293.22,42921,33.75
+2025-06,2025,Sudeste,Loja física,Básico,8.29,79042,104.88,47167,33.75
+2025-06,2025,Sudeste,Loja física,Premium,11.47,86874,132.03,53478,33.75
+2025-06,2025,Sudeste,Loja física,Enterprise,18.1,71293,253.88,50602,33.75
+2025-06,2025,Sudeste,Distribuidores,Básico,7.19,76124,94.45,53039,33.75
+2025-06,2025,Sudeste,Distribuidores,Premium,9.21,57855,159.19,40749,33.75
+2025-06,2025,Sudeste,Distribuidores,Enterprise,14.37,51534,278.84,32175,33.75
+2025-06,2025,Sul,Online,Básico,7.7,104918,73.39,61218,22.62
+2025-06,2025,Sul,Online,Premium,9.47,78019,121.38,46480,22.62
+2025-06,2025,Sul,Online,Enterprise,15.07,59915,251.52,39217,22.62
+2025-06,2025,Sul,Loja física,Básico,5.7,66783,85.35,39831,22.62
+2025-06,2025,Sul,Loja física,Premium,8.24,55473,148.54,39458,22.62
+2025-06,2025,Sul,Loja física,Enterprise,12.63,49012,257.69,32956,22.62
+2025-06,2025,Sul,Distribuidores,Básico,4.56,55219,82.58,36596,22.62
+2025-06,2025,Sul,Distribuidores,Premium,5.99,47870,125.13,26443,22.62
+2025-06,2025,Sul,Distribuidores,Enterprise,8.81,29952,294.13,23690,22.62
+2025-07,2025,Norte,Online,Básico,3.65,40645,89.8,29312,10.62
+2025-07,2025,Norte,Online,Premium,4.8,30228,158.79,20318,10.62
+2025-07,2025,Norte,Online,Enterprise,6.58,35698,184.32,26425,10.62
+2025-07,2025,Norte,Loja física,Básico,2.82,34819,80.99,23830,10.62
+2025-07,2025,Norte,Loja física,Premium,3.68,27876,132.01,20506,10.62
+2025-07,2025,Norte,Loja física,Enterprise,5.88,22882,256.96,13232,10.62
+2025-07,2025,Norte,Distribuidores,Básico,2.19,21683,101.0,16388,10.62
+2025-07,2025,Norte,Distribuidores,Premium,3.05,19355,157.58,10846,10.62
+2025-07,2025,Norte,Distribuidores,Enterprise,4.67,18207,256.49,14519,10.62
+2025-07,2025,Nordeste,Online,Básico,5.44,52713,103.2,38893,17.11
+2025-07,2025,Nordeste,Online,Premium,7.5,44130,169.95,29233,17.11
+2025-07,2025,Nordeste,Online,Enterprise,10.97,37269,294.34,24588,17.11
+2025-07,2025,Nordeste,Loja física,Básico,5.02,49688,101.03,30271,17.11
+2025-07,2025,Nordeste,Loja física,Premium,6.51,46121,141.15,29409,17.11
+2025-07,2025,Nordeste,Loja física,Enterprise,9.3,34625,268.59,20480,17.11
+2025-07,2025,Nordeste,Distribuidores,Básico,3.51,44850,78.26,26987,17.11
+2025-07,2025,Nordeste,Distribuidores,Premium,4.61,37010,124.56,22956,17.11
+2025-07,2025,Nordeste,Distribuidores,Enterprise,7.24,32133,225.31,23328,17.11
+2025-07,2025,Centro-Oeste,Online,Básico,4.85,60106,80.69,45951,15.55
+2025-07,2025,Centro-Oeste,Online,Premium,7.21,48864,147.55,28038,15.55
+2025-07,2025,Centro-Oeste,Online,Enterprise,10.42,35931,290.0,28015,15.55
+2025-07,2025,Centro-Oeste,Loja física,Básico,4.33,41364,104.68,24062,15.55
+2025-07,2025,Centro-Oeste,Loja física,Premium,5.66,48178,117.48,35066,15.55
+2025-07,2025,Centro-Oeste,Loja física,Enterprise,8.17,28505,286.61,20496,15.55
+2025-07,2025,Centro-Oeste,Distribuidores,Básico,3.2,34371,93.1,21213,15.55
+2025-07,2025,Centro-Oeste,Distribuidores,Premium,4.22,32057,131.64,22709,15.55
+2025-07,2025,Centro-Oeste,Distribuidores,Enterprise,6.58,34087,193.03,23141,15.55
+2025-07,2025,Sudeste,Online,Básico,10.78,100325,107.45,64435,33.51
+2025-07,2025,Sudeste,Online,Premium,15.97,129932,122.91,71542,33.51
+2025-07,2025,Sudeste,Online,Enterprise,22.55,79800,282.58,58472,33.51
+2025-07,2025,Sudeste,Loja física,Básico,8.88,91954,96.57,58809,33.51
+2025-07,2025,Sudeste,Loja física,Premium,11.08,80634,137.41,48739,33.51
+2025-07,2025,Sudeste,Loja física,Enterprise,17.08,81465,209.66,50274,33.51
+2025-07,2025,Sudeste,Distribuidores,Básico,7.53,90168,83.51,62620,33.51
+2025-07,2025,Sudeste,Distribuidores,Premium,9.63,71881,133.97,45711,33.51
+2025-07,2025,Sudeste,Distribuidores,Enterprise,14.23,76185,186.78,43798,33.51
+2025-07,2025,Sul,Online,Básico,7.98,90291,88.38,52464,23.2
+2025-07,2025,Sul,Online,Premium,10.77,82282,130.89,45269,23.2
+2025-07,2025,Sul,Online,Enterprise,15.85,76084,208.32,54943,23.2
+2025-07,2025,Sul,Loja física,Básico,5.75,59895,96.0,35322,23.2
+2025-07,2025,Sul,Loja física,Premium,8.71,73082,119.18,52154,23.2
+2025-07,2025,Sul,Loja física,Enterprise,11.34,48866,232.06,37917,23.2
+2025-07,2025,Sul,Distribuidores,Básico,4.63,53931,85.85,33781,23.2
+2025-07,2025,Sul,Distribuidores,Premium,6.73,57822,116.39,41277,23.2
+2025-07,2025,Sul,Distribuidores,Enterprise,9.76,54177,180.15,36255,23.2
+2025-08,2025,Norte,Online,Básico,3.47,43896,79.05,31604,10.69
+2025-08,2025,Norte,Online,Premium,4.53,30466,148.69,22979,10.69
+2025-08,2025,Norte,Online,Enterprise,7.68,32117,239.12,18725,10.69
+2025-08,2025,Norte,Loja física,Básico,2.74,32114,85.32,23529,10.69
+2025-08,2025,Norte,Loja física,Premium,3.68,30181,121.93,23246,10.69
+2025-08,2025,Norte,Loja física,Enterprise,5.37,18627,288.28,13752,10.69
+2025-08,2025,Norte,Distribuidores,Básico,2.22,20233,109.72,11850,10.69
+2025-08,2025,Norte,Distribuidores,Premium,3.16,31414,100.59,22382,10.69
+2025-08,2025,Norte,Distribuidores,Enterprise,4.51,16041,281.14,11341,10.69
+2025-08,2025,Nordeste,Online,Básico,5.54,64068,86.47,46234,17.81
+2025-08,2025,Nordeste,Online,Premium,8.28,78061,106.07,44894,17.81
+2025-08,2025,Nordeste,Online,Enterprise,11.81,44983,262.54,29059,17.81
+2025-08,2025,Nordeste,Loja física,Básico,5.05,61152,82.58,35771,17.81
+2025-08,2025,Nordeste,Loja física,Premium,6.04,57034,105.9,39259,17.81
+2025-08,2025,Nordeste,Loja física,Enterprise,9.23,34822,265.06,25933,17.81
+2025-08,2025,Nordeste,Distribuidores,Básico,3.87,37240,103.92,26611,17.81
+2025-08,2025,Nordeste,Distribuidores,Premium,4.85,35598,136.24,24113,17.81
+2025-08,2025,Nordeste,Distribuidores,Enterprise,7.55,34104,221.38,19222,17.81
+2025-08,2025,Centro-Oeste,Online,Básico,5.39,49819,108.19,33564,15.11
+2025-08,2025,Centro-Oeste,Online,Premium,6.34,46973,134.97,32809,15.11
+2025-08,2025,Centro-Oeste,Online,Enterprise,9.84,31052,316.88,24739,15.11
+2025-08,2025,Centro-Oeste,Loja física,Básico,4.33,57518,75.28,44012,15.11
+2025-08,2025,Centro-Oeste,Loja física,Premium,5.46,43478,125.58,31336,15.11
+2025-08,2025,Centro-Oeste,Loja física,Enterprise,8.16,26018,313.62,19320,15.11
+2025-08,2025,Centro-Oeste,Distribuidores,Básico,2.99,41127,72.7,25315,15.11
+2025-08,2025,Centro-Oeste,Distribuidores,Premium,4.0,38376,104.23,28679,15.11
+2025-08,2025,Centro-Oeste,Distribuidores,Enterprise,6.27,23395,268.0,15797,15.11
+2025-08,2025,Sudeste,Online,Básico,11.13,113490,98.07,64758,33.23
+2025-08,2025,Sudeste,Online,Premium,15.13,105715,143.12,65476,33.23
+2025-08,2025,Sudeste,Online,Enterprise,21.15,84068,251.58,50508,33.23
+2025-08,2025,Sudeste,Loja física,Básico,9.47,103542,91.46,67062,33.23
+2025-08,2025,Sudeste,Loja física,Premium,12.29,77578,158.42,55876,33.23
+2025-08,2025,Sudeste,Loja física,Enterprise,16.24,58457,277.81,42819,33.23
+2025-08,2025,Sudeste,Distribuidores,Básico,7.62,105365,72.32,60221,33.23
+2025-08,2025,Sudeste,Distribuidores,Premium,9.53,72339,131.74,50797,33.23
+2025-08,2025,Sudeste,Distribuidores,Enterprise,13.53,47667,283.84,35043,33.23
+2025-08,2025,Sul,Online,Básico,7.24,73637,98.32,53414,23.16
+2025-08,2025,Sul,Online,Premium,9.73,58364,166.71,39731,23.16
+2025-08,2025,Sul,Online,Enterprise,15.59,55498,280.91,32840,23.16
+2025-08,2025,Sul,Loja física,Básico,5.8,57289,101.24,35358,23.16
+2025-08,2025,Sul,Loja física,Premium,8.74,56753,154.0,31630,23.16
+2025-08,2025,Sul,Loja física,Enterprise,12.52,57410,218.08,32492,23.16
+2025-08,2025,Sul,Distribuidores,Básico,5.1,54797,93.07,31194,23.16
+2025-08,2025,Sul,Distribuidores,Premium,6.53,52152,125.21,35197,23.16
+2025-08,2025,Sul,Distribuidores,Enterprise,9.65,41688,231.48,25587,23.16
+2025-09,2025,Norte,Online,Básico,3.48,37435,92.96,27353,11.07
+2025-09,2025,Norte,Online,Premium,4.74,34950,135.62,19607,11.07
+2025-09,2025,Norte,Online,Enterprise,7.61,35520,214.24,23725,11.07
+2025-09,2025,Norte,Loja física,Básico,2.92,38421,76.0,30075,11.07
+2025-09,2025,Norte,Loja física,Premium,4.19,30209,138.7,23517,11.07
+2025-09,2025,Norte,Loja física,Enterprise,5.98,25051,238.71,15793,11.07
+2025-09,2025,Norte,Distribuidores,Básico,2.35,23783,98.81,14693,11.07
+2025-09,2025,Norte,Distribuidores,Premium,2.96,23473,126.1,15856,11.07
+2025-09,2025,Norte,Distribuidores,Enterprise,4.9,23889,205.11,17942,11.07
+2025-09,2025,Nordeste,Online,Básico,6.39,59079,108.16,33511,17.37
+2025-09,2025,Nordeste,Online,Premium,7.86,65631,119.76,49959,17.37
+2025-09,2025,Nordeste,Online,Enterprise,11.15,43312,257.43,23907,17.37
+2025-09,2025,Nordeste,Loja física,Básico,4.52,48838,92.55,30571,17.37
+2025-09,2025,Nordeste,Loja física,Premium,6.45,48690,132.47,33981,17.37
+2025-09,2025,Nordeste,Loja física,Enterprise,9.16,31786,288.17,19035,17.37
+2025-09,2025,Nordeste,Distribuidores,Básico,4.04,40231,100.42,24592,17.37
+2025-09,2025,Nordeste,Distribuidores,Premium,4.66,36208,128.7,22023,17.37
+2025-09,2025,Nordeste,Distribuidores,Enterprise,7.16,24063,297.54,18511,17.37
+2025-09,2025,Centro-Oeste,Online,Básico,5.48,78218,70.06,55873,15.13
+2025-09,2025,Centro-Oeste,Online,Premium,7.2,47710,150.91,27480,15.13
+2025-09,2025,Centro-Oeste,Online,Enterprise,9.94,46592,213.34,31356,15.13
+2025-09,2025,Centro-Oeste,Loja física,Básico,3.8,34583,109.88,25173,15.13
+2025-09,2025,Centro-Oeste,Loja física,Premium,5.1,31004,164.49,24007,15.13
+2025-09,2025,Centro-Oeste,Loja física,Enterprise,7.94,28548,278.12,18359,15.13
+2025-09,2025,Centro-Oeste,Distribuidores,Básico,3.52,47956,73.4,27521,15.13
+2025-09,2025,Centro-Oeste,Distribuidores,Premium,4.11,26111,157.4,14849,15.13
+2025-09,2025,Centro-Oeste,Distribuidores,Enterprise,6.4,26567,240.9,21015,15.13
+2025-09,2025,Sudeste,Online,Básico,10.91,135629,80.44,85277,33.0
+2025-09,2025,Sudeste,Online,Premium,15.92,106809,149.05,78380,33.0
+2025-09,2025,Sudeste,Online,Enterprise,21.38,98041,218.07,55753,33.0
+2025-09,2025,Sudeste,Loja física,Básico,8.68,85770,101.2,59711,33.0
+2025-09,2025,Sudeste,Loja física,Premium,11.48,102950,111.51,68617,33.0
+2025-09,2025,Sudeste,Loja física,Enterprise,17.36,68070,255.03,53854,33.0
+2025-09,2025,Sudeste,Distribuidores,Básico,6.95,84416,82.33,52021,33.0
+2025-09,2025,Sudeste,Distribuidores,Premium,9.13,82230,111.03,59330,33.0
+2025-09,2025,Sudeste,Distribuidores,Enterprise,14.83,53429,277.56,29924,33.0
+2025-09,2025,Sul,Online,Básico,8.21,98784,83.11,56583,23.43
+2025-09,2025,Sul,Online,Premium,9.97,79823,124.9,54149,23.43
+2025-09,2025,Sul,Online,Enterprise,15.49,71573,216.42,57091,23.43
+2025-09,2025,Sul,Loja física,Básico,5.76,66836,86.18,44315,23.43
+2025-09,2025,Sul,Loja física,Premium,8.64,73538,117.49,48940,23.43
+2025-09,2025,Sul,Loja física,Enterprise,12.63,63286,199.57,34996,23.43
+2025-09,2025,Sul,Distribuidores,Básico,5.25,48032,109.3,27987,23.43
+2025-09,2025,Sul,Distribuidores,Premium,6.99,55449,126.06,39234,23.43
+2025-09,2025,Sul,Distribuidores,Enterprise,9.86,37701,261.53,23174,23.43
+2025-10,2025,Norte,Online,Básico,3.94,55594,70.87,31472,10.9
+2025-10,2025,Norte,Online,Premium,5.33,40674,131.04,23680,10.9
+2025-10,2025,Norte,Online,Enterprise,7.73,26105,296.11,16521,10.9
+2025-10,2025,Norte,Loja física,Básico,2.78,31433,88.44,18608,10.9
+2025-10,2025,Norte,Loja física,Premium,4.05,25711,157.52,16680,10.9
+2025-10,2025,Norte,Loja física,Enterprise,5.37,19481,275.65,11556,10.9
+2025-10,2025,Norte,Distribuidores,Básico,2.29,29552,77.49,18321,10.9
+2025-10,2025,Norte,Distribuidores,Premium,3.4,33193,102.43,23394,10.9
+2025-10,2025,Norte,Distribuidores,Enterprise,4.46,20152,221.31,13159,10.9
+2025-10,2025,Nordeste,Online,Básico,6.03,83241,72.44,51604,17.55
+2025-10,2025,Nordeste,Online,Premium,7.52,65988,113.96,50887,17.55
+2025-10,2025,Nordeste,Online,Enterprise,11.62,43308,268.31,32504,17.55
+2025-10,2025,Nordeste,Loja física,Básico,5.01,45720,109.58,34083,17.55
+2025-10,2025,Nordeste,Loja física,Premium,6.24,45178,138.12,30322,17.55
+2025-10,2025,Nordeste,Loja física,Enterprise,9.87,39426,250.34,25512,17.55
+2025-10,2025,Nordeste,Distribuidores,Básico,3.63,43861,82.76,26525,17.55
+2025-10,2025,Nordeste,Distribuidores,Premium,5.43,35145,154.5,19844,17.55
+2025-10,2025,Nordeste,Distribuidores,Enterprise,7.99,31441,254.12,23320,17.55
+2025-10,2025,Centro-Oeste,Online,Básico,5.58,51211,108.96,29448,15.13
+2025-10,2025,Centro-Oeste,Online,Premium,7.06,59497,118.66,44864,15.13
+2025-10,2025,Centro-Oeste,Online,Enterprise,10.65,56700,187.83,45308,15.13
+2025-10,2025,Centro-Oeste,Loja física,Básico,3.95,38031,103.86,28498,15.13
+2025-10,2025,Centro-Oeste,Loja física,Premium,5.38,33889,158.75,25799,15.13
+2025-10,2025,Centro-Oeste,Loja física,Enterprise,7.57,28788,262.95,21635,15.13
+2025-10,2025,Centro-Oeste,Distribuidores,Básico,3.41,32000,106.56,17825,15.13
+2025-10,2025,Centro-Oeste,Distribuidores,Premium,4.55,27355,166.33,18899,15.13
+2025-10,2025,Centro-Oeste,Distribuidores,Enterprise,6.45,31257,206.35,24911,15.13
+2025-10,2025,Sudeste,Online,Básico,12.21,136135,89.69,85392,33.82
+2025-10,2025,Sudeste,Online,Premium,15.31,143999,106.32,87573,33.82
+2025-10,2025,Sudeste,Online,Enterprise,21.24,83720,253.7,46060,33.82
+2025-10,2025,Sudeste,Loja física,Básico,9.82,125800,78.06,73293,33.82
+2025-10,2025,Sudeste,Loja física,Premium,12.7,77292,164.31,58824,33.82
+2025-10,2025,Sudeste,Loja física,Enterprise,17.29,94444,183.07,65794,33.82
+2025-10,2025,Sudeste,Distribuidores,Básico,7.85,77745,100.97,59212,33.82
+2025-10,2025,Sudeste,Distribuidores,Premium,10.38,62066,167.24,39933,33.82
+2025-10,2025,Sudeste,Distribuidores,Enterprise,15.24,64746,235.38,37245,33.82
+2025-10,2025,Sul,Online,Básico,7.61,100848,75.46,59437,22.59
+2025-10,2025,Sul,Online,Premium,11.24,72315,155.43,57140,22.59
+2025-10,2025,Sul,Online,Enterprise,15.57,76177,204.39,60346,22.59
+2025-10,2025,Sul,Loja física,Básico,6.49,60569,107.15,45229,22.59
+2025-10,2025,Sul,Loja física,Premium,8.02,56786,141.23,33721,22.59
+2025-10,2025,Sul,Loja física,Enterprise,11.79,42657,276.39,24819,22.59
+2025-10,2025,Sul,Distribuidores,Básico,5.22,48355,107.95,38063,22.59
+2025-10,2025,Sul,Distribuidores,Premium,6.59,38856,169.6,30746,22.59
+2025-10,2025,Sul,Distribuidores,Enterprise,9.0,34048,264.33,26566,22.59
+2025-11,2025,Norte,Online,Básico,4.56,57838,78.84,39988,11.12
+2025-11,2025,Norte,Online,Premium,6.06,55166,109.85,40620,11.12
+2025-11,2025,Norte,Online,Enterprise,7.87,24785,317.53,14672,11.12
+2025-11,2025,Norte,Loja física,Básico,3.61,49082,73.55,35694,11.12
+2025-11,2025,Norte,Loja física,Premium,4.63,28567,162.07,18901,11.12
+2025-11,2025,Norte,Loja física,Enterprise,6.32,29403,214.94,16669,11.12
+2025-11,2025,Norte,Distribuidores,Básico,2.61,35118,74.32,19326,11.12
+2025-11,2025,Norte,Distribuidores,Premium,3.56,23532,151.28,18643,11.12
+2025-11,2025,Norte,Distribuidores,Enterprise,5.58,22406,249.03,14444,11.12
+2025-11,2025,Nordeste,Online,Básico,6.82,92087,74.06,61686,17.2
+2025-11,2025,Nordeste,Online,Premium,9.55,65604,145.57,47352,17.2
+2025-11,2025,Nordeste,Online,Enterprise,12.38,65048,190.32,49530,17.2
+2025-11,2025,Nordeste,Loja física,Básico,5.24,63323,82.75,49893,17.2
+2025-11,2025,Nordeste,Loja física,Premium,6.73,60137,111.91,38720,17.2
+2025-11,2025,Nordeste,Loja física,Enterprise,10.86,42324,256.59,32781,17.2
+2025-11,2025,Nordeste,Distribuidores,Básico,4.05,43195,93.76,30383,17.2
+2025-11,2025,Nordeste,Distribuidores,Premium,5.76,56376,102.17,44289,17.2
+2025-11,2025,Nordeste,Distribuidores,Enterprise,7.93,26036,304.57,15342,17.2
+2025-11,2025,Centro-Oeste,Online,Básico,5.47,69930,78.22,41782,14.57
+2025-11,2025,Centro-Oeste,Online,Premium,8.03,53341,150.54,39071,14.57
+2025-11,2025,Centro-Oeste,Online,Enterprise,10.87,49541,219.41,30189,14.57
+2025-11,2025,Centro-Oeste,Loja física,Básico,4.34,46731,92.87,35513,14.57
+2025-11,2025,Centro-Oeste,Loja física,Premium,5.88,46942,125.26,30836,14.57
+2025-11,2025,Centro-Oeste,Loja física,Enterprise,8.74,32052,272.68,22438,14.57
+2025-11,2025,Centro-Oeste,Distribuidores,Básico,3.56,50119,71.03,29705,14.57
+2025-11,2025,Centro-Oeste,Distribuidores,Premium,4.82,45583,105.74,34686,14.57
+2025-11,2025,Centro-Oeste,Distribuidores,Enterprise,7.0,29705,235.65,19969,14.57
+2025-11,2025,Sudeste,Online,Básico,13.34,181126,73.65,124258,33.71
+2025-11,2025,Sudeste,Online,Premium,16.47,101679,161.98,65313,33.71
+2025-11,2025,Sudeste,Online,Enterprise,24.93,114958,216.86,76592,33.71
+2025-11,2025,Sudeste,Loja física,Básico,9.95,123235,80.74,69678,33.71
+2025-11,2025,Sudeste,Loja física,Premium,14.43,98350,146.72,56199,33.71
+2025-11,2025,Sudeste,Loja física,Enterprise,19.61,76661,255.8,60767,33.71
+2025-11,2025,Sudeste,Distribuidores,Básico,8.44,91599,92.14,69633,33.71
+2025-11,2025,Sudeste,Distribuidores,Premium,11.66,90177,129.3,61670,33.71
+2025-11,2025,Sudeste,Distribuidores,Enterprise,17.04,69133,246.48,53260,33.71
+2025-11,2025,Sul,Online,Básico,8.86,121104,73.16,93939,23.4
+2025-11,2025,Sul,Online,Premium,12.26,90714,135.15,70313,23.4
+2025-11,2025,Sul,Online,Enterprise,18.02,65563,274.85,46226,23.4
+2025-11,2025,Sul,Loja física,Básico,6.68,66606,100.29,39511,23.4
+2025-11,2025,Sul,Loja física,Premium,10.22,60815,168.05,45739,23.4
+2025-11,2025,Sul,Loja física,Enterprise,12.93,54039,239.27,43072,23.4
+2025-11,2025,Sul,Distribuidores,Básico,5.63,51233,109.89,36211,23.4
+2025-11,2025,Sul,Distribuidores,Premium,7.99,67683,118.05,52637,23.4
+2025-11,2025,Sul,Distribuidores,Enterprise,11.73,61938,189.38,40075,23.4
+2025-12,2025,Norte,Online,Básico,4.22,50812,83.05,31455,10.92
+2025-12,2025,Norte,Online,Premium,5.68,35248,161.14,26317,10.92
+2025-12,2025,Norte,Online,Enterprise,8.45,33378,253.16,21859,10.92
+2025-12,2025,Norte,Loja física,Básico,3.38,44514,75.93,31025,10.92
+2025-12,2025,Norte,Loja física,Premium,4.76,28712,165.78,22430,10.92
+2025-12,2025,Norte,Loja física,Enterprise,6.7,34511,194.14,21449,10.92
+2025-12,2025,Norte,Distribuidores,Básico,2.76,32955,83.75,21510,10.92
+2025-12,2025,Norte,Distribuidores,Premium,3.59,26793,133.99,18815,10.92
+2025-12,2025,Norte,Distribuidores,Enterprise,4.91,22465,218.56,13163,10.92
+2025-12,2025,Nordeste,Online,Básico,6.95,71099,97.75,39793,17.36
+2025-12,2025,Nordeste,Online,Premium,9.68,78571,123.2,47880,17.36
+2025-12,2025,Nordeste,Online,Enterprise,13.73,44445,308.92,34411,17.36
+2025-12,2025,Nordeste,Loja física,Básico,5.05,49172,102.7,30770,17.36
+2025-12,2025,Nordeste,Loja física,Premium,7.03,52302,134.41,37869,17.36
+2025-12,2025,Nordeste,Loja física,Enterprise,9.89,32786,301.65,19133,17.36
+2025-12,2025,Nordeste,Distribuidores,Básico,4.7,53579,87.72,40530,17.36
+2025-12,2025,Nordeste,Distribuidores,Premium,5.62,43508,129.17,30951,17.36
+2025-12,2025,Nordeste,Distribuidores,Enterprise,8.03,38312,209.59,28963,17.36
+2025-12,2025,Centro-Oeste,Online,Básico,6.12,60968,100.38,46750,14.94
+2025-12,2025,Centro-Oeste,Online,Premium,8.26,60704,136.07,35799,14.94
+2025-12,2025,Centro-Oeste,Online,Enterprise,11.05,44032,250.95,25710,14.94
+2025-12,2025,Centro-Oeste,Loja física,Básico,4.98,47351,105.17,26385,14.94
+2025-12,2025,Centro-Oeste,Loja física,Premium,5.98,37773,158.31,28678,14.94
+2025-12,2025,Centro-Oeste,Loja física,Enterprise,8.75,35875,243.9,27964,14.94
+2025-12,2025,Centro-Oeste,Distribuidores,Básico,3.9,48171,80.96,36411,14.94
+2025-12,2025,Centro-Oeste,Distribuidores,Premium,5.03,34814,144.48,20225,14.94
+2025-12,2025,Centro-Oeste,Distribuidores,Enterprise,6.75,29076,232.15,20309,14.94
+2025-12,2025,Sudeste,Online,Básico,12.45,118775,104.82,82752,33.6
+2025-12,2025,Sudeste,Online,Premium,17.09,153342,111.45,118628,33.6
+2025-12,2025,Sudeste,Online,Enterprise,26.4,95499,276.44,59330,33.6
+2025-12,2025,Sudeste,Loja física,Básico,10.31,134736,76.52,93380,33.6
+2025-12,2025,Sudeste,Loja física,Premium,15.05,94062,160.0,66957,33.6
+2025-12,2025,Sudeste,Loja física,Enterprise,20.89,95970,217.67,62608,33.6
+2025-12,2025,Sudeste,Distribuidores,Básico,7.76,76672,101.21,56882,33.6
+2025-12,2025,Sudeste,Distribuidores,Premium,10.32,62999,163.81,44845,33.6
+2025-12,2025,Sudeste,Distribuidores,Enterprise,16.51,91124,181.18,55867,33.6
+2025-12,2025,Sul,Online,Básico,9.41,114449,82.22,90615,23.17
+2025-12,2025,Sul,Online,Premium,12.24,94393,129.67,60800,23.17
+2025-12,2025,Sul,Online,Enterprise,16.93,78641,215.28,52427,23.17
+2025-12,2025,Sul,Loja física,Básico,7.38,71671,102.97,46535,23.17
+2025-12,2025,Sul,Loja física,Premium,8.97,66048,135.81,47263,23.17
+2025-12,2025,Sul,Loja física,Enterprise,14.65,63040,232.39,44874,23.17
+2025-12,2025,Sul,Distribuidores,Básico,5.85,71393,81.94,41195,23.17
+2025-12,2025,Sul,Distribuidores,Premium,7.13,42141,169.19,29926,23.17
+2025-12,2025,Sul,Distribuidores,Enterprise,11.75,54257,216.56,39486,23.17
+2026-01,2026,Norte,Online,Básico,4.11,50152,81.95,29463,11.21
+2026-01,2026,Norte,Online,Premium,5.37,32948,162.98,24755,11.21
+2026-01,2026,Norte,Online,Enterprise,7.83,29659,264.0,21210,11.21
+2026-01,2026,Norte,Loja física,Básico,3.18,32169,98.85,22963,11.21
+2026-01,2026,Norte,Loja física,Premium,4.45,37660,118.16,24653,11.21
+2026-01,2026,Norte,Loja física,Enterprise,5.87,31740,184.94,23075,11.21
+2026-01,2026,Norte,Distribuidores,Básico,2.5,32216,77.6,23570,11.21
+2026-01,2026,Norte,Distribuidores,Premium,3.15,22922,137.42,17104,11.21
+2026-01,2026,Norte,Distribuidores,Enterprise,5.09,18572,274.06,12570,11.21
+2026-01,2026,Nordeste,Online,Básico,6.5,62723,103.63,48241,16.99
+2026-01,2026,Nordeste,Online,Premium,7.79,72919,106.83,42437,16.99
+2026-01,2026,Nordeste,Online,Enterprise,11.45,39055,293.17,28929,16.99
+2026-01,2026,Nordeste,Loja física,Básico,4.68,48153,97.19,30524,16.99
+2026-01,2026,Nordeste,Loja física,Premium,6.14,49171,124.87,36192,16.99
+2026-01,2026,Nordeste,Loja física,Enterprise,9.23,31791,290.33,20118,16.99
+2026-01,2026,Nordeste,Distribuidores,Básico,3.79,46355,81.76,35359,16.99
+2026-01,2026,Nordeste,Distribuidores,Premium,5.23,32555,160.65,22654,16.99
+2026-01,2026,Nordeste,Distribuidores,Enterprise,8.16,42954,189.97,33175,16.99
+2026-01,2026,Centro-Oeste,Online,Básico,5.31,50716,104.7,32732,14.73
+2026-01,2026,Centro-Oeste,Online,Premium,6.86,66101,103.78,50472,14.73
+2026-01,2026,Centro-Oeste,Online,Enterprise,9.68,46529,208.04,30350,14.73
+2026-01,2026,Centro-Oeste,Loja física,Básico,4.3,40466,106.26,26885,14.73
+2026-01,2026,Centro-Oeste,Loja física,Premium,5.5,36642,150.1,27288,14.73
+2026-01,2026,Centro-Oeste,Loja física,Enterprise,8.2,30558,268.34,18157,14.73
+2026-01,2026,Centro-Oeste,Distribuidores,Básico,3.47,49437,70.19,30570,14.73
+2026-01,2026,Centro-Oeste,Distribuidores,Premium,4.72,42218,111.8,31288,14.73
+2026-01,2026,Centro-Oeste,Distribuidores,Enterprise,6.56,22865,286.9,13079,14.73
+2026-01,2026,Sudeste,Online,Básico,12.05,126389,95.34,82260,33.75
+2026-01,2026,Sudeste,Online,Premium,16.95,133643,126.83,74764,33.75
+2026-01,2026,Sudeste,Online,Enterprise,21.78,93786,232.23,51912,33.75
+2026-01,2026,Sudeste,Loja física,Básico,9.2,89035,103.33,53211,33.75
+2026-01,2026,Sudeste,Loja física,Premium,12.98,90220,143.87,55233,33.75
+2026-01,2026,Sudeste,Loja física,Enterprise,18.87,82686,228.21,48142,33.75
+2026-01,2026,Sudeste,Distribuidores,Básico,7.43,79422,93.55,46998,33.75
+2026-01,2026,Sudeste,Distribuidores,Premium,10.62,87862,120.87,54712,33.75
+2026-01,2026,Sudeste,Distribuidores,Enterprise,15.18,57611,263.49,36551,33.75
+2026-01,2026,Sul,Online,Básico,8.59,78218,109.82,49721,23.31
+2026-01,2026,Sul,Online,Premium,11.48,91729,125.15,54771,23.31
+2026-01,2026,Sul,Online,Enterprise,16.76,54318,308.55,35352,23.31
+2026-01,2026,Sul,Loja física,Básico,6.19,62468,99.09,36406,23.31
+2026-01,2026,Sul,Loja física,Premium,8.95,63349,141.28,37518,23.31
+2026-01,2026,Sul,Loja física,Enterprise,12.25,45189,271.08,25276,23.31
+2026-01,2026,Sul,Distribuidores,Básico,5.49,68428,80.23,46783,23.31
+2026-01,2026,Sul,Distribuidores,Premium,6.41,37788,169.63,27037,23.31
+2026-01,2026,Sul,Distribuidores,Enterprise,10.26,56139,182.76,40556,23.31
+2026-02,2026,Norte,Online,Básico,3.85,45182,85.21,31031,10.93
+2026-02,2026,Norte,Online,Premium,5.18,46784,110.72,33862,10.93
+2026-02,2026,Norte,Online,Enterprise,7.7,34659,222.16,24795,10.93
+2026-02,2026,Norte,Loja física,Básico,3.2,39603,80.8,27777,10.93
+2026-02,2026,Norte,Loja física,Premium,3.92,24786,158.15,14282,10.93
+2026-02,2026,Norte,Loja física,Enterprise,6.24,31758,196.48,18372,10.93
+2026-02,2026,Norte,Distribuidores,Básico,2.34,30019,77.95,18009,10.93
+2026-02,2026,Norte,Distribuidores,Premium,3.2,23422,136.62,14062,10.93
+2026-02,2026,Norte,Distribuidores,Enterprise,4.98,22498,221.35,12595,10.93
+2026-02,2026,Nordeste,Online,Básico,6.21,79300,78.31,62114,17.26
+2026-02,2026,Nordeste,Online,Premium,8.06,80447,100.19,57753,17.26
+2026-02,2026,Nordeste,Online,Enterprise,12.8,43107,296.93,30918,17.26
+2026-02,2026,Nordeste,Loja física,Básico,4.69,63722,73.6,43198,17.26
+2026-02,2026,Nordeste,Loja física,Premium,6.87,64151,107.09,39386,17.26
+2026-02,2026,Nordeste,Loja física,Enterprise,9.2,28893,318.41,18029,17.26
+2026-02,2026,Nordeste,Distribuidores,Básico,3.96,53520,73.99,31773,17.26
+2026-02,2026,Nordeste,Distribuidores,Premium,4.91,40801,120.34,30617,17.26
+2026-02,2026,Nordeste,Distribuidores,Enterprise,7.46,26323,283.4,15102,17.26
+2026-02,2026,Centro-Oeste,Online,Básico,5.58,77672,71.84,59263,14.92
+2026-02,2026,Centro-Oeste,Online,Premium,7.34,65570,111.94,41924,14.92
+2026-02,2026,Centro-Oeste,Online,Enterprise,10.26,38419,267.05,29567,14.92
+2026-02,2026,Centro-Oeste,Loja física,Básico,4.01,39083,102.6,23282,14.92
+2026-02,2026,Centro-Oeste,Loja física,Premium,5.63,33640,167.36,20788,14.92
+2026-02,2026,Centro-Oeste,Loja física,Enterprise,8.14,27215,299.09,20410,14.92
+2026-02,2026,Centro-Oeste,Distribuidores,Básico,3.51,34452,101.88,19922,14.92
+2026-02,2026,Centro-Oeste,Distribuidores,Premium,4.72,45336,104.11,35616,14.92
+2026-02,2026,Centro-Oeste,Distribuidores,Enterprise,6.27,26317,238.24,18361,14.92
+2026-02,2026,Sudeste,Online,Básico,12.52,128886,97.14,76727,33.67
+2026-02,2026,Sudeste,Online,Premium,15.62,124860,125.1,69572,33.67
+2026-02,2026,Sudeste,Online,Enterprise,23.77,79926,297.4,63410,33.67
+2026-02,2026,Sudeste,Loja física,Básico,8.99,84160,106.82,48664,33.67
+2026-02,2026,Sudeste,Loja física,Premium,12.56,121681,103.22,74882,33.67
+2026-02,2026,Sudeste,Loja física,Enterprise,17.92,64312,278.64,46271,33.67
+2026-02,2026,Sudeste,Distribuidores,Básico,7.97,85634,93.07,59194,33.67
+2026-02,2026,Sudeste,Distribuidores,Premium,10.97,74681,146.89,47390,33.67
+2026-02,2026,Sudeste,Distribuidores,Enterprise,14.83,53329,278.08,30600,33.67
+2026-02,2026,Sul,Online,Básico,8.38,104828,79.94,66716,23.22
+2026-02,2026,Sul,Online,Premium,11.19,88151,126.94,66973,23.22
+2026-02,2026,Sul,Online,Enterprise,15.93,50048,318.29,28209,23.22
+2026-02,2026,Sul,Loja física,Básico,6.68,87572,76.28,66748,23.22
+2026-02,2026,Sul,Loja física,Premium,9.2,57192,160.86,32526,23.22
+2026-02,2026,Sul,Loja física,Enterprise,12.61,59002,213.72,46761,23.22
+2026-02,2026,Sul,Distribuidores,Básico,4.85,61462,78.91,43688,23.22
+2026-02,2026,Sul,Distribuidores,Premium,6.86,58909,116.45,39161,23.22
+2026-02,2026,Sul,Distribuidores,Enterprise,10.59,43628,242.73,33338,23.22
+2026-03,2026,Norte,Online,Básico,3.9,52173,74.75,35182,11.01
+2026-03,2026,Norte,Online,Premium,5.38,50191,107.19,32778,11.01
+2026-03,2026,Norte,Online,Enterprise,7.68,42661,180.02,24432,11.01
+2026-03,2026,Norte,Loja física,Básico,3.2,33769,94.76,21144,11.01
+2026-03,2026,Norte,Loja física,Premium,4.2,36687,114.48,26336,11.01
+2026-03,2026,Norte,Loja física,Enterprise,6.53,28284,230.87,15939,11.01
+2026-03,2026,Norte,Distribuidores,Básico,2.41,27330,88.18,18858,11.01
+2026-03,2026,Norte,Distribuidores,Premium,3.42,25691,133.12,18350,11.01
+2026-03,2026,Norte,Distribuidores,Enterprise,5.04,25719,195.96,19027,11.01
+2026-03,2026,Nordeste,Online,Básico,5.99,71607,83.65,54240,17.46
+2026-03,2026,Nordeste,Online,Premium,8.99,74642,120.44,50793,17.46
+2026-03,2026,Nordeste,Online,Enterprise,12.52,67163,186.41,39695,17.46
+2026-03,2026,Nordeste,Loja física,Básico,4.73,47937,98.67,35012,17.46
+2026-03,2026,Nordeste,Loja física,Premium,6.27,43919,142.76,26214,17.46
+2026-03,2026,Nordeste,Loja física,Enterprise,10.37,44125,235.01,29310,17.46
+2026-03,2026,Nordeste,Distribuidores,Básico,4.2,42566,98.67,24558,17.46
+2026-03,2026,Nordeste,Distribuidores,Premium,5.28,32027,164.86,24320,17.46
+2026-03,2026,Nordeste,Distribuidores,Enterprise,7.87,27316,288.1,18100,17.46
+2026-03,2026,Centro-Oeste,Online,Básico,5.55,51270,108.25,29924,15.28
+2026-03,2026,Centro-Oeste,Online,Premium,7.21,52577,137.13,29555,15.28
+2026-03,2026,Centro-Oeste,Online,Enterprise,11.19,37622,297.43,25234,15.28
+2026-03,2026,Centro-Oeste,Loja física,Básico,4.34,40617,106.85,24138,15.28
+2026-03,2026,Centro-Oeste,Loja física,Premium,5.85,38708,151.13,22531,15.28
+2026-03,2026,Centro-Oeste,Loja física,Enterprise,8.22,31126,264.08,23987,15.28
+2026-03,2026,Centro-Oeste,Distribuidores,Básico,3.47,40637,85.39,32301,15.28
+2026-03,2026,Centro-Oeste,Distribuidores,Premium,4.93,32144,153.37,19877,15.28
+2026-03,2026,Centro-Oeste,Distribuidores,Enterprise,7.19,22762,315.87,15096,15.28
+2026-03,2026,Sudeste,Online,Básico,11.35,131198,86.51,95119,33.63
+2026-03,2026,Sudeste,Online,Premium,16.71,138190,120.92,100239,33.63
+2026-03,2026,Sudeste,Online,Enterprise,24.65,88142,279.66,69092,33.63
+2026-03,2026,Sudeste,Loja física,Básico,9.85,126217,78.04,89114,33.63
+2026-03,2026,Sudeste,Loja física,Premium,12.43,100104,124.17,71884,33.63
+2026-03,2026,Sudeste,Loja física,Enterprise,20.08,74093,271.01,58502,33.63
+2026-03,2026,Sudeste,Distribuidores,Básico,7.72,78960,97.77,49791,33.63
+2026-03,2026,Sudeste,Distribuidores,Premium,9.65,77410,124.66,51871,33.63
+2026-03,2026,Sudeste,Distribuidores,Enterprise,15.08,55157,273.4,36093,33.63
+2026-03,2026,Sul,Online,Básico,8.57,82674,103.66,51380,22.61
+2026-03,2026,Sul,Online,Premium,11.6,74083,156.58,50427,22.61
+2026-03,2026,Sul,Online,Enterprise,14.72,73471,200.35,52720,22.61
+2026-03,2026,Sul,Loja física,Básico,6.28,62793,100.01,37062,22.61
+2026-03,2026,Sul,Loja física,Premium,8.49,72230,117.54,54883,22.61
+2026-03,2026,Sul,Loja física,Enterprise,13.13,59325,221.32,43805,22.61
+2026-03,2026,Sul,Distribuidores,Básico,4.88,47581,102.56,27388,22.61
+2026-03,2026,Sul,Distribuidores,Premium,7.45,49090,151.76,37613,22.61
+2026-03,2026,Sul,Distribuidores,Enterprise,10.59,40954,258.58,24957,22.61
+2026-04,2026,Norte,Online,Básico,4.15,40706,101.95,25315,11.19
+2026-04,2026,Norte,Online,Premium,5.44,32999,164.85,21346,11.19
+2026-04,2026,Norte,Online,Enterprise,8.24,26024,316.62,16347,11.19
+2026-04,2026,Norte,Loja física,Básico,3.2,45377,70.52,27808,11.19
+2026-04,2026,Norte,Loja física,Premium,4.32,27932,154.66,21438,11.19
+2026-04,2026,Norte,Loja física,Enterprise,6.47,21033,307.61,15273,11.19
+2026-04,2026,Norte,Distribuidores,Básico,2.6,25948,100.2,17817,11.19
+2026-04,2026,Norte,Distribuidores,Premium,3.45,22354,154.33,17683,11.19
+2026-04,2026,Norte,Distribuidores,Enterprise,4.75,23188,204.84,16710,11.19
+2026-04,2026,Nordeste,Online,Básico,6.01,78102,76.95,52989,16.99
+2026-04,2026,Nordeste,Online,Premium,8.27,63615,130.0,43840,16.99
+2026-04,2026,Nordeste,Online,Enterprise,11.51,43971,261.76,26987,16.99
+2026-04,2026,Nordeste,Loja física,Básico,4.93,50106,98.39,29497,16.99
+2026-04,2026,Nordeste,Loja física,Premium,6.38,52047,122.58,29287,16.99
+2026-04,2026,Nordeste,Loja física,Enterprise,10.47,39332,266.19,28140,16.99
+2026-04,2026,Nordeste,Distribuidores,Básico,4.05,43590,92.91,27876,16.99
+2026-04,2026,Nordeste,Distribuidores,Premium,5.65,46216,122.25,27960,16.99
+2026-04,2026,Nordeste,Distribuidores,Enterprise,7.44,39252,189.54,26545,16.99
+2026-04,2026,Centro-Oeste,Online,Básico,5.39,58919,91.48,33759,14.82
+2026-04,2026,Centro-Oeste,Online,Premium,6.96,60558,114.93,38331,14.82
+2026-04,2026,Centro-Oeste,Online,Enterprise,10.32,49007,210.58,36175,14.82
+2026-04,2026,Centro-Oeste,Loja física,Básico,4.39,39956,109.87,30203,14.82
+2026-04,2026,Centro-Oeste,Loja física,Premium,6.27,62313,100.62,44693,14.82
+2026-04,2026,Centro-Oeste,Loja física,Enterprise,8.37,27296,306.63,19200,14.82
+2026-04,2026,Centro-Oeste,Distribuidores,Básico,3.56,32853,108.36,23675,14.82
+2026-04,2026,Centro-Oeste,Distribuidores,Premium,4.53,27601,164.12,21701,14.82
+2026-04,2026,Centro-Oeste,Distribuidores,Enterprise,6.63,25935,255.63,16098,14.82
+2026-04,2026,Sudeste,Online,Básico,12.96,125972,102.88,81093,34.56
+2026-04,2026,Sudeste,Online,Premium,17.0,129583,131.19,72691,34.56
+2026-04,2026,Sudeste,Online,Enterprise,25.02,120898,206.95,82026,34.56
+2026-04,2026,Sudeste,Loja física,Básico,10.43,135984,76.7,107300,34.56
+2026-04,2026,Sudeste,Loja física,Premium,13.05,129837,100.51,73535,34.56
+2026-04,2026,Sudeste,Loja física,Enterprise,19.33,67048,288.3,51374,34.56
+2026-04,2026,Sudeste,Distribuidores,Básico,7.69,103694,74.16,70972,34.56
+2026-04,2026,Sudeste,Distribuidores,Premium,10.72,63680,168.34,47365,34.56
+2026-04,2026,Sudeste,Distribuidores,Enterprise,15.4,49427,311.57,36413,34.56
+2026-04,2026,Sul,Online,Básico,7.86,88944,88.37,56295,22.44
+2026-04,2026,Sul,Online,Premium,10.36,99807,103.8,74710,22.44
+2026-04,2026,Sul,Online,Enterprise,16.23,62305,260.49,37813,22.44
+2026-04,2026,Sul,Loja física,Básico,6.4,74836,85.52,52950,22.44
+2026-04,2026,Sul,Loja física,Premium,8.78,86776,101.18,62333,22.44
+2026-04,2026,Sul,Loja física,Enterprise,12.93,47924,269.8,33766,22.44
+2026-04,2026,Sul,Distribuidores,Básico,5.54,59302,93.42,43007,22.44
+2026-04,2026,Sul,Distribuidores,Premium,6.61,40070,164.96,23101,22.44
+2026-04,2026,Sul,Distribuidores,Enterprise,10.76,48427,222.19,27682,22.44
+2026-05,2026,Norte,Online,Básico,4.18,47765,87.51,30988,11.0
+2026-05,2026,Norte,Online,Premium,5.48,41147,133.18,28118,11.0
+2026-05,2026,Norte,Online,Enterprise,7.3,31098,234.74,23303,11.0
+2026-05,2026,Norte,Loja física,Básico,3.23,29794,108.41,17459,11.0
+2026-05,2026,Norte,Loja física,Premium,4.4,26830,163.99,20089,11.0
+2026-05,2026,Norte,Loja física,Enterprise,6.43,27686,232.24,21799,11.0
+2026-05,2026,Norte,Distribuidores,Básico,2.59,28091,92.2,16315,11.0
+2026-05,2026,Norte,Distribuidores,Premium,3.15,22219,141.77,15204,11.0
+2026-05,2026,Norte,Distribuidores,Enterprise,5.31,23848,222.66,17577,11.0
+2026-05,2026,Nordeste,Online,Básico,6.8,81194,83.75,53032,17.4
+2026-05,2026,Nordeste,Online,Premium,8.72,64174,135.88,37877,17.4
+2026-05,2026,Nordeste,Online,Enterprise,11.8,39749,296.86,23793,17.4
+2026-05,2026,Nordeste,Loja física,Básico,4.85,47553,101.99,36285,17.4
+2026-05,2026,Nordeste,Loja física,Premium,7.2,43565,165.27,34790,17.4
+2026-05,2026,Nordeste,Loja física,Enterprise,9.82,38217,256.95,23796,17.4
+2026-05,2026,Nordeste,Distribuidores,Básico,3.81,51535,73.93,37692,17.4
+2026-05,2026,Nordeste,Distribuidores,Premium,5.44,44170,123.16,25709,17.4
+2026-05,2026,Nordeste,Distribuidores,Enterprise,8.1,41750,194.01,29428,17.4
+2026-05,2026,Centro-Oeste,Online,Básico,5.86,70849,82.71,46948,15.25
+2026-05,2026,Centro-Oeste,Online,Premium,7.48,61614,121.4,42885,15.25
+2026-05,2026,Centro-Oeste,Online,Enterprise,10.77,46617,231.03,29325,15.25
+2026-05,2026,Centro-Oeste,Loja física,Básico,4.36,62117,70.19,37987,15.25
+2026-05,2026,Centro-Oeste,Loja física,Premium,5.62,37024,151.79,24399,15.25
+2026-05,2026,Centro-Oeste,Loja física,Enterprise,8.99,45221,198.8,33157,15.25
+2026-05,2026,Centro-Oeste,Distribuidores,Básico,3.74,42255,88.51,27029,15.25
+2026-05,2026,Centro-Oeste,Distribuidores,Premium,4.56,32895,138.62,19537,15.25
+2026-05,2026,Centro-Oeste,Distribuidores,Enterprise,6.94,23300,297.85,17817,15.25
+2026-05,2026,Sudeste,Online,Básico,11.57,126392,91.54,77833,33.74
+2026-05,2026,Sudeste,Online,Premium,17.38,164973,105.35,93844,33.74
+2026-05,2026,Sudeste,Online,Enterprise,21.9,87250,251.0,48667,33.74
+2026-05,2026,Sudeste,Loja física,Básico,9.95,115415,86.21,80503,33.74
+2026-05,2026,Sudeste,Loja física,Premium,13.94,100569,138.61,68976,33.74
+2026-05,2026,Sudeste,Loja física,Enterprise,20.5,83302,246.09,61959,33.74
+2026-05,2026,Sudeste,Distribuidores,Básico,7.69,97428,78.93,72392,33.74
+2026-05,2026,Sudeste,Distribuidores,Premium,10.87,90304,120.37,60158,33.74
+2026-05,2026,Sudeste,Distribuidores,Enterprise,15.21,64572,235.55,43621,33.74
+2026-05,2026,Sul,Online,Básico,8.61,82852,103.92,62274,22.61
+2026-05,2026,Sul,Online,Premium,11.39,102051,111.61,69245,22.61
+2026-05,2026,Sul,Online,Enterprise,16.08,78408,205.08,61721,22.61
+2026-05,2026,Sul,Loja física,Básico,6.88,63287,108.71,46451,22.61
+2026-05,2026,Sul,Loja física,Premium,8.93,71371,125.12,43158,22.61
+2026-05,2026,Sul,Loja física,Enterprise,12.95,68591,188.8,44060,22.61
+2026-05,2026,Sul,Distribuidores,Básico,4.98,63625,78.27,49432,22.61
+2026-05,2026,Sul,Distribuidores,Premium,7.0,52679,132.88,34960,22.61
+2026-05,2026,Sul,Distribuidores,Enterprise,9.63,30351,317.28,19152,22.61
+2026-06,2026,Norte,Online,Básico,4.18,46009,90.85,34847,10.95
+2026-06,2026,Norte,Online,Premium,5.68,47960,118.43,32904,10.95
+2026-06,2026,Norte,Online,Enterprise,7.41,27291,271.51,17502,10.95
+2026-06,2026,Norte,Loja física,Básico,3.31,32005,103.42,21736,10.95
+2026-06,2026,Norte,Loja física,Premium,4.23,25869,163.51,17567,10.95
+2026-06,2026,Norte,Loja física,Enterprise,6.11,20266,301.48,13612,10.95
+2026-06,2026,Norte,Distribuidores,Básico,2.58,27397,94.17,18505,10.95
+2026-06,2026,Norte,Distribuidores,Premium,3.25,29124,111.59,16579,10.95
+2026-06,2026,Norte,Distribuidores,Enterprise,5.12,24426,209.61,14575,10.95
+2026-06,2026,Nordeste,Online,Básico,6.3,63836,98.69,36998,17.12
+2026-06,2026,Nordeste,Online,Premium,8.22,52430,156.78,38277,17.12
+2026-06,2026,Nordeste,Online,Enterprise,12.42,50277,247.03,30300,17.12
+2026-06,2026,Nordeste,Loja física,Básico,4.88,47227,103.33,26239,17.12
+2026-06,2026,Nordeste,Loja física,Premium,6.37,45454,140.14,26830,17.12
+2026-06,2026,Nordeste,Loja física,Enterprise,10.18,54881,185.49,38036,17.12
+2026-06,2026,Nordeste,Distribuidores,Básico,3.83,47678,80.33,28368,17.12
+2026-06,2026,Nordeste,Distribuidores,Premium,5.9,41561,141.96,28714,17.12
+2026-06,2026,Nordeste,Distribuidores,Enterprise,7.36,26216,280.74,18755,17.12
+2026-06,2026,Centro-Oeste,Online,Básico,5.37,73130,73.43,48434,15.33
+2026-06,2026,Centro-Oeste,Online,Premium,8.0,49779,160.71,29501,15.33
+2026-06,2026,Centro-Oeste,Online,Enterprise,11.32,42859,264.12,32086,15.33
+2026-06,2026,Centro-Oeste,Loja física,Básico,4.68,60559,77.28,43294,15.33
+2026-06,2026,Centro-Oeste,Loja física,Premium,5.71,37892,150.69,24086,15.33
+2026-06,2026,Centro-Oeste,Loja física,Enterprise,8.54,32511,262.68,19748,15.33
+2026-06,2026,Centro-Oeste,Distribuidores,Básico,3.49,46946,74.34,28195,15.33
+2026-06,2026,Centro-Oeste,Distribuidores,Premium,5.02,37099,135.31,24297,15.33
+2026-06,2026,Centro-Oeste,Distribuidores,Enterprise,6.49,33543,193.48,22439,15.33
+2026-06,2026,Sudeste,Online,Básico,12.61,176215,71.56,131450,33.56
+2026-06,2026,Sudeste,Online,Premium,16.52,152637,108.23,102352,33.56
+2026-06,2026,Sudeste,Online,Enterprise,22.53,85182,264.49,64472,33.56
+2026-06,2026,Sudeste,Loja física,Básico,10.54,104366,100.99,74340,33.56
+2026-06,2026,Sudeste,Loja física,Premium,13.26,105296,125.93,59056,33.56
+2026-06,2026,Sudeste,Loja física,Enterprise,19.25,90746,212.13,68111,33.56
+2026-06,2026,Sudeste,Distribuidores,Básico,8.29,97243,85.25,67803,33.56
+2026-06,2026,Sudeste,Distribuidores,Premium,10.98,71619,153.31,51864,33.56
+2026-06,2026,Sudeste,Distribuidores,Enterprise,14.34,72154,198.74,48291,33.56
+2026-06,2026,Sul,Online,Básico,8.1,77615,104.36,48184,23.03
+2026-06,2026,Sul,Online,Premium,11.97,93072,128.61,55587,23.03
+2026-06,2026,Sul,Online,Enterprise,16.92,58240,290.52,40447,23.03
+2026-06,2026,Sul,Loja física,Básico,6.36,90482,70.29,64571,23.03
+2026-06,2026,Sul,Loja física,Premium,9.3,76160,122.11,48785,23.03
+2026-06,2026,Sul,Loja física,Enterprise,12.37,45608,271.22,27976,23.03
+2026-06,2026,Sul,Distribuidores,Básico,5.73,65907,86.94,42273,23.03
+2026-06,2026,Sul,Distribuidores,Premium,6.97,47209,147.64,34875,23.03
+2026-06,2026,Sul,Distribuidores,Enterprise,10.33,35653,289.73,23909,23.03
+2026-07,2026,Norte,Online,Básico,4.0,43383,92.2,26613,10.92
+2026-07,2026,Norte,Online,Premium,5.27,42465,124.1,30845,10.92
+2026-07,2026,Norte,Online,Enterprise,8.19,27327,299.7,19533,10.92
+2026-07,2026,Norte,Loja física,Básico,3.39,38584,87.86,27966,10.92
+2026-07,2026,Norte,Loja física,Premium,4.12,35822,115.01,23289,10.92
+2026-07,2026,Norte,Loja física,Enterprise,6.15,23922,257.08,17325,10.92
+2026-07,2026,Norte,Distribuidores,Básico,2.7,35326,76.43,27947,10.92
+2026-07,2026,Norte,Distribuidores,Premium,3.21,30174,106.38,17691,10.92
+2026-07,2026,Norte,Distribuidores,Enterprise,5.39,22369,240.95,12661,10.92
+2026-07,2026,Nordeste,Online,Básico,6.21,84836,73.2,47460,17.3
+2026-07,2026,Nordeste,Online,Premium,8.51,50381,168.91,35442,17.3
+2026-07,2026,Nordeste,Online,Enterprise,12.61,45096,279.62,31538,17.3
+2026-07,2026,Nordeste,Loja física,Básico,5.57,54177,102.81,38469,17.3
+2026-07,2026,Nordeste,Loja física,Premium,6.87,60199,114.12,42995,17.3
+2026-07,2026,Nordeste,Loja física,Enterprise,10.55,47945,220.04,26772,17.3
+2026-07,2026,Nordeste,Distribuidores,Básico,4.23,46673,90.63,28373,17.3
+2026-07,2026,Nordeste,Distribuidores,Premium,5.26,51307,102.52,31287,17.3
+2026-07,2026,Nordeste,Distribuidores,Enterprise,7.4,36626,202.04,29271,17.3
+2026-07,2026,Centro-Oeste,Online,Básico,5.86,69654,84.13,45190,14.96
+2026-07,2026,Centro-Oeste,Online,Premium,7.58,55637,136.24,40850,14.96
+2026-07,2026,Centro-Oeste,Online,Enterprise,10.1,52434,192.62,32567,14.96
+2026-07,2026,Centro-Oeste,Loja física,Básico,4.72,44277,106.6,28205,14.96
+2026-07,2026,Centro-Oeste,Loja física,Premium,6.43,53870,119.36,37794,14.96
+2026-07,2026,Centro-Oeste,Loja física,Enterprise,8.25,26599,310.16,18452,14.96
+2026-07,2026,Centro-Oeste,Distribuidores,Básico,3.45,39981,86.29,23053,14.96
+2026-07,2026,Centro-Oeste,Distribuidores,Premium,4.46,36981,120.6,29094,14.96
+2026-07,2026,Centro-Oeste,Distribuidores,Enterprise,7.28,23189,313.94,17832,14.96
+2026-07,2026,Sudeste,Online,Básico,13.12,141075,93.0,102074,33.85
+2026-07,2026,Sudeste,Online,Premium,17.9,128389,139.42,95327,33.85
+2026-07,2026,Sudeste,Online,Enterprise,25.15,79950,314.57,53143,33.85
+2026-07,2026,Sudeste,Loja física,Básico,9.93,106237,93.47,59156,33.85
+2026-07,2026,Sudeste,Loja física,Premium,12.51,119450,104.73,84620,33.85
+2026-07,2026,Sudeste,Loja física,Enterprise,20.85,75881,274.77,46096,33.85
+2026-07,2026,Sudeste,Distribuidores,Básico,7.76,71705,108.22,48696,33.85
+2026-07,2026,Sudeste,Distribuidores,Premium,9.83,62116,158.25,38018,33.85
+2026-07,2026,Sudeste,Distribuidores,Enterprise,14.45,52675,274.32,39783,33.85
+2026-07,2026,Sul,Online,Básico,7.96,74212,107.26,49658,22.96
+2026-07,2026,Sul,Online,Premium,11.12,68388,162.6,42213,22.96
+2026-07,2026,Sul,Online,Enterprise,17.7,64214,275.64,49925,22.96
+2026-07,2026,Sul,Loja física,Básico,6.83,87575,77.99,64267,22.96
+2026-07,2026,Sul,Loja física,Premium,9.66,84388,114.47,50691,22.96
+2026-07,2026,Sul,Loja física,Enterprise,12.68,47561,266.6,28013,22.96
+2026-07,2026,Sul,Distribuidores,Básico,5.12,47935,106.81,34463,22.96
+2026-07,2026,Sul,Distribuidores,Premium,7.48,52318,142.97,38770,22.96
+2026-07,2026,Sul,Distribuidores,Enterprise,10.64,57228,185.92,38375,22.96
+2026-08,2026,Norte,Online,Básico,4.2,46827,89.69,37290,11.13
+2026-08,2026,Norte,Online,Premium,5.84,36316,160.81,24429,11.13
+2026-08,2026,Norte,Online,Enterprise,8.57,27803,308.24,17239,11.13
+2026-08,2026,Norte,Loja física,Básico,3.15,33845,93.07,19072,11.13
+2026-08,2026,Norte,Loja física,Premium,4.6,34462,133.48,23613,11.13
+2026-08,2026,Norte,Loja física,Enterprise,6.37,27092,235.12,19549,11.13
+2026-08,2026,Norte,Distribuidores,Básico,2.5,22923,109.06,16609,11.13
+2026-08,2026,Norte,Distribuidores,Premium,3.49,23542,148.24,13017,11.13
+2026-08,2026,Norte,Distribuidores,Enterprise,4.86,18596,261.34,11740,11.13
+2026-08,2026,Nordeste,Online,Básico,6.68,83094,80.39,57097,17.14
+2026-08,2026,Nordeste,Online,Premium,8.38,63012,132.99,44314,17.14
+2026-08,2026,Nordeste,Online,Enterprise,12.41,49673,249.83,29934,17.14
+2026-08,2026,Nordeste,Loja física,Básico,5.42,63847,84.89,48752,17.14
+2026-08,2026,Nordeste,Loja física,Premium,6.75,59952,112.59,34939,17.14
+2026-08,2026,Nordeste,Loja física,Enterprise,10.27,48443,212.0,27853,17.14
+2026-08,2026,Nordeste,Distribuidores,Básico,4.04,50862,79.43,33469,17.14
+2026-08,2026,Nordeste,Distribuidores,Premium,5.49,49813,110.21,39341,17.14
+2026-08,2026,Nordeste,Distribuidores,Enterprise,7.66,26162,292.79,15544,17.14
+2026-08,2026,Centro-Oeste,Online,Básico,5.66,51538,109.82,39289,15.06
+2026-08,2026,Centro-Oeste,Online,Premium,7.57,50319,150.44,37554,15.06
+2026-08,2026,Centro-Oeste,Online,Enterprise,10.59,40935,258.7,28325,15.06
+2026-08,2026,Centro-Oeste,Loja física,Básico,4.45,45584,97.62,25755,15.06
+2026-08,2026,Centro-Oeste,Loja física,Premium,6.34,47540,133.36,33632,15.06
+2026-08,2026,Centro-Oeste,Loja física,Enterprise,8.68,38263,226.85,24497,15.06
+2026-08,2026,Centro-Oeste,Distribuidores,Básico,3.66,34119,107.27,20963,15.06
+2026-08,2026,Centro-Oeste,Distribuidores,Premium,4.46,41109,108.49,31524,15.06
+2026-08,2026,Centro-Oeste,Distribuidores,Enterprise,7.52,36179,207.85,25107,15.06
+2026-08,2026,Sudeste,Online,Básico,12.91,167705,76.98,124953,33.45
+2026-08,2026,Sudeste,Online,Premium,16.42,111609,147.12,74987,33.45
+2026-08,2026,Sudeste,Online,Enterprise,25.29,83040,304.55,53583,33.45
+2026-08,2026,Sudeste,Loja física,Básico,9.74,102235,95.27,59931,33.45
+2026-08,2026,Sudeste,Loja física,Premium,12.73,81321,156.54,51585,33.45
+2026-08,2026,Sudeste,Loja física,Enterprise,19.91,76568,260.03,58362,33.45
+2026-08,2026,Sudeste,Distribuidores,Básico,7.51,98195,76.48,59609,33.45
+2026-08,2026,Sudeste,Distribuidores,Premium,10.44,86718,120.39,53493,33.45
+2026-08,2026,Sudeste,Distribuidores,Enterprise,15.96,73221,217.97,48415,33.45
+2026-08,2026,Sul,Online,Básico,9.12,107890,84.53,75170,23.22
+2026-08,2026,Sul,Online,Premium,12.35,95751,128.98,57064,23.22
+2026-08,2026,Sul,Online,Enterprise,15.39,54595,281.89,39063,23.22
+2026-08,2026,Sul,Loja física,Básico,7.38,75283,98.03,42912,23.22
+2026-08,2026,Sul,Loja física,Premium,8.7,81149,107.21,45926,23.22
+2026-08,2026,Sul,Loja física,Enterprise,14.14,55066,256.78,30649,23.22
+2026-08,2026,Sul,Distribuidores,Básico,5.42,53876,100.6,30753,23.22
+2026-08,2026,Sul,Distribuidores,Premium,7.07,63768,110.87,45511,23.22
+2026-08,2026,Sul,Distribuidores,Enterprise,11.32,50691,223.31,31015,23.22
+2026-09,2026,Norte,Online,Básico,4.01,42183,95.06,24585,11.16
+2026-09,2026,Norte,Online,Premium,5.84,57254,102.0,40987,11.16
+2026-09,2026,Norte,Online,Enterprise,8.49,37644,225.53,25185,11.16
+2026-09,2026,Norte,Loja física,Básico,3.57,38965,91.62,24084,11.16
+2026-09,2026,Norte,Loja física,Premium,4.39,26151,167.87,18943,11.16
+2026-09,2026,Norte,Loja física,Enterprise,6.09,23097,263.66,16347,11.16
+2026-09,2026,Norte,Distribuidores,Básico,2.72,29386,92.56,20007,11.16
+2026-09,2026,Norte,Distribuidores,Premium,3.62,29750,121.68,18944,11.16
+2026-09,2026,Norte,Distribuidores,Enterprise,5.17,17665,292.66,11667,11.16
+2026-09,2026,Nordeste,Online,Básico,6.48,80607,80.39,50451,16.91
+2026-09,2026,Nordeste,Online,Premium,8.12,51693,157.08,39389,16.91
+2026-09,2026,Nordeste,Online,Enterprise,12.47,50755,245.69,28020,16.91
+2026-09,2026,Nordeste,Loja física,Básico,5.65,52373,107.88,35051,16.91
+2026-09,2026,Nordeste,Loja física,Premium,6.5,49950,130.13,31130,16.91
+2026-09,2026,Nordeste,Loja física,Enterprise,9.79,54085,181.01,34798,16.91
+2026-09,2026,Nordeste,Distribuidores,Básico,4.18,45228,92.42,29338,16.91
+2026-09,2026,Nordeste,Distribuidores,Premium,5.34,35224,151.6,22805,16.91
+2026-09,2026,Nordeste,Distribuidores,Enterprise,8.03,37035,216.82,24278,16.91
+2026-09,2026,Centro-Oeste,Online,Básico,5.47,54384,100.58,42282,15.31
+2026-09,2026,Centro-Oeste,Online,Premium,7.99,54015,147.92,33552,15.31
+2026-09,2026,Centro-Oeste,Online,Enterprise,11.47,39116,293.23,25551,15.31
+2026-09,2026,Centro-Oeste,Loja física,Básico,4.83,62483,77.3,38889,15.31
+2026-09,2026,Centro-Oeste,Loja física,Premium,6.22,43423,143.24,26836,15.31
+2026-09,2026,Centro-Oeste,Loja física,Enterprise,9.0,43627,206.29,24206,15.31
+2026-09,2026,Centro-Oeste,Distribuidores,Básico,3.39,37089,91.4,22123,15.31
+2026-09,2026,Centro-Oeste,Distribuidores,Premium,4.56,38370,118.84,27964,15.31
+2026-09,2026,Centro-Oeste,Distribuidores,Enterprise,7.32,34432,212.59,20234,15.31
+2026-09,2026,Sudeste,Online,Básico,12.7,151768,83.68,95294,34.05
+2026-09,2026,Sudeste,Online,Premium,17.77,104615,169.86,69665,34.05
+2026-09,2026,Sudeste,Online,Enterprise,25.73,113733,226.23,86537,34.05
+2026-09,2026,Sudeste,Loja física,Básico,10.91,151024,72.24,112348,34.05
+2026-09,2026,Sudeste,Loja física,Premium,12.63,95026,132.91,56830,34.05
+2026-09,2026,Sudeste,Loja física,Enterprise,20.74,70443,294.42,53329,34.05
+2026-09,2026,Sudeste,Distribuidores,Básico,7.65,75945,100.73,46496,34.05
+2026-09,2026,Sudeste,Distribuidores,Premium,11.32,86405,131.01,63456,34.05
+2026-09,2026,Sudeste,Distribuidores,Enterprise,14.56,59545,244.52,44226,34.05
+2026-09,2026,Sul,Online,Básico,8.72,79795,109.28,53319,22.57
+2026-09,2026,Sul,Online,Premium,11.93,97907,121.85,61756,22.57
+2026-09,2026,Sul,Online,Enterprise,17.15,92248,185.91,72355,22.57
+2026-09,2026,Sul,Loja física,Básico,6.98,87108,80.13,61814,22.57
+2026-09,2026,Sul,Loja física,Premium,8.83,54462,162.13,41713,22.57
+2026-09,2026,Sul,Loja física,Enterprise,12.84,65573,195.81,46440,22.57
+2026-09,2026,Sul,Distribuidores,Básico,5.41,70543,76.69,43667,22.57
+2026-09,2026,Sul,Distribuidores,Premium,6.97,44898,155.24,24794,22.57
+2026-09,2026,Sul,Distribuidores,Enterprise,9.97,34416,289.69,23018,22.57
+2026-10,2026,Norte,Online,Básico,4.25,50082,84.86,28665,11.32
+2026-10,2026,Norte,Online,Premium,5.28,49624,106.4,34968,11.32
+2026-10,2026,Norte,Online,Enterprise,8.65,27066,319.58,19116,11.32
+2026-10,2026,Norte,Loja física,Básico,3.11,32470,95.78,23551,11.32
+2026-10,2026,Norte,Loja física,Premium,4.68,43010,108.81,26157,11.32
+2026-10,2026,Norte,Loja física,Enterprise,6.98,24035,290.4,17766,11.32
+2026-10,2026,Norte,Distribuidores,Básico,2.81,32095,87.55,19200,11.32
+2026-10,2026,Norte,Distribuidores,Premium,3.68,29423,125.07,17173,11.32
+2026-10,2026,Norte,Distribuidores,Enterprise,5.51,22223,247.94,14653,11.32
+2026-10,2026,Nordeste,Online,Básico,6.46,65999,97.88,39430,17.02
+2026-10,2026,Nordeste,Online,Premium,8.45,67958,124.34,49820,17.02
+2026-10,2026,Nordeste,Online,Enterprise,12.44,41971,296.39,32679,17.02
+2026-10,2026,Nordeste,Loja física,Básico,5.39,74079,72.76,43614,17.02
+2026-10,2026,Nordeste,Loja física,Premium,6.89,58177,118.43,37336,17.02
+2026-10,2026,Nordeste,Loja física,Enterprise,9.5,35274,269.32,22743,17.02
+2026-10,2026,Nordeste,Distribuidores,Básico,4.06,57385,70.75,43854,17.02
+2026-10,2026,Nordeste,Distribuidores,Premium,5.95,50976,116.72,37225,17.02
+2026-10,2026,Nordeste,Distribuidores,Enterprise,8.47,33157,255.45,21448,17.02
+2026-10,2026,Centro-Oeste,Online,Básico,5.78,64293,89.9,44225,15.08
+2026-10,2026,Centro-Oeste,Online,Premium,7.82,63795,122.58,45308,15.08
+2026-10,2026,Centro-Oeste,Online,Enterprise,10.44,41224,253.25,23360,15.08
+2026-10,2026,Centro-Oeste,Loja física,Básico,4.85,64503,75.19,49562,15.08
+2026-10,2026,Centro-Oeste,Loja física,Premium,5.85,43663,133.98,25092,15.08
+2026-10,2026,Centro-Oeste,Loja física,Enterprise,9.01,30328,297.08,21668,15.08
+2026-10,2026,Centro-Oeste,Distribuidores,Básico,3.7,37735,98.05,23168,15.08
+2026-10,2026,Centro-Oeste,Distribuidores,Premium,4.81,33773,142.42,19173,15.08
+2026-10,2026,Centro-Oeste,Distribuidores,Enterprise,7.62,36420,209.22,24505,15.08
+2026-10,2026,Sudeste,Online,Básico,13.63,186202,73.2,139698,33.75
+2026-10,2026,Sudeste,Online,Premium,15.9,114339,139.06,89705,33.75
+2026-10,2026,Sudeste,Online,Enterprise,24.46,105581,231.67,76768,33.75
+2026-10,2026,Sudeste,Loja física,Básico,10.79,133821,80.63,74961,33.75
+2026-10,2026,Sudeste,Loja física,Premium,12.74,105054,121.27,82588,33.75
+2026-10,2026,Sudeste,Loja física,Enterprise,21.3,110020,193.6,80456,33.75
+2026-10,2026,Sudeste,Distribuidores,Básico,8.25,106341,77.58,72476,33.75
+2026-10,2026,Sudeste,Distribuidores,Premium,10.5,73033,143.77,43434,33.75
+2026-10,2026,Sudeste,Distribuidores,Enterprise,16.5,69289,238.13,39936,33.75
+2026-10,2026,Sul,Online,Básico,8.96,106261,84.32,70629,22.83
+2026-10,2026,Sul,Online,Premium,12.0,74165,161.8,43883,22.83
+2026-10,2026,Sul,Online,Enterprise,16.09,68114,236.22,43210,22.83
+2026-10,2026,Sul,Loja física,Básico,6.63,60305,109.94,39846,22.83
+2026-10,2026,Sul,Loja física,Premium,9.13,74799,122.06,59679,22.83
+2026-10,2026,Sul,Loja física,Enterprise,13.18,56800,232.04,42091,22.83
+2026-10,2026,Sul,Distribuidores,Básico,5.55,56043,99.03,39347,22.83
+2026-10,2026,Sul,Distribuidores,Premium,7.56,65756,114.97,48753,22.83
+2026-10,2026,Sul,Distribuidores,Enterprise,11.59,53764,215.57,42495,22.83
+2026-11,2026,Norte,Online,Básico,4.69,54611,85.88,39952,11.08
+2026-11,2026,Norte,Online,Premium,6.8,47988,141.7,32603,11.08
+2026-11,2026,Norte,Online,Enterprise,9.87,44407,222.26,27758,11.08
+2026-11,2026,Norte,Loja física,Básico,3.62,34730,104.23,19289,11.08
+2026-11,2026,Norte,Loja física,Premium,5.31,35810,148.28,22166,11.08
+2026-11,2026,Norte,Loja física,Enterprise,7.38,28616,257.89,22362,11.08
+2026-11,2026,Norte,Distribuidores,Básico,2.86,39994,71.51,25552,11.08
+2026-11,2026,Norte,Distribuidores,Premium,3.8,30230,125.7,21026,11.08
+2026-11,2026,Norte,Distribuidores,Enterprise,5.6,19076,293.55,10930,11.08
+2026-11,2026,Nordeste,Online,Básico,7.42,69527,106.72,51002,17.78
+2026-11,2026,Nordeste,Online,Premium,10.41,66945,155.5,39713,17.78
+2026-11,2026,Nordeste,Online,Enterprise,15.34,55471,276.54,38500,17.78
+2026-11,2026,Nordeste,Loja física,Básico,6.43,68542,93.81,42845,17.78
+2026-11,2026,Nordeste,Loja física,Premium,8.34,59427,140.34,33850,17.78
+2026-11,2026,Nordeste,Loja física,Enterprise,10.83,37613,287.93,23958,17.78
+2026-11,2026,Nordeste,Distribuidores,Básico,5.07,58504,86.66,44870,17.78
+2026-11,2026,Nordeste,Distribuidores,Premium,6.81,58772,115.87,41915,17.78
+2026-11,2026,Nordeste,Distribuidores,Enterprise,9.48,52202,181.6,38856,17.78
+2026-11,2026,Centro-Oeste,Online,Básico,6.38,77625,82.19,43492,14.65
+2026-11,2026,Centro-Oeste,Online,Premium,8.73,79025,110.47,53389,14.65
+2026-11,2026,Centro-Oeste,Online,Enterprise,12.01,64200,187.07,47051,14.65
+2026-11,2026,Centro-Oeste,Loja física,Básico,5.11,58187,87.82,40660,14.65
+2026-11,2026,Centro-Oeste,Loja física,Premium,6.94,60060,115.55,37384,14.65
+2026-11,2026,Centro-Oeste,Loja física,Enterprise,9.89,49821,198.51,28429,14.65
+2026-11,2026,Centro-Oeste,Distribuidores,Básico,4.21,58496,71.97,38010,14.65
+2026-11,2026,Centro-Oeste,Distribuidores,Premium,5.18,38333,135.13,28498,14.65
+2026-11,2026,Centro-Oeste,Distribuidores,Enterprise,7.57,38063,198.88,26256,14.65
+2026-11,2026,Sudeste,Online,Básico,14.46,150483,96.09,90143,33.66
+2026-11,2026,Sudeste,Online,Premium,19.68,129900,151.5,79441,33.66
+2026-11,2026,Sudeste,Online,Enterprise,26.09,90354,288.75,57000,33.66
+2026-11,2026,Sudeste,Loja física,Básico,12.38,168252,73.58,120794,33.66
+2026-11,2026,Sudeste,Loja física,Premium,15.27,122768,124.38,77366,33.66
+2026-11,2026,Sudeste,Loja física,Enterprise,22.75,124052,183.39,77681,33.66
+2026-11,2026,Sudeste,Distribuidores,Básico,10.0,105652,94.65,84261,33.66
+2026-11,2026,Sudeste,Distribuidores,Premium,12.25,111151,110.21,62380,33.66
+2026-11,2026,Sudeste,Distribuidores,Enterprise,18.84,90594,207.96,58293,33.66
+2026-11,2026,Sul,Online,Básico,10.31,99029,104.11,57247,22.85
+2026-11,2026,Sul,Online,Premium,12.27,73724,166.43,57628,22.85
+2026-11,2026,Sul,Online,Enterprise,20.28,68787,294.82,38069,22.85
+2026-11,2026,Sul,Loja física,Básico,8.17,109738,74.45,72703,22.85
+2026-11,2026,Sul,Loja física,Premium,9.76,85143,114.63,58280,22.85
+2026-11,2026,Sul,Loja física,Enterprise,14.59,57608,253.26,35409,22.85
+2026-11,2026,Sul,Distribuidores,Básico,6.32,63709,99.2,37291,22.85
+2026-11,2026,Sul,Distribuidores,Premium,8.72,86089,101.29,59896,22.85
+2026-11,2026,Sul,Distribuidores,Enterprise,12.58,67601,186.09,40058,22.85
+2026-12,2026,Norte,Online,Básico,4.61,45387,101.57,31974,10.78
+2026-12,2026,Norte,Online,Premium,5.91,40526,145.83,22373,10.78
+2026-12,2026,Norte,Online,Enterprise,9.06,41563,217.98,31713,10.78
+2026-12,2026,Norte,Loja física,Básico,3.91,37391,104.57,20743,10.78
+2026-12,2026,Norte,Loja física,Premium,5.39,37054,145.46,22521,10.78
+2026-12,2026,Norte,Loja física,Enterprise,7.24,22858,316.73,13141,10.78
+2026-12,2026,Norte,Distribuidores,Básico,2.96,28279,104.67,19311,10.78
+2026-12,2026,Norte,Distribuidores,Premium,3.87,28656,135.05,19041,10.78
+2026-12,2026,Norte,Distribuidores,Enterprise,6.31,34478,183.01,21095,10.78
+2026-12,2026,Nordeste,Online,Básico,7.64,91672,83.34,59435,17.07
+2026-12,2026,Nordeste,Online,Premium,9.58,77090,124.27,49181,17.07
+2026-12,2026,Nordeste,Online,Enterprise,15.0,70399,213.07,55936,17.07
+2026-12,2026,Nordeste,Loja física,Básico,6.08,59328,102.48,41912,17.07
+2026-12,2026,Nordeste,Loja física,Premium,8.6,52978,162.33,39930,17.07
+2026-12,2026,Nordeste,Loja física,Enterprise,10.88,42221,257.69,26179,17.07
+2026-12,2026,Nordeste,Distribuidores,Básico,4.6,43441,105.89,31026,17.07
+2026-12,2026,Nordeste,Distribuidores,Premium,6.06,47810,126.75,37777,17.07
+2026-12,2026,Nordeste,Distribuidores,Enterprise,9.58,35803,267.57,21727,17.07
+2026-12,2026,Centro-Oeste,Online,Básico,6.29,82643,76.11,65505,15.18
+2026-12,2026,Centro-Oeste,Online,Premium,9.32,75741,123.05,51924,15.18
+2026-12,2026,Centro-Oeste,Online,Enterprise,12.09,60631,199.4,41552,15.18
+2026-12,2026,Centro-Oeste,Loja física,Básico,5.5,52631,104.5,33012,15.18
+2026-12,2026,Centro-Oeste,Loja física,Premium,7.23,52901,136.67,30884,15.18
+2026-12,2026,Centro-Oeste,Loja física,Enterprise,10.95,34585,316.61,20276,15.18
+2026-12,2026,Centro-Oeste,Distribuidores,Básico,4.49,42088,106.68,26489,15.18
+2026-12,2026,Centro-Oeste,Distribuidores,Premium,5.65,33954,166.4,19679,15.18
+2026-12,2026,Centro-Oeste,Distribuidores,Enterprise,7.88,25993,303.15,19020,15.18
+2026-12,2026,Sudeste,Online,Básico,15.23,144758,105.21,94600,34.24
+2026-12,2026,Sudeste,Online,Premium,19.21,146630,131.01,114876,34.24
+2026-12,2026,Sudeste,Online,Enterprise,30.03,96665,310.66,59782,34.24
+2026-12,2026,Sudeste,Loja física,Básico,12.21,164400,74.27,98013,34.24
+2026-12,2026,Sudeste,Loja física,Premium,16.24,113693,142.84,70116,34.24
+2026-12,2026,Sudeste,Loja física,Enterprise,22.84,107568,212.33,65406,34.24
+2026-12,2026,Sudeste,Distribuidores,Básico,9.63,114140,84.37,82413,34.24
+2026-12,2026,Sudeste,Distribuidores,Premium,12.42,91891,135.16,64431,34.24
+2026-12,2026,Sudeste,Distribuidores,Enterprise,18.69,80438,232.35,61376,34.24
+2026-12,2026,Sul,Online,Básico,9.98,132185,75.5,79088,22.73
+2026-12,2026,Sul,Online,Premium,12.32,80250,153.52,44438,22.73
+2026-12,2026,Sul,Online,Enterprise,18.6,78207,237.83,57528,22.73
+2026-12,2026,Sul,Loja física,Básico,8.62,85933,100.31,48683,22.73
+2026-12,2026,Sul,Loja física,Premium,11.38,67341,168.99,51635,22.73
+2026-12,2026,Sul,Loja física,Enterprise,15.43,68428,225.49,45462,22.73
+2026-12,2026,Sul,Distribuidores,Básico,6.13,71121,86.19,39860,22.73
+2026-12,2026,Sul,Distribuidores,Premium,8.85,69888,126.63,43905,22.73
+2026-12,2026,Sul,Distribuidores,Enterprise,12.58,44303,283.95,30943,22.73

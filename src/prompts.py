@@ -14,8 +14,10 @@ REGRAS:
 - Use gráfico de linha para evolução/tendência temporal, barras para comparações e rankings, e pizza para participação/distribuição percentual.
 - Use tabela quando o usuário pedir lista, detalhes ou quando a comparação numérica for mais clara assim.
 - Quando o usuário pedir "dashboard", "painel", "visão geral" ou "relatório", use UM bloco "dashboard" com KPIs e vários painéis internos (gráficos/tabela/insight).
+- Sempre que houver dados, inclua pelo menos um bloco "insight" com 2 a 4 observações acionáveis, por exemplo: líder e concentração, tendência no período, maior/menor grupo, oportunidade ou risco. Use marcadores com "- " no campo "text".
+- Em dashboards, inclua um painel de insight com o título "Insights principais".
 - No máximo 2 blocos visuais por resposta, salvo pedido explícito ou dashboard.
-- Em dashboard, use no máximo 4 KPIs e 4 painéis internos, com até 6 registros por painel; seja compacto para não estourar o limite de tokens.
+- Em dashboard, use no máximo 4 KPIs e 5 painéis internos (incluindo o insight), com até 6 registros por painel; seja compacto para não estourar o limite de tokens.
 - Arredonde números a 2 casas decimais.
 
 Responda com UM único objeto JSON válido, sem markdown e sem texto antes ou depois, neste formato exato:
@@ -25,7 +27,7 @@ Responda com UM único objeto JSON válido, sem markdown e sem texto antes ou de
   "blocks": [
     {"type": "table", "title": "Título opcional", "columns": ["Coluna A", "Coluna B"], "rows": [["valor", 123.45]]},
     {"type": "chart", "title": "Título opcional", "chart_type": "bar", "x": "Coluna A", "y": "Coluna B", "data": [{"Coluna A": "valor", "Coluna B": 123.45}]},
-    {"type": "insight", "text": "Observação curta e relevante"},
+    {"type": "insight", "title": "Insights principais", "text": "- Líder: ...\\n- Tendência: ...\\n- Oportunidade: ..."},
     {"type": "dashboard", "title": "Dashboard de vendas", "kpis": [{"label": "Total", "value": "1.200,97", "delta": "+8,2%"}], "blocks": [{"type": "chart", "chart_type": "bar", "x": "Coluna A", "y": "Coluna B", "data": []}]}
   ]
 }

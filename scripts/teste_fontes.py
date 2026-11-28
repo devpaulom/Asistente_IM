@@ -10,11 +10,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src.data_sources import (  # noqa: E402
+    CAMINHO_VENDAS,
     conectar_sqlite,
     demo_dataframe,
     ler_arquivo,
     ler_tabela,
+    ler_tabela_vendas,
     listar_tabelas,
+    listar_tabelas_vendas,
 )
 
 
@@ -43,6 +46,16 @@ with tempfile.TemporaryDirectory() as tmp:
     tabelas = listar_tabelas(conexao_memoria)
     df_db = ler_tabela(conexao_memoria, tabelas[0])
     print(f"SQLite: tabelas={tabelas}, {df_db.shape[0]} linhas")
+
+if CAMINHO_VENDAS.exists():
+    tabelas_vendas = listar_tabelas_vendas()
+    df_vendas = ler_tabela_vendas("vendas_detalhadas")
+    print(
+        f"Vendas SQLite: {len(tabelas_vendas)} tabelas, "
+        f"{df_vendas.shape[0]} linhas, {df_vendas.shape[1]} colunas"
+    )
+else:
+    print("Vendas SQLite: banco não gerado (rode scripts/gerar_vendas_sqlite.py)")
 
 try:
     from src.data_sources import buscar_web

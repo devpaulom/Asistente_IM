@@ -1,0 +1,21 @@
+﻿produto_id,produto,categoria,linha,preco_lista,custo_padrao
+1,Notebook Essential 14,Notebooks,Entrada,3199.00,2380.00
+2,Notebook Pro 14,Notebooks,Core,5399.00,4050.00
+3,Notebook Ultra 16,Notebooks,Premium,8299.00,6350.00
+4,"Monitor 24"" Full HD",Monitores,Entrada,899.00,640.00
+5,"Monitor 27"" QHD",Monitores,Core,1699.00,1210.00
+6,"Monitor 34"" Ultrawide",Monitores,Premium,3299.00,2410.00
+7,Teclado Mecânico ABNT2,Periféricos,Entrada,349.00,205.00
+8,Mouse Sem Fio,Periféricos,Entrada,189.00,105.00
+9,Headset USB com Microfone,Áudio,Core,449.00,285.00
+10,Caixa de Som Bluetooth,Áudio,Entrada,299.00,175.00
+11,Webcam Full HD,Periféricos,Core,399.00,245.00
+12,SSD 1 TB NVMe,Armazenamento,Core,649.00,445.00
+13,HD Externo 2 TB,Armazenamento,Entrada,529.00,375.00
+14,Roteador Wi-Fi 6,Redes,Core,799.00,540.00
+15,Switch 8 Portas Gigabit,Redes,Core,459.00,295.00
+16,Dock Station USB-C,Periféricos,Premium,899.00,615.00
+17,Cadeira Ergonômica,Mobiliário,Premium,1899.00,1290.00
+18,Mesa Regulável,Mobiliário,Premium,2599.00,1810.00
+19,Projetor Full HD,Vídeo,Core,2199.00,1580.00
+20,Suporte Duplo para Monitor,Periféricos,Entrada,259.00,145.00

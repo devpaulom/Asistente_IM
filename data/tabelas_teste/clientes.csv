@@ -1,0 +1,81 @@
+﻿cliente_id,cliente,segmento,cidade_cliente,uf_cliente,data_cadastro
+1,Rio Serviços Ltda,Pequena Empresa,Londrina,PR,2020-09-10
+2,Fênix Tecnologia Ltda,Governo,Porto Alegre,RS,2018-05-07
+3,Delta Distribuidora Ltda,Corporativo,Curitiba,PR,2017-03-25
+4,Boreal Comércio Ltda,Pequena Empresa,Recife,PE,2021-01-18
+5,Vértice Indústria Ltda,Governo,Florianópolis,SC,2025-04-20
+6,Horizonte Indústria Ltda,Varejo,Manaus,AM,2015-03-21
+7,Meridiano Distribuidora Ltda,Corporativo,Salvador,BA,2024-04-29
+8,Terra Comércio Ltda,Varejo,Curitiba,PR,2017-09-13
+9,União Tecnologia Ltda,Educação,Porto Alegre,RS,2015-12-17
+10,Pioneira Indústria Ltda,Pequena Empresa,Campinas,SP,2023-07-13
+11,Vale Comércio Ltda,Varejo,Rio de Janeiro,RJ,2022-05-26
+12,Central Comércio Ltda,Corporativo,São Paulo,SP,2017-12-21
+13,Litoral Indústria Ltda,Corporativo,Rio de Janeiro,RJ,2025-10-25
+14,Aurora Logística Ltda,Corporativo,Fortaleza,CE,2023-03-09
+15,Quasar Indústria Ltda,Pequena Empresa,Belo Horizonte,MG,2019-06-23
+16,Zenith Tecnologia Ltda,Corporativo,Londrina,PR,2019-11-30
+17,Alfa Comércio Ltda,Corporativo,Porto Alegre,RS,2017-10-12
+18,Jaguar Distribuidora Ltda,Varejo,Natal,RN,2021-08-06
+19,Solar Indústria Ltda,Corporativo,Rio de Janeiro,RJ,2015-01-30
+20,Horizonte Logística Ltda,Corporativo,Salvador,BA,2017-07-26
+21,Órbita Indústria Ltda,Varejo,Porto Velho,RO,2018-09-15
+22,Vértice Serviços Ltda,Varejo,Salvador,BA,2022-07-03
+23,Norte Tecnologia Ltda,Corporativo,São Paulo,SP,2023-02-10
+24,Alfa Distribuidora Ltda,Corporativo,Florianópolis,SC,2020-04-20
+25,Boreal Tecnologia Ltda,Corporativo,Goiânia,GO,2019-07-26
+26,Terra Tecnologia Ltda,Varejo,Fortaleza,CE,2019-11-01
+27,Litoral Comércio Ltda,Corporativo,Campo Grande,MS,2024-09-08
+28,Terra Distribuidora Ltda,Pequena Empresa,Campinas,SP,2022-03-31
+29,Rio Tecnologia Ltda,Corporativo,Salvador,BA,2018-10-21
+30,Horizonte Comércio Ltda,Varejo,Curitiba,PR,2017-02-23
+31,Zenith Distribuidora Ltda,Corporativo,Fortaleza,CE,2019-09-25
+32,União Serviços Ltda,Corporativo,Fortaleza,CE,2024-10-21
+33,Alfa Serviços Ltda,Corporativo,Florianópolis,SC,2024-08-29
+34,Solar Logística Ltda,Varejo,Curitiba,PR,2022-04-25
+35,Fênix Logística Ltda,Pequena Empresa,Londrina,PR,2025-11-13
+36,Central Distribuidora Ltda,Pequena Empresa,Salvador,BA,2017-08-26
+37,Órbita Comércio Ltda,Corporativo,Recife,PE,2017-05-25
+38,Aurora Distribuidora Ltda,Governo,Porto Alegre,RS,2016-11-05
+39,Vale Logística Ltda,Educação,São Paulo,SP,2017-12-22
+40,Fênix Indústria Ltda,Pequena Empresa,Florianópolis,SC,2018-03-14
+41,Estrela Comércio Ltda,Educação,São Paulo,SP,2023-10-14
+42,Brasil Serviços Ltda,Pequena Empresa,Rio de Janeiro,RJ,2016-09-26
+43,Norte Indústria Ltda,Varejo,Fortaleza,CE,2015-08-28
+44,Órbita Logística Ltda,Corporativo,Rio de Janeiro,RJ,2023-05-22
+45,Horizonte Serviços Ltda,Varejo,Brasília,DF,2020-05-06
+46,Meridiano Logística Ltda,Governo,São Paulo,SP,2016-10-06
+47,Quasar Tecnologia Ltda,Corporativo,Porto Velho,RO,2024-07-19
+48,Órbita Distribuidora Ltda,Corporativo,Fortaleza,CE,2022-07-28
+49,Aurora Indústria Ltda,Corporativo,Curitiba,PR,2025-07-23
+50,Pioneira Distribuidora Ltda,Varejo,Porto Alegre,RS,2021-09-01
+51,Império Tecnologia Ltda,Varejo,Belém,PA,2022-05-16
+52,Global Comércio Ltda,Corporativo,Rio de Janeiro,RJ,2025-06-25
+53,Brasil Tecnologia Ltda,Pequena Empresa,Goiânia,GO,2018-07-10
+54,Jaguar Indústria Ltda,Corporativo,Natal,RN,2022-07-14
+55,Império Serviços Ltda,Corporativo,Belo Horizonte,MG,2025-06-02
+56,Horizonte Tecnologia Ltda,Varejo,Campinas,SP,2020-02-21
+57,Jaguar Serviços Ltda,Corporativo,Belo Horizonte,MG,2016-02-14
+58,Litoral Logística Ltda,Varejo,Salvador,BA,2017-12-22
+59,União Indústria Ltda,Varejo,Recife,PE,2015-10-09
+60,Delta Comércio Ltda,Corporativo,Porto Alegre,RS,2016-10-08
+61,Meridiano Indústria Ltda,Corporativo,São Paulo,SP,2018-05-24
+62,Solar Serviços Ltda,Educação,Rio de Janeiro,RJ,2022-05-02
+63,Império Comércio Ltda,Pequena Empresa,Rio de Janeiro,RJ,2021-03-21
+64,Jaguar Comércio Ltda,Pequena Empresa,Brasília,DF,2025-07-12
+65,Fênix Serviços Ltda,Varejo,Porto Alegre,RS,2024-12-23
+66,União Comércio Ltda,Corporativo,Salvador,BA,2018-01-20
+67,Alfa Indústria Ltda,Varejo,Goiânia,GO,2018-11-05
+68,Norte Distribuidora Ltda,Corporativo,Fortaleza,CE,2017-12-17
+69,Vértice Comércio Ltda,Varejo,São Paulo,SP,2025-03-08
+70,Delta Logística Ltda,Varejo,Curitiba,PR,2019-10-01
+71,Zenith Logística Ltda,Varejo,Curitiba,PR,2018-09-28
+72,Vale Distribuidora Ltda,Corporativo,Vitória,ES,2017-12-08
+73,Terra Indústria Ltda,Corporativo,Recife,PE,2022-11-30
+74,Órbita Serviços Ltda,Varejo,São Paulo,SP,2015-11-05
+75,Vale Serviços Ltda,Pequena Empresa,Florianópolis,SC,2016-09-02
+76,Meridiano Tecnologia Ltda,Pequena Empresa,Rio de Janeiro,RJ,2021-07-13
+77,Central Tecnologia Ltda,Corporativo,Rio de Janeiro,RJ,2015-06-21
+78,Quasar Distribuidora Ltda,Governo,Brasília,DF,2023-12-05
+79,Boreal Serviços Ltda,Varejo,Londrina,PR,2019-01-05
+80,Rio Distribuidora Ltda,Varejo,Fortaleza,CE,2016-02-26

@@ -71,7 +71,7 @@ class Contexto:
     pergunta: str
     df: object = None
     web_results: list[dict] | None = None
-    fonte: str = "Demo (integrada)"
+    fonte: str = "Fonte testes"
     filtros: list[str] | None = None
 
 

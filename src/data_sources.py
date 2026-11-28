@@ -15,6 +15,9 @@ from sqlalchemy import create_engine, inspect, text
 
 RAIZ = Path(__file__).resolve().parents[1]
 CAMINHO_DEMO = RAIZ / "data" / "mercado_exemplo.csv"
+CAMINHO_ESTRELA = RAIZ / "data" / "mercado_estrela.db"
+VISAO_ESTRELA = "vw_vendas_analise"
+CAMINHO_VENDAS = RAIZ / "data" / "vendas_exemplo.db"
 
 
 def normalizar(texto: object) -> str:
@@ -27,10 +30,63 @@ def normalizar(texto: object) -> str:
     )
 
 
+def conectar_estrela(caminho: Path = CAMINHO_ESTRELA) -> sqlite3.Connection:
+    """Abre o banco estrela da fonte testes em modo somente leitura."""
+    if not caminho.exists():
+        raise FileNotFoundError(
+            f"Banco não encontrado em {caminho}. "
+            "Gere com: python scripts/gerar_modelo_estrela.py"
+        )
+    return sqlite3.connect(
+        f"{caminho.as_uri()}?mode=ro", uri=True, check_same_thread=False
+    )
+
+
+def modelo_estrela() -> list[dict]:
+    """Lista tabelas e visões do modelo estrela, com a contagem de linhas."""
+    if not CAMINHO_ESTRELA.exists():
+        return []
+    conexao = conectar_estrela()
+    try:
+        objetos = conexao.execute(
+            "SELECT name, type FROM sqlite_master "
+            "WHERE type IN ('table', 'view') ORDER BY type DESC, name"
+        ).fetchall()
+        resultado = []
+        for nome, tipo in objetos:
+            linhas = conexao.execute(f'SELECT COUNT(*) FROM "{nome}"').fetchone()[0]
+            resultado.append({"objeto": nome, "tipo": tipo, "linhas": linhas})
+        return resultado
+    finally:
+        conexao.close()
+
+
 def demo_dataframe() -> pd.DataFrame:
-    """Dataset sintético usado no modo teste quando nada foi carregado."""
+    """Dataset da fonte testes, lido da visão do modelo estrela.
+
+    A visão já traz os atributos das dimensões achatados, evitando que o
+    motor de análise precise conhecer as chaves estrangeiras. Se o banco não
+    existir, usa o CSV como fallback para não quebrar a execução.
+    """
+    if CAMINHO_ESTRELA.exists():
+        try:
+            conexao = conectar_estrela()
+            try:
+                df = pd.read_sql_query(
+                    f'SELECT * FROM "{VISAO_ESTRELA}"', conexao
+                )
+            finally:
+                conexao.close()
+            # "ano" precisa ser texto: se vir número, o motor pode confundi-lo com métrica.
+            for coluna in ("ano", "trimestre", "mes"):
+                if coluna in df.columns:
+                    df[coluna] = df[coluna].astype(str)
+            return df
+        except Exception:
+            pass
+
     if CAMINHO_DEMO.exists():
-        return pd.read_csv(CAMINHO_DEMO)
+        return pd.read_csv(CAMINHO_DEMO, dtype={"ano": str})
     return pd.DataFrame(
         {
             "mes": ["2025-01", "2025-02", "2025-03"],
@@ -94,6 +150,38 @@ def ler_tabela(conexao: sqlite3.Connection, tabela: str, limite: int = 5000) -> 
     return pd.read_sql_query(
         f"SELECT * FROM {nome_seguro} LIMIT {int(limite)}", conexao
     )
+
+
+def conectar_banco_vendas(caminho: Path = CAMINHO_VENDAS) -> sqlite3.Connection:
+    """Abre o banco de exemplo do projeto em modo somente leitura."""
+    if not caminho.exists():
+        raise FileNotFoundError(
+            f"Banco não encontrado em {caminho}. "
+            "Gere com: python scripts/gerar_vendas_sqlite.py"
+        )
+    return sqlite3.connect(
+        f"{caminho.as_uri()}?mode=ro", uri=True, check_same_thread=False
+    )
+
+
+def listar_tabelas_vendas(caminho: Path = CAMINHO_VENDAS) -> list[str]:
+    """Lista as tabelas do banco de vendas, fechando a conexão ao final."""
+    conexao = conectar_banco_vendas(caminho)
+    try:
+        return listar_tabelas(conexao)
+    finally:
+        conexao.close()
+
+
+def ler_tabela_vendas(
+    tabela: str, caminho: Path = CAMINHO_VENDAS, limite: int = 5000
+) -> pd.DataFrame:
+    """Lê uma tabela do banco de vendas, fechando a conexão ao final."""
+    conexao = conectar_banco_vendas(caminho)
+    try:
+        return ler_tabela(conexao, tabela, limite)
+    finally:
+        conexao.close()
 
 
 # ---------------------------------------------------------------------------
