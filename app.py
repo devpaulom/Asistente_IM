@@ -356,6 +356,59 @@ def css_tema(nome: str) -> str:
       [data-testid="stMetricLabel"] {{ color: {t['texto_suave']} !important; }}
       [data-testid="stMetricValue"] {{ color: {t['texto']} !important; }}
       [data-testid="stDataFrame"] {{ border: 1px solid {t['borda']} !important; border-radius: {t['raio']}; }}
+      /* Alertas (st.info/success/warning/error) são desenhados pelo Streamlit
+         por dentro; o CSS precisa alcançar os elementos internos também. */
+      [data-testid="stAlert"] [data-testid="stAlertContainer"],
+      [data-testid="stAlert"] [data-testid="stAlertContentInfo"],
+      [data-testid="stAlert"] [data-testid="stAlertContentSuccess"],
+      [data-testid="stAlert"] [data-testid="stAlertContentWarning"],
+      [data-testid="stAlert"] [data-testid="stAlertContentError"] {{
+        background-color: {t['secundario']} !important;
+        color: {t['texto']} !important;
+        border: 1px solid {t['borda']} !important;
+        border-radius: {t['raio']} !important;
+      }}
+      [data-testid="stAlert"] [data-testid="stAlertContentInfo"],
+      [data-testid="stAlert"] [data-testid="stAlertContentSuccess"],
+      [data-testid="stAlert"] [data-testid="stAlertContentWarning"],
+      [data-testid="stAlert"] [data-testid="stAlertContentError"],
+      [data-testid="stAlert"] [data-testid="stMarkdownContainer"],
+      [data-testid="stAlert"] [data-testid="stMarkdownContainer"] p {{
+        color: {t['texto']} !important;
+      }}
+      [data-testid="stAlert"] svg {{
+        color: {t['acento']} !important;
+        fill: {t['acento']} !important;
+      }}
+      /* Tabelas estáticas (st.table) usam DOM, então obedecem ao tema do app.
+         O canvas do st.dataframe, por outro lado, é desenhado pelo tema nativo. */
+      [data-testid="stTable"] {{
+        border: 1px solid {t['borda']} !important;
+        border-radius: {t['raio']} !important;
+        overflow: hidden;
+      }}
+      [data-testid="stTable"] table {{
+        border-collapse: collapse; width: 100%;
+      }}
+      [data-testid="stTable"] th,
+      [data-testid="stTable"] td {{
+        background-color: {t['painel']} !important;
+        color: {t['texto']} !important;
+        border-bottom: 1px solid {t['borda']} !important;
+        border-right: 1px solid {t['borda']} !important;
+      }}
+      [data-testid="stTable"] th {{
+        background-color: {t['secundario']} !important;
+        color: {t['texto_suave']} !important;
+        font-weight: 600;
+      }}
+      [data-testid="stElementToolbarButtonContainer"] {{
+        background-color: {t['painel']} !important;
+      }}
+      [data-testid="stBaseButton-elementToolbar"],
+      [data-testid="stElementToolbarButtonIcon"] {{
+        color: {t['texto_suave']} !important;
+      }}
       [data-testid="stTabs"] [role="tab"] {{ color: {t['texto_suave']} !important; }}
       [data-testid="stTabs"] [aria-selected="true"] {{
         color: {t['acento']} !important;
@@ -443,7 +496,7 @@ def renderir_bloco(
         if titulo:
             st.markdown(f"**{titulo}**")
         tabela = pd.DataFrame(bloco.get("rows") or [], columns=bloco.get("columns") or [])
-        st.dataframe(tabela, width="stretch", hide_index=True)
+        st.table(tabela, width="stretch", hide_index=True)
     elif tipo == "chart":
         figura = criar_figura(bloco, tema=tema)
         if figura is not None:
@@ -688,7 +741,7 @@ with aba_modelo:
         st.caption(
             "Escolha a tabela fato e, para cada dimensão, as colunas que ligam as tabelas."
         )
-        st.dataframe(
+        st.table(
             pd.DataFrame(
                 [
                     {"tabela": nome, "linhas": len(tabela), "colunas": len(tabela.columns)}
@@ -796,7 +849,7 @@ with aba_modelo:
             and st.session_state.get("modelo_assinatura") == assinatura_modelo
         ):
             st.success(st.session_state.get("modelo_descricao", "Modelo ativo."))
-            st.dataframe(
+            st.table(
                 st.session_state["modelo_df"].head(20), width="stretch", hide_index=True
             )
             for aviso in st.session_state.get("avisos_modelo", []):
@@ -986,7 +1039,7 @@ with aba_dados:
                 "Fato + dimensões no banco `data/mercado_estrela.db`. "
                 "O app lê a visão `vw_vendas_analise`, que já faz os JOINs."
             )
-            st.dataframe(
+            st.table(
                 pd.DataFrame(fontes.modelo_estrela()),
                 width="stretch",
                 hide_index=True,
@@ -1003,7 +1056,7 @@ with aba_dados:
         with st.expander("Esquema das colunas"):
             st.code(fontes.descrever_schema(df), language="text")
         with st.expander("Estatísticas descritivas"):
-            st.dataframe(df.describe(include="all").T, width="stretch")
+            st.table(df.describe(include="all").T, width="stretch")
     else:
         st.info(
             "Nenhuma tabela carregada. Na fonte testes, o app usa o dataset de "
