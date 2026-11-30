@@ -16,6 +16,7 @@ import pandas as pd
 
 from src.analyst import analisar
 from src.data_sources import demo_dataframe
+from src.modelo import unir_tabelas
 
 try:
     sys.stdout.reconfigure(encoding="utf-8", errors="replace")
@@ -89,6 +90,137 @@ def conferir_linhas_tabela(tabela: dict, chave: str, esperado: dict, nome: str) 
             if referencia is not None
             else f"{nome}: grupo inesperado {rotulo!r}",
         )
+
+
+def esperado_por_coluna(
+    vendas: pd.DataFrame,
+    dimensoes: dict[str, pd.DataFrame],
+    chaves: dict[str, str],
+    coluna: str,
+    metrica: str = "receita",
+    agregacao: str = "sum",
+) -> dict:
+    """Recalcula a medida direto dos CSVs, sem passar pelo analisador."""
+    base = vendas
+    if coluna not in vendas.columns:
+        for nome, tabela in dimensoes.items():
+            if coluna in tabela.columns:
+                chave = chaves[nome]
+                base = vendas.merge(
+                    tabela[[chave, coluna]].drop_duplicates(), on=chave, how="left"
+                )
+                break
+    agrupado = base.groupby(coluna)[metrica].agg(agregacao).round(2)
+    # Rótulos do chat são serializados como texto; normaliza as chaves da fonte.
+    return {str(chave): float(valor) for chave, valor in agrupado.items()}
+
+
+def validar_bases_teste() -> None:
+    """Repete a validação numérica usando as bases de `data/tabelas_teste/`."""
+    pasta = Path(__file__).resolve().parents[1] / "data" / "tabelas_teste"
+    if not (pasta / "vendas.csv").exists():
+        print("\n  [aviso] data/tabelas_teste ausente; rode scripts/gerar_tabelas_teste.py")
+        return
+
+    chaves = {
+        "calendario": "data",
+        "produtos": "produto_id",
+        "clientes": "cliente_id",
+        "vendedores": "vendedor_id",
+        "lojas": "loja_id",
+        "regioes": "regiao_id",
+    }
+    vendas = pd.read_csv(pasta / "vendas.csv")
+    dimensoes = {nome: pd.read_csv(pasta / f"{nome}.csv") for nome in chaves}
+    especificacoes = [
+        {
+            "nome": nome,
+            "tabela": dimensoes[nome],
+            "chave_fato": chave,
+            "chave_dim": chave,
+            "tipo": "left",
+        }
+        for nome, chave in chaves.items()
+    ]
+    unificado, avisos = unir_tabelas(vendas, especificacoes)
+    checar(
+        len(unificado) == len(vendas),
+        f"bases teste: modelo unificado mantém {len(vendas):,} itens da fato",
+    )
+    checar(not avisos, "bases teste: junções não geram avisos")
+
+    total = float(vendas["receita"].sum())
+    media = float(vendas["receita"].mean())
+    print(
+        f"\nBASE TESTE: {len(vendas):,} itens | "
+        f"receita total {total:,.2f} | média {media:,.2f}"
+    )
+
+    print("\n--- Bases teste: total e média gerais ---")
+    r = analisar("Compare a receita por ano", unificado)
+    nums = negritos_numericos(r["answer"])
+    checar(any(perto(n, total) for n in nums), f"total {total:.2f} na resposta")
+    checar(any(perto(n, media) for n in nums), f"média {media:.2f} na resposta")
+    grafico = blocos(r, "chart")[0]
+    esperado = esperado_por_coluna(vendas, dimensoes, chaves, "ano")
+    conferir_grupos(grafico["data"], "ano", grafico["y"], esperado, "bases teste: por ano")
+
+    print("\n--- Bases teste: categoria, região, canal e equipe ---")
+    for pergunta, coluna, nome in (
+        ("receita por categoria", "categoria", "por categoria"),
+        ("participação de cada região", "regiao", "por região"),
+        ("lucro por canal", "canal", "lucro por canal"),
+        ("receita por equipe", "equipe", "por equipe"),
+    ):
+        r = analisar(pergunta, unificado)
+        grafico = blocos(r, "chart")[0]
+        metrica = "lucro" if "lucro" in pergunta else "receita"
+        esperado = esperado_por_coluna(
+            vendas, dimensoes, chaves, coluna, metrica=metrica
+        )
+        conferir_grupos(grafico["data"], coluna, grafico["y"], esperado, f"bases teste: {nome}")
+        if coluna == "regiao":
+            soma = sum(float(item[grafico["y"]]) for item in grafico["data"])
+            checar(perto(soma, total, 0.50), f"partes somam {soma:.2f} (total {total:.2f})")
+
+    print("\n--- Bases teste: evolução mensal ---")
+    r = analisar("evolução da receita por mês", unificado)
+    grafico = blocos(r, "chart")[0]
+    esperado = esperado_por_coluna(vendas, dimensoes, chaves, "mes")
+    conferir_grupos(grafico["data"], "mes", grafico["y"], esperado, "bases teste: por mês")
+    checar(len(grafico["data"]) == 60, "bases teste: 60 meses na evolução")
+
+    print("\n--- Bases teste: filtro por ano ---")
+    r = analisar("receita em 2025", unificado)
+    vendas_2025 = vendas.merge(
+        dimensoes["calendario"][["data", "ano"]], on="data", how="left"
+    )
+    vendas_2025 = vendas_2025[vendas_2025["ano"] == 2025]
+    esperado_2025 = float(vendas_2025["receita"].sum())
+    checar(
+        any(perto(n, esperado_2025) for n in negritos_numericos(r["answer"])),
+        f"receita de 2025 = {esperado_2025:.2f} na resposta",
+    )
+    checar(
+        f"**{len(vendas_2025):,} registros**" in r["answer"],
+        f"{len(vendas_2025):,} itens de 2025 informados",
+    )
+
+    print("\n--- Bases teste: dashboard ---")
+    r = analisar("Crie um dashboard de receita por região e canal", unificado)
+    painel = blocos(r, "dashboard")[0]
+    checar(perto(br_num(painel["kpis"][0]["value"]), total), "bases teste: KPI total")
+    checar(
+        f"**{len(vendas):,} registros**" in r["answer"],
+        f"{len(vendas):,} registros informados no dashboard",
+    )
+    serie = next(b for b in painel["blocks"] if b.get("chart_type") == "line")
+    chave_tempo = serie["x"]
+    esperado_serie = esperado_por_coluna(vendas, dimensoes, chaves, chave_tempo)
+    esperado_serie = dict(list(esperado_serie.items())[:36])
+    conferir_grupos(
+        serie["data"], chave_tempo, serie["y"], esperado_serie, "bases teste: série do dashboard"
+    )
 
 
 def main() -> int:
@@ -202,6 +334,8 @@ def main() -> int:
         any(perto(p, pct_concentracao, 0.2) for p in percentuais),
         f"concentração do líder ({pct_concentracao:.1f}%) no insight",
     )
+
+    validar_bases_teste()
 
     print("\n" + "=" * 60)
     if FALHAS:

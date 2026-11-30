@@ -37,6 +37,22 @@ MESES_PT = {
 }
 COLUNAS_TEMPORAIS = ("mes", "ano", "data", "periodo", "trimestre", "semana")
 
+# Datas de cadastro/admissão descrevem a entidade, não a venda: filtrar por elas
+# reduziria as linhas erradamente (ex.: "receita em 2025" cairia para clientes
+# cadastrados em 2025).
+COLUNAS_TEMPORAIS_METADADO = (
+    "data_cadastro", "data_admissao", "data_nascimento",
+    "data_criacao", "data_atualizacao",
+)
+
+# Palavras de ligação não devem escolher dimensões: sem isso, "de" casa com
+# "fim_de_semana" e vence "regiao" em "participação de cada região".
+STOPWORDS = {
+    "a", "as", "e", "em", "de", "da", "das", "do", "dos", "no", "na",
+    "nos", "nas", "o", "os", "por", "para", "com", "um", "uma", "uns",
+    "umas", "cada", "qual", "quais", "como",
+}
+
 
 def _texto_norm(texto: object) -> str:
     """Remove acentos e caixa para comparar termos da pergunta."""
@@ -73,7 +89,12 @@ def aplicar_filtros(pergunta: str, df):
     colunas_temporais = [
         coluna for coluna in df.columns
         if any(p in _texto_norm(coluna) for p in COLUNAS_TEMPORAIS)
+        and not any(p in _texto_norm(coluna) for p in COLUNAS_TEMPORAIS_METADADO)
     ]
+    coluna_periodo = next(
+        (coluna for coluna in colunas_temporais if _texto_norm(coluna) == "mes"),
+        next((coluna for coluna in colunas_temporais if _texto_norm(coluna) == "data"), None),
+    )
 
     def _tem_valor_temporal(trechos: list[str]) -> bool:
         for coluna in colunas_temporais:
@@ -99,10 +120,7 @@ def aplicar_filtros(pergunta: str, df):
             rotulo = ", ".join(f"{mes:02d}" for mes in meses)
             return _sem_registros(f"mês {rotulo} (sem registros)")
 
-    for coluna in df.columns:
-        nome = _texto_norm(coluna)
-        if not any(p in nome for p in COLUNAS_TEMPORAIS):
-            continue
+    for coluna in colunas_temporais:
         serie = resultado[coluna].astype(str)
         aplicados: list[str] = []
 
@@ -122,12 +140,17 @@ def aplicar_filtros(pergunta: str, df):
                 serie = resultado[coluna].astype(str)
                 aplicados.append("mês " + "/".join(f"{mes:02d}" for mes in meses))
 
-        if ultimos:
+        # "Últimos N meses" deve usar uma única granularidade mensal. Em bases
+        # com data diária + mês, aplicar em ambos deixaria só os últimos dias.
+        if ultimos and coluna == coluna_periodo:
             quantidade = min(int(ultimos.group(1)), 24)
-            valores = sorted(serie.unique())
+            serie_periodo = serie
+            if _texto_norm(coluna) == "data":
+                serie_periodo = serie.str.slice(0, 7)
+            valores = sorted(serie_periodo.dropna().unique())
             if len(valores) > quantidade:
                 selecionados = valores[-quantidade:]
-                resultado = resultado[serie.isin(selecionados)]
+                resultado = resultado[serie_periodo.isin(selecionados)]
                 aplicados.append(f"últimos {quantidade} períodos")
 
         if aplicados:
@@ -214,7 +237,8 @@ def _singular(palavra: str) -> str:
 
 
 def _tokens(texto: object) -> set[str]:
-    return {_singular(p) for p in re.findall(r"[a-z0-9]+", normalizar(texto))}
+    tokens = {_singular(p) for p in re.findall(r"[a-z0-9]+", normalizar(texto))}
+    return tokens - STOPWORDS
 
 
 def _tem(pergunta: str, *termos: str) -> bool:
