@@ -429,6 +429,11 @@ SUGESTOES = [
 
 # (base URL, modelo sugerido, variável de ambiente da chave)
 PROVEDORES = {
+    "Big Pickle (OpenCode)": (
+        "https://opencode.ai/inference/openai/v1",
+        "big-pickle",
+        "OPENCODE_API_KEY",
+    ),
     "OpenAI": ("https://api.openai.com/v1", "gpt-4o-mini", "OPENAI_API_KEY"),
     "Google Gemini (grátis)": (
         "https://generativelanguage.googleapis.com/v1beta/openai",
@@ -460,6 +465,7 @@ PROVEDORES = {
 
 # Prefixos típicos de cada provedor; a chave nunca é exibida na interface.
 PADROES_CHAVE = (
+    ("Big Pickle (OpenCode)", ("oc_sk_",)),
     ("OpenRouter (modelos :free)", ("sk-or-",)),
     ("Groq (grátis)", ("gsk_",)),
     ("Cerebras (grátis)", ("csk-", "csk_")),

@@ -92,6 +92,7 @@ O chat tem aparência de conversa: mensagens com avatar, horário, animação de
 
 | Provedor | Modelo sugerido | Chave gratuita? | Observações |
 | --- | --- | --- | --- |
+| Big Pickle / OpenCode | `big-pickle` | Sim (modelo stealth gratuito) | [Console](https://opencode.ai/console). Chave começa com `oc_sk_`; Base URL `https://opencode.ai/inference/openai/v1`. |
 | Google Gemini | `gemini-3.8-flash` | Sim (Flash, com limites por projeto) | [AI Studio](https://aistudio.google.com/apikey). Modelos Pro são pagos. |
 | Groq | `openai/gpt-oss-20b` | Sim, sem cartão | [Console](https://console.groq.com/keys). Muito rápido. |
 | OpenRouter | `openrouter/free` | Sim (modelos `:free`) | [Chaves](https://openrouter.ai/keys). Limites baixos na conta sem créditos. |
@@ -101,6 +102,18 @@ O chat tem aparência de conversa: mensagens com avatar, horário, animação de
 Copie `.env.example` para `.env` para deixar as chaves salvas. Elas não entram sozinhas no campo: use o botão **Usar chave salva**. Limites e modelos mudam com frequência — confirme sempre nos sites dos provedores. O arquivo `.env` está no `.gitignore`; nunca compartilhe ou commite sua chave.
 
 Para provedores com limite baixo (como Groq free), o app envia um resumo calculado sobre **todos** os registros mais uma amostra curta, e limita a saída da IA. Se a chamada falhar (chave inválida, limite atingido ou parâmetro recusado), o app avisa e entrega o dashboard gerado pelo motor local.
+
+### Big Pickle / OpenCode (API)
+
+1. Crie uma chave em [opencode.ai/console](https://opencode.ai/console). Ela começa com `oc_sk_`.
+2. Salve no `.env` como `OPENCODE_API_KEY=oc_sk_...` (ou cole a chave direto no campo do app).
+3. Selecione **Com IA (API)** na barra lateral. Ao reconhecer o prefixo `oc_sk_`, o app preenche sozinho:
+   - Base URL: `https://opencode.ai/inference/openai/v1`
+   - Modelo: `big-pickle`
+   - Endpoint usado: `/chat/completions` (compatível com a API da OpenAI)
+4. Faça a pergunta normalmente. O modelo devolve o JSON com texto, tabelas, gráficos e insights.
+
+> O Big Pickle é um modelo gratuito de teste do OpenCode. A documentação do Console avisa que modelos do plano gratuito podem exigir o cliente OpenCode e responder **HTTP 403** em chamadas externas. Se isso acontecer, use um modelo pago do Console/Go ou outro provedor da tabela; o app avisa e continua respondendo com o motor local.
 
 ## Filtros em linguagem natural
 
