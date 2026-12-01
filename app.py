@@ -915,7 +915,7 @@ st.markdown(
 _, col_tema_baixo = st.columns([5, 2])
 with col_tema_baixo:
     st.markdown(
-        '<div class="corp-side-label" style="text-align:right;">Aparência</div>',
+        '<div class="corp-side-label" style="text-align:right; margin-top:0.5rem;">Tema</div>',
         unsafe_allow_html=True,
     )
     tema = st.radio(
