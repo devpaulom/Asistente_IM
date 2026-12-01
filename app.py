@@ -550,6 +550,26 @@ def css_tema(nome: str) -> str:
         background-color: transparent !important;
         color: {t['texto_suave']} !important;
       }}
+      .st-key-tema_escolhido {{
+        display: flex !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        margin-top: 0.5rem !important;
+      }}
+      .st-key-tema_escolhido [data-testid="stWidgetLabel"] {{
+        text-align: center !important;
+        font-size: 0.66rem !important;
+        font-weight: 700 !important;
+        letter-spacing: 0.12em !important;
+        text-transform: uppercase !important;
+        color: {t['texto_suave']} !important;
+      }}
+      .st-key-tema_escolhido [role="radiogroup"] {{
+        justify-content: center !important;
+        display: flex !important;
+        flex-wrap: wrap !important;
+        gap: 0.35rem 0.9rem !important;
+      }}
       hr {{ border-color: {t['borda']} !important; }}
     </style>
     """
@@ -914,16 +934,11 @@ st.markdown(
 
 _, col_tema_baixo = st.columns([5, 2])
 with col_tema_baixo:
-    st.markdown(
-        '<div class="corp-side-label" style="text-align:right; margin-top:0.5rem;">Tema</div>',
-        unsafe_allow_html=True,
-    )
     tema = st.radio(
-        "Tema",
+        "TEMA",
         list(TEMAS),
         horizontal=True,
         key="tema_escolhido",
-        label_visibility="collapsed",
         help="Escolha entre o tema claro e o escuro corporativo. A preferência fica salva na sessão.",
     )
 
