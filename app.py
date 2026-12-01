@@ -44,7 +44,10 @@ TEMAS = {
         "texto": "#2F2D2B",
         "texto_suave": "#6B7280",
         "acento": "#1565C0",
+        "acento2": "#0EA5A5",
+        "topo": "linear-gradient(120deg, #0B2545 0%, #123C6E 55%, #1565C0 100%)",
         "borda": "#E3E6EA",
+        "sombra": "0 10px 30px rgba(15, 35, 65, 0.08)",
         "chat_usuario": "#EAF2FB",
         "chat_assistente": "#FFFFFF",
         "raio": "0.6rem",
@@ -61,7 +64,10 @@ TEMAS = {
         "texto": "#F5F5F5",
         "texto_suave": "#A3A3A3",
         "acento": "#3B82F6",
+        "acento2": "#22D3EE",
+        "topo": "linear-gradient(120deg, #060B14 0%, #0D1B2E 55%, #123C6E 100%)",
         "borda": "#2A2A2A",
+        "sombra": "0 10px 30px rgba(0, 0, 0, 0.45)",
         "chat_usuario": "#172033",
         "chat_assistente": "#141414",
         "raio": "0.35rem",
@@ -93,26 +99,74 @@ def css_tema(nome: str) -> str:
       }}
       h1, h2, h3 {{ font-weight: 600 !important; letter-spacing: -0.02em !important; }}
       [data-testid="stMarkdownContainer"] p {{ line-height: 1.55; font-size: 0.94rem; }}
-      .corp-brand {{ display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.2rem; }}
+      .corp-header {{
+        display: flex; align-items: flex-start; justify-content: space-between;
+        gap: 1rem; flex-wrap: wrap;
+        margin: 0 0 1rem; padding: 1.35rem 1.5rem;
+        background: {t['topo']};
+        border-radius: calc({t['raio']} * 1.6);
+        box-shadow: {t['sombra']};
+        position: relative; overflow: hidden;
+      }}
+      .corp-header::after {{
+        content: ""; position: absolute; right: -60px; top: -80px;
+        width: 260px; height: 260px; border-radius: 50%;
+        background: radial-gradient(circle, rgba(255,255,255,0.14), transparent 65%);
+        pointer-events: none;
+      }}
+      .corp-brand {{ display: flex; align-items: center; gap: 0.85rem; position: relative; z-index: 1; }}
       .corp-mark {{
         display: grid; place-items: center;
-        width: 2.4rem; height: 2.4rem;
-        background-color: {t['acento']}; color: #FFFFFF;
-        border-radius: {t['raio']};
-        font-size: 0.82rem; font-weight: 700; letter-spacing: 0.04em;
+        width: 2.7rem; height: 2.7rem; flex: 0 0 2.7rem;
+        background: linear-gradient(135deg, {t['acento']}, {t['acento2']});
+        color: #FFFFFF;
+        border-radius: calc({t['raio']} * 1.2);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+        font-size: 0.86rem; font-weight: 800; letter-spacing: 0.06em;
       }}
       .corp-eyebrow {{
         font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em;
-        text-transform: uppercase; color: {t['texto_suave']};
+        text-transform: uppercase; color: rgba(255,255,255,0.72) !important;
       }}
       .corp-title {{
-        font-size: 1.4rem; font-weight: 650; line-height: 1.2;
-        letter-spacing: -0.02em; color: {t['texto']};
+        font-size: 1.5rem; font-weight: 700; line-height: 1.2;
+        letter-spacing: -0.02em; color: #FFFFFF !important;
       }}
       .corp-subtitle {{
         margin-top: 0.25rem; font-size: 0.85rem;
-        color: {t['texto_suave']}; line-height: 1.4;
+        color: rgba(255,255,255,0.78) !important; line-height: 1.4;
       }}
+      .corp-status {{
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        padding: 0.34rem 0.7rem; border-radius: 999px;
+        background: rgba(255,255,255,0.10);
+        border: 1px solid rgba(255,255,255,0.22);
+        color: #FFFFFF; font-size: 0.72rem; font-weight: 600;
+        letter-spacing: 0.03em; position: relative; z-index: 1;
+        white-space: nowrap;
+      }}
+      .corp-status-dot {{
+        width: 0.45rem; height: 0.45rem; border-radius: 50%;
+        background: #34D399; box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.22);
+      }}
+      .corp-header-main {{ min-width: 0; }}
+      .corp-header .corp-pill {{
+        background: rgba(255,255,255,0.10);
+        border-color: rgba(255,255,255,0.22);
+        color: rgba(255,255,255,0.88);
+      }}
+      .corp-header .corp-pill::before {{ background-color: {t['acento2']}; }}
+      .corp-side-brand {{
+        display: flex; align-items: center; gap: 0.6rem;
+        margin: 0 0 0.9rem; padding-bottom: 0.8rem;
+        border-bottom: 1px solid {t['borda']};
+      }}
+      .corp-side-brand .corp-mark {{
+        width: 2rem; height: 2rem; flex: 0 0 2rem;
+        font-size: 0.7rem; border-radius: {t['raio']};
+      }}
+      .corp-side-name {{ font-size: 0.9rem; font-weight: 700; color: {t['texto']}; line-height: 1.2; }}
+      .corp-side-plan {{ font-size: 0.66rem; color: {t['texto_suave']}; letter-spacing: 0.05em; text-transform: uppercase; }}
       .corp-side-label {{
         font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em;
         text-transform: uppercase; color: {t['texto_suave']};
@@ -140,9 +194,11 @@ def css_tema(nome: str) -> str:
         border-radius: 50%; background-color: {t['acento']};
       }}
       .corp-hero {{
-        margin: 0.45rem 0 1rem; padding: 1.15rem 1.25rem;
-        border: 1px solid {t['borda']}; border-radius: {t['raio']};
-        background-color: {t['secundario']};
+        margin: 0.45rem 0 1rem; padding: 1.25rem 1.35rem;
+        border: 1px solid {t['borda']}; border-radius: calc({t['raio']} * 1.3);
+        background: linear-gradient(135deg, {t['secundario']}, {t['painel']});
+        border-left: 4px solid {t['acento']};
+        box-shadow: {t['sombra']};
       }}
       .corp-hero-kicker {{
         font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em;
@@ -157,9 +213,16 @@ def css_tema(nome: str) -> str:
         line-height: 1.5; color: {t['texto_suave']};
       }}
       .corp-feature {{
-        height: 100%; padding: 0.9rem 1rem;
-        border: 1px solid {t['borda']}; border-radius: {t['raio']};
+        height: 100%; padding: 0.95rem 1rem;
+        border: 1px solid {t['borda']}; border-radius: calc({t['raio']} * 1.2);
         background-color: {t['painel']};
+        box-shadow: 0 4px 14px rgba(15, 35, 65, 0.05);
+        transition: transform 160ms ease, box-shadow 160ms ease, border-color 160ms ease;
+      }}
+      .corp-feature:hover {{
+        transform: translateY(-2px);
+        border-color: {t['acento']};
+        box-shadow: {t['sombra']};
       }}
       .corp-feature-kicker {{
         font-size: 0.66rem; font-weight: 700; letter-spacing: 0.12em;
@@ -406,6 +469,48 @@ def css_tema(nome: str) -> str:
         color: {t['acento']} !important;
         border-color: {t['acento']} !important;
       }}
+      [data-testid="stTabs"] [data-baseweb="tab-list"] {{
+        gap: 0.3rem; padding: 0.28rem; width: fit-content;
+        background-color: {t['secundario']};
+        border: 1px solid {t['borda']};
+        border-radius: 999px;
+      }}
+      [data-testid="stTabs"] [data-baseweb="tab-highlight"],
+      [data-testid="stTabs"] [data-baseweb="tab-border"] {{
+        display: none !important;
+      }}
+      [data-testid="stTabs"] [role="tab"] {{
+        border-radius: 999px; padding: 0.35rem 1.05rem;
+        font-weight: 600; border: none !important;
+      }}
+      [data-testid="stTabs"] [aria-selected="true"] {{
+        background-color: {t['painel']} !important;
+        color: {t['acento']} !important;
+        box-shadow: 0 2px 8px rgba(15, 35, 65, 0.10);
+      }}
+      [data-testid="stSidebar"] {{
+        border-right: 1px solid {t['borda']} !important;
+      }}
+      [data-testid="stButton"] button {{
+        transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+      }}
+      [data-testid="stButton"] button:hover {{
+        border-color: {t['acento']} !important;
+        color: {t['acento']} !important;
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(15, 35, 65, 0.10);
+      }}
+      [data-testid="stButton"] button[kind="primary"]:hover {{
+        color: #FFFFFF !important;
+        filter: brightness(1.06);
+      }}
+      [data-testid="stMetric"] {{
+        border-left: 3px solid {t['acento']} !important;
+        box-shadow: 0 4px 14px rgba(15, 35, 65, 0.05);
+      }}
+      .st-key-chat_area {{
+        box-shadow: inset 0 1px 0 {t['borda']}, {t['sombra']} !important;
+      }}
       hr {{ border-color: {t['borda']} !important; }}
     </style>
     """
@@ -491,7 +596,14 @@ def stream_texto(texto: str, pausa: float = 0.012):
 # ---------------------------------------------------------------------------
 # Barra lateral: fonte de dados e provedor
 # ---------------------------------------------------------------------------
-st.sidebar.markdown("### Configurações")
+st.sidebar.markdown(
+    '<div class="corp-side-brand">'
+    '<span class="corp-mark">IM</span>'
+    '<div><div class="corp-side-name">Assistente IM</div>'
+    '<div class="corp-side-plan">Análise comercial</div></div>'
+    '</div>',
+    unsafe_allow_html=True,
+)
 st.sidebar.markdown(
     '<div class="corp-side-label">Fonte de dados</div>', unsafe_allow_html=True
 )
@@ -723,51 +835,51 @@ if st.sidebar.button("Limpar conversa", width="stretch"):
     st.session_state.mensagens = []
     st.rerun()
 
-# ---------------------------------------------------------------------------
-# Cabeçalho, tema (no topo da página) e abas principais
-# ---------------------------------------------------------------------------
+st.sidebar.divider()
+st.sidebar.markdown(
+    '<div class="corp-side-label">Aparência</div>', unsafe_allow_html=True
+)
 tema_salvo = st.session_state.get("tema_escolhido")
 if tema_salvo in ("Dark", "Noturno"):
     st.session_state["tema_escolhido"] = "Escuro"
 elif tema_salvo in ("Padrão (branco)", None) or tema_salvo not in TEMAS:
     st.session_state["tema_escolhido"] = "Claro"
+tema = st.sidebar.radio(
+    "Tema",
+    list(TEMAS),
+    horizontal=True,
+    key="tema_escolhido",
+    label_visibility="collapsed",
+    help="Escolha entre o tema claro e o escuro corporativo. A preferência fica salva na sessão.",
+)
 
-col_brand, col_tema = st.columns([4, 1])
-with col_brand:
-    st.markdown(
-        '<div class="corp-brand">'
-        '<span class="corp-mark">IM</span>'
-        '<div><div class="corp-eyebrow">Inteligência de mercado</div>'
-        '<div class="corp-title">Assistente de Análise Comercial</div>'
-        '<div class="corp-subtitle">Transforme dados em decisões: pergunte em português e receba gráficos, KPIs e dashboards.</div>'
-        '</div>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
-    st.markdown(
-        '<div class="corp-pill-row">'
-        '<span class="corp-pill">Dados conectados</span>'
-        '<span class="corp-pill">Dashboards automáticos</span>'
-        '<span class="corp-pill">IA opcional</span>'
-        '</div>',
-        unsafe_allow_html=True,
-    )
-with col_tema:
-    st.markdown(
-        '<div class="corp-side-label">Aparência</div>', unsafe_allow_html=True
-    )
-    tema = st.radio(
-        "Tema",
-        list(TEMAS),
-        horizontal=True,
-        key="tema_escolhido",
-        label_visibility="collapsed",
-        help="Escolha entre o tema claro e o escuro corporativo. A preferência fica salva na sessão.",
-    )
+# ---------------------------------------------------------------------------
+# Cabeçalho e abas principais
+# ---------------------------------------------------------------------------
+st.markdown(
+    '<div class="corp-header">'
+    '<div class="corp-header-main">'
+    '<div class="corp-brand">'
+    '<span class="corp-mark">IM</span>'
+    '<div><div class="corp-eyebrow">Inteligência de mercado</div>'
+    '<div class="corp-title">Assistente de Análise Comercial</div>'
+    '<div class="corp-subtitle">Transforme dados em decisões: pergunte em português e receba gráficos, KPIs e dashboards.</div>'
+    '</div>'
+    '</div>'
+    '<div class="corp-pill-row">'
+    '<span class="corp-pill">Dados conectados</span>'
+    '<span class="corp-pill">Dashboards automáticos</span>'
+    '<span class="corp-pill">IA opcional</span>'
+    '</div>'
+    '</div>'
+    f'<div class="corp-status"><span class="corp-status-dot"></span>'
+    f'{"API ativa" if api_ativa else "Análise local"}</div>'
+    '</div>',
+    unsafe_allow_html=True,
+)
 
 st.markdown(css_tema(tema), unsafe_allow_html=True)
 tema_atual = TEMAS[tema]
-st.divider()
 
 aba_chat, aba_dados, aba_modelo = st.tabs(["Chat", "Dados", "Modelo"])
 
