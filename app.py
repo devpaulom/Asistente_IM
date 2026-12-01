@@ -92,7 +92,8 @@ def css_tema(nome: str) -> str:
         color-scheme: {esquema};
         font-family: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif !important;
       }}
-      .block-container {{ padding-top: 4.25rem !important; padding-bottom: 3rem !important; }}
+      .block-container {{ padding-top: 3rem !important; padding-bottom: 3rem !important; }}
+      [data-testid="stDecoration"] {{ display: none !important; }}
       [data-testid="stHeader"], .stAppHeader {{
         background-color: {t['fundo']} !important;
         color: {t['texto']} !important;
@@ -469,17 +470,16 @@ def css_tema(nome: str) -> str:
         color: {t['acento']} !important;
         border-color: {t['acento']} !important;
       }}
-      [data-testid="stTabs"] [data-baseweb="tab-list"] {{
+      [data-testid="stTabs"] [role="tablist"] {{
         gap: 0.3rem; padding: 0.28rem; width: fit-content;
         background-color: {t['secundario']};
         border: 1px solid {t['borda']};
         border-radius: 999px;
       }}
-      [data-testid="stTabs"] [data-baseweb="tab-highlight"],
-      [data-testid="stTabs"] [data-baseweb="tab-border"] {{
+      [data-testid="stTabs"] .react-aria-SelectionIndicator {{
         display: none !important;
       }}
-      [data-testid="stTabs"] [role="tab"] {{
+      [data-testid="stTabs"] [data-testid="stTab"] {{
         border-radius: 999px; padding: 0.35rem 1.05rem;
         font-weight: 600; border: none !important;
       }}
@@ -493,6 +493,14 @@ def css_tema(nome: str) -> str:
       }}
       [data-testid="stButton"] button {{
         transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+        white-space: normal !important;
+        height: auto !important;
+        min-height: 2.5rem;
+      }}
+      [data-testid="stButton"] button p {{
+        white-space: normal !important;
+        line-height: 1.3;
+        text-align: center;
       }}
       [data-testid="stButton"] button:hover {{
         border-color: {t['acento']} !important;
@@ -1032,19 +1040,7 @@ with aba_chat:
     if "mensagens" not in st.session_state:
         st.session_state.mensagens = []
 
-    col_info, col_acoes = st.columns([5, 1])
-    with col_info:
-        st.caption(f"Modelo em uso: **{modelo_em_uso}**")
-    with col_acoes:
-        if st.button(
-            "Limpar",
-            icon=":material/delete:",
-            width="stretch",
-            key="limpar_chat_topo",
-            help="Limpar o histórico da conversa",
-        ):
-            st.session_state.mensagens = []
-            st.rerun()
+    st.caption(f"Modelo em uso: **{modelo_em_uso}**")
 
     with st.bottom:
         pergunta = st.chat_input("Ex.: Como evoluiu a receita por região?")
@@ -1052,6 +1048,16 @@ with aba_chat:
     pergunta_pendente = pergunta or st.session_state.get("pergunta_sugerida")
 
     if not st.session_state.mensagens and not pergunta_pendente:
+        st.markdown(
+            '<div class="corp-side-label">Comece por uma pergunta</div>',
+            unsafe_allow_html=True,
+        )
+        colunas = st.columns(3)
+        for indice, sugestao in enumerate(SUGESTOES):
+            if colunas[indice % 3].button(sugestao, width="stretch"):
+                st.session_state.pergunta_sugerida = sugestao
+                st.rerun()
+
         st.markdown(
             '<div class="corp-hero">'
             '<div class="corp-hero-kicker">Do dado à decisão</div>'
@@ -1077,17 +1083,6 @@ with aba_chat:
                     f'</div>',
                     unsafe_allow_html=True,
                 )
-
-    if not st.session_state.mensagens and not pergunta_pendente:
-        st.markdown(
-            '<div class="corp-side-label">Comece por uma pergunta</div>',
-            unsafe_allow_html=True,
-        )
-        colunas = st.columns(len(SUGESTOES))
-        for coluna, sugestao in zip(colunas, SUGESTOES):
-            if coluna.button(sugestao, width="stretch"):
-                st.session_state.pergunta_sugerida = sugestao
-                st.rerun()
 
     sugerida = st.session_state.pop("pergunta_sugerida", None)
     pergunta = pergunta or sugerida
