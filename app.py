@@ -883,21 +883,6 @@ if tema_salvo in ("Dark", "Noturno"):
 elif tema_salvo in ("Padrão (branco)", None) or tema_salvo not in TEMAS:
     st.session_state["tema_escolhido"] = "Claro"
 
-_, col_tema_topo = st.columns([4, 2])
-with col_tema_topo:
-    st.markdown(
-        '<div class="corp-side-label" style="text-align:right;">Aparência</div>',
-        unsafe_allow_html=True,
-    )
-    tema = st.radio(
-        "Tema",
-        list(TEMAS),
-        horizontal=True,
-        key="tema_escolhido",
-        label_visibility="collapsed",
-        help="Escolha entre o tema claro e o escuro corporativo. A preferência fica salva na sessão.",
-    )
-
 # ---------------------------------------------------------------------------
 # Cabeçalho e abas principais
 # ---------------------------------------------------------------------------
@@ -922,6 +907,21 @@ st.markdown(
     '</div>',
     unsafe_allow_html=True,
 )
+
+_, col_tema_baixo = st.columns([4, 2])
+with col_tema_baixo:
+    st.markdown(
+        '<div class="corp-side-label" style="text-align:right;">Aparência</div>',
+        unsafe_allow_html=True,
+    )
+    tema = st.radio(
+        "Tema",
+        list(TEMAS),
+        horizontal=True,
+        key="tema_escolhido",
+        label_visibility="collapsed",
+        help="Escolha entre o tema claro e o escuro corporativo. A preferência fica salva na sessão.",
+    )
 
 st.markdown(css_tema(tema), unsafe_allow_html=True)
 tema_atual = TEMAS[tema]
