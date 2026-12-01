@@ -519,6 +519,37 @@ def css_tema(nome: str) -> str:
       .st-key-chat_area {{
         box-shadow: inset 0 1px 0 {t['borda']}, {t['sombra']} !important;
       }}
+      /* Upload de CSV: o componente nativo mantém cores claras e precisa
+         acompanhar o tema escolhido. */
+      [data-testid="stFileUploaderDropzone"] {{
+        background-color: {t['painel']} !important;
+        border: 1px dashed {t['borda']} !important;
+      }}
+      [data-testid="stFileUploaderDropzone"] * {{ color: {t['texto']} !important; }}
+      [data-testid="stFileUploaderDropzone"] small {{ color: {t['texto_suave']} !important; }}
+      [data-testid="stFileChip"] {{
+        background-color: {t['secundario']} !important;
+        border: 1px solid {t['borda']} !important;
+        color: {t['texto']} !important;
+      }}
+      [data-testid="stFileChip"] > div:first-child {{
+        background-color: {t['painel']} !important;
+        color: {t['acento']} !important;
+      }}
+      [data-testid="stFileChip"] div,
+      [data-testid="stFileChip"] small {{ color: {t['texto']} !important; }}
+      [data-testid="stFileChip"] [data-testid="stFileChipName"] {{
+        color: {t['texto']} !important; font-weight: 600;
+      }}
+      [data-testid="stFileUploader"] [data-testid="stBaseButton-secondary"] {{
+        background-color: {t['painel']} !important;
+        color: {t['texto']} !important;
+        border: 1px solid {t['borda']} !important;
+      }}
+      [data-testid="stFileUploader"] [data-testid="stBaseButton-minimal"] {{
+        background-color: transparent !important;
+        color: {t['texto_suave']} !important;
+      }}
       hr {{ border-color: {t['borda']} !important; }}
     </style>
     """
@@ -1061,7 +1092,7 @@ with aba_chat:
         st.markdown(
             '<div class="corp-hero">'
             '<div class="corp-hero-kicker">Do dado à decisão</div>'
-            '<div class="corp-hero-title">Pergunte em português. Receba análise pronta.</div>'
+            '<div class="corp-hero-title">Pergunte e receba sua análise pronta.</div>'
             '<div class="corp-hero-text">Use a fonte testes ou envie um CSV, faça perguntas e gere '
             'gráficos, KPIs e dashboards em segundos.</div>'
             '</div>',
