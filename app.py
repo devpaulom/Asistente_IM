@@ -874,23 +874,29 @@ if st.sidebar.button("Limpar conversa", width="stretch"):
     st.session_state.mensagens = []
     st.rerun()
 
-st.sidebar.divider()
-st.sidebar.markdown(
-    '<div class="corp-side-label">Aparência</div>', unsafe_allow_html=True
-)
+# ---------------------------------------------------------------------------
+# Aparência (superior direita) e cabeçalho
+# ---------------------------------------------------------------------------
 tema_salvo = st.session_state.get("tema_escolhido")
 if tema_salvo in ("Dark", "Noturno"):
     st.session_state["tema_escolhido"] = "Escuro"
 elif tema_salvo in ("Padrão (branco)", None) or tema_salvo not in TEMAS:
     st.session_state["tema_escolhido"] = "Claro"
-tema = st.sidebar.radio(
-    "Tema",
-    list(TEMAS),
-    horizontal=True,
-    key="tema_escolhido",
-    label_visibility="collapsed",
-    help="Escolha entre o tema claro e o escuro corporativo. A preferência fica salva na sessão.",
-)
+
+_, col_tema_topo = st.columns([4, 2])
+with col_tema_topo:
+    st.markdown(
+        '<div class="corp-side-label" style="text-align:right;">Aparência</div>',
+        unsafe_allow_html=True,
+    )
+    tema = st.radio(
+        "Tema",
+        list(TEMAS),
+        horizontal=True,
+        key="tema_escolhido",
+        label_visibility="collapsed",
+        help="Escolha entre o tema claro e o escuro corporativo. A preferência fica salva na sessão.",
+    )
 
 # ---------------------------------------------------------------------------
 # Cabeçalho e abas principais
