@@ -550,6 +550,21 @@ def css_tema(nome: str) -> str:
         background-color: transparent !important;
         color: {t['texto_suave']} !important;
       }}
+      .st-key-tema_claro button {{
+        background-color: #F7F8FA !important;
+        color: #2F2D2B !important;
+        border: 1px solid #D7DCE3 !important;
+      }}
+      .st-key-tema_escuro button {{
+        background-color: #141414 !important;
+        color: #F5F5F5 !important;
+        border: 1px solid #2A2A2A !important;
+      }}
+      .st-key-tema_claro button:hover,
+      .st-key-tema_escuro button:hover {{
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }}
       hr {{ border-color: {t['borda']} !important; }}
     </style>
     """
@@ -882,6 +897,10 @@ if tema_salvo in ("Dark", "Noturno"):
     st.session_state["tema_escolhido"] = "Escuro"
 elif tema_salvo in ("Padrão (branco)", None) or tema_salvo not in TEMAS:
     st.session_state["tema_escolhido"] = "Claro"
+tema = st.session_state.get("tema_escolhido", "Claro")
+if tema not in TEMAS:
+    tema = "Claro"
+    st.session_state["tema_escolhido"] = tema
 
 # ---------------------------------------------------------------------------
 # Cabeçalho e abas principais
@@ -914,14 +933,25 @@ with col_tema_baixo:
         '<div class="corp-side-label" style="text-align:right;">Aparência</div>',
         unsafe_allow_html=True,
     )
-    tema = st.radio(
-        "Tema",
-        list(TEMAS),
-        horizontal=True,
-        key="tema_escolhido",
-        label_visibility="collapsed",
-        help="Escolha entre o tema claro e o escuro corporativo. A preferência fica salva na sessão.",
-    )
+    col_claro, col_escuro = st.columns(2)
+    with col_claro:
+        if st.button(
+            "Claro ✓" if tema == "Claro" else "Claro",
+            key="tema_claro",
+            width="stretch",
+            help="Tema claro",
+        ):
+            st.session_state["tema_escolhido"] = "Claro"
+            st.rerun()
+    with col_escuro:
+        if st.button(
+            "Escuro ✓" if tema == "Escuro" else "Escuro",
+            key="tema_escuro",
+            width="stretch",
+            help="Tema escuro",
+        ):
+            st.session_state["tema_escolhido"] = "Escuro"
+            st.rerun()
 
 st.markdown(css_tema(tema), unsafe_allow_html=True)
 tema_atual = TEMAS[tema]
