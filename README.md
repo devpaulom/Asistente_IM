@@ -84,7 +84,7 @@ A integração com PostgreSQL/Supabase, MySQL e consultas SQL ficou **fora da in
   - participação/distribuição → gráfico de pizza;
   - "tabela", "lista", "detalhes" → tabela.
   Se nenhum dado for carregado, ele usa o dataset de testes e avisa isso na resposta.
-- **Com IA (API)** — cole somente a chave: o app reconhece o provedor pelo prefixo e preenche modelo e Base URL automaticamente. O campo começa vazio; se houver chave salva no `.env` ou nos Secrets, aparece o botão **Usar chave salva** para carregá-la quando você quiser. O modelo recebe o esquema, um resumo calculado e uma amostra dos dados, e devolve JSON com texto + blocos visuais, incluindo insights acionáveis.
+- **Com IA (API)** — escolha o provedor, confira (ou edite) **Base URL** e **Modelo** e digite a chave. O prefixo da chave serve só como atalho: `oc_sk_`, `sk-or-`, `gsk_`, `csk-` e `AIza` pré-selecionam o provedor; `sk-` apenas avisa, porque vários gateways usam esse formato. Use **Testar conexão** para validar chave e endereço via `GET {Base URL}/models`. O modelo recebe o esquema, um resumo calculado e uma amostra dos dados, e devolve JSON com texto + blocos visuais, incluindo insights acionáveis.
 
 O chat tem aparência de conversa: mensagens com avatar, horário, animação de entrada e **texto da resposta exibido progressivamente** (streaming). Enquanto a análise é feita, aparece um indicador “Pensando na resposta...”. Gráficos e tabelas são desenhados logo após o texto.
 
@@ -99,18 +99,19 @@ O chat tem aparência de conversa: mensagens com avatar, horário, animação de
 | Cerebras | `gpt-oss-120b` | Sim, com cotas diárias | [Console](https://cloud.cerebras.ai). |
 | Ollama local | `llama3.2` | Sim, 100% local | Instale o Ollama e rode `ollama pull llama3.2`; use qualquer texto como chave. |
 
-Copie `.env.example` para `.env` para deixar as chaves salvas. Elas não entram sozinhas no campo: use o botão **Usar chave salva**. Limites e modelos mudam com frequência — confirme sempre nos sites dos provedores. O arquivo `.env` está no `.gitignore`; nunca compartilhe ou commite sua chave.
+**A chave não é armazenada.** Ela existe apenas na memória da sessão do Streamlit, some ao recarregar a página ou clicar em **Esquecer chave** e nunca é gravada em `.env`, Secrets, cookies, `localStorage` ou logs. O app também não lê chaves de `.env` nem dos Secrets: cada pessoa digita a própria chave. Limites e modelos mudam com frequência — confirme sempre nos sites dos provedores.
 
 Para provedores com limite baixo (como Groq free), o app envia um resumo calculado sobre **todos** os registros mais uma amostra curta, e limita a saída da IA. Se a chamada falhar (chave inválida, limite atingido ou parâmetro recusado), o app avisa e entrega o dashboard gerado pelo motor local.
 
 ### Big Pickle / OpenCode (API)
 
 1. Crie uma chave em [opencode.ai/console](https://opencode.ai/console). Ela começa com `oc_sk_`.
-2. Salve no `.env` como `OPENCODE_API_KEY=oc_sk_...` (ou cole a chave direto no campo do app).
-3. Selecione **Com IA (API)** na barra lateral. Ao reconhecer o prefixo `oc_sk_`, o app preenche sozinho:
+2. Selecione **Com IA (API)** na barra lateral e digite a chave no campo. Ao reconhecer o prefixo `oc_sk_`, o app pré-seleciona:
+   - Provedor: **Big Pickle (OpenCode)**
    - Base URL: `https://opencode.ai/inference/openai/v1`
    - Modelo: `big-pickle`
    - Endpoint usado: `/chat/completions` (compatível com a API da OpenAI)
+3. Clique em **Testar conexão** para confirmar chave e Base URL. Se quiser, ajuste manualmente os campos.
 4. Faça a pergunta normalmente. O modelo devolve o JSON com texto, tabelas, gráficos e insights.
 
 > O Big Pickle é um modelo gratuito de teste do OpenCode. A documentação do Console avisa que modelos do plano gratuito podem exigir o cliente OpenCode e responder **HTTP 403** em chamadas externas. Se isso acontecer, use um modelo pago do Console/Go ou outro provedor da tabela; o app avisa e continua respondendo com o motor local.
@@ -130,9 +131,9 @@ Os filtros são aplicados ao DataFrame e informados na resposta. No modo IA, os 
 A área principal tem duas abas:
 
 - **Chat** — conversa, sugestões de perguntas e respostas com gráficos/tabelas/dashboards. O caption mostra qual modelo está em uso e há um botão compacto **Limpar** com ícone no topo.
-- **Dados** — mostra o provedor detectado, o modelo, a base URL, o status da chave e qual motor está respondendo de fato. Também traz a tabela carregada, o esquema das colunas e estatísticas descritivas.
+- **Dados** — mostra o provedor selecionado, o modelo, a Base URL, se há chave em memória e qual motor está respondendo de fato. Também traz a tabela carregada, o esquema das colunas e estatísticas descritivas.
 
-Sem chave de API, a linha **Em uso agora** indica `Motor local (regras)`, mesmo que exista uma chave salva em outro provedor no `.env`.
+Sem chave, ou sem provedor/Base URL/Modelo preenchidos, a linha **Em uso agora** indica `Motor local (regras)`. A chave nunca é gravada: ao recarregar a página é preciso digitá-la novamente.
 
 ## Temas
 
@@ -174,17 +175,12 @@ git push -u origin main
 
 3. Acesse `https://share.streamlit.io`, entre com sua conta GitHub e clique em **Create app**.
 4. Selecione o repositório, a branch `main` e o arquivo `app.py`.
-5. Em **Advanced settings**, mantenha Python **3.12** e cole no campo **Secrets** a chave da sua IA, por exemplo:
-
-```toml
-GROQ_API_KEY = "sua_chave_aqui"
-```
-
+5. Em **Advanced settings**, mantenha Python **3.12**. Não é preciso configurar **Secrets**: a chave é digitada por cada usuário no campo do app.
 6. Clique em **Deploy**. Cada `git push` na branch atualiza o app automaticamente.
 
-Na nuvem o app não lê `.env` (ele não vai para o GitHub): a chave vem dos **Secrets** e pode ser carregada com o botão **Usar chave salva**. Localmente, o `.env` também é lido, mas nada é preenchido sem esse clique. O plano gratuito desliga o app após cerca de 12 horas sem acesso, então o primeiro acesso pode demorar um pouco para acordar.
+O app funciona na nuvem sem nenhuma chave configurada. Quem for usar a IA digita a própria chave, que fica só na memória da sessão. O plano gratuito desliga o app após cerca de 12 horas sem acesso, então o primeiro acesso pode demorar um pouco para acordar.
 
-> Nunca commite `.env` nem `.streamlit/secrets.toml` — ambos estão no `.gitignore`.
+> Nunca coloque chaves em `.env`, `.streamlit/secrets.toml` ou no campo **Secrets** do Streamlit Cloud. O app não lê esses locais e a chave ficaria armazenada sem necessidade.
 
 ## Estrutura
 
@@ -192,7 +188,8 @@ Na nuvem o app não lê `.env` (ele não vai para o GitHub): a chave vem dos **S
 app.py                         interface Streamlit (chat + sidebar)
 src/analyst.py                  motor de regras do modo teste
 src/modelo.py                   junções fato + dimensões (aba Modelo)
-src/llm.py                      ProvedorTeste e ProvedorOpenAI
+src/llm.py                      ProvedorTeste, ProvedorOpenAI e teste de /models
+src/providers.py                catálogo de provedores e detecção por prefixo
 src/data_sources.py             CSV, modelo estrela e leitores SQL/web (para depois)
 src/charts.py                   figuras Plotly
 src/prompts.py                  contrato JSON do provedor de IA
@@ -207,7 +204,6 @@ data/mercado_exemplo.csv        dados sintéticos (fallback da Fonte testes)
 data/mercado_estrela.db         banco estrela da Fonte testes (gerado)
 data/tabelas_teste/             fato de 5 anos + 6 dimensões para testes
 data/vendas_exemplo.db          exemplo de banco (guardado para depois)
-.streamlit/secrets.toml.example modelo de chaves para o Cloud
 ```
 
 ## Validação rápida

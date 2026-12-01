@@ -36,6 +36,7 @@ from src.data_sources import (
 )
 from src.llm import interpretar_resposta
 from src.modelo import sugerir_chave, unir_tabelas
+from src.providers import SELECAO_VAZIA, config_do_provedor, detectar_provedor
 
 FALHAS: list[str] = []
 
@@ -473,6 +474,52 @@ def main() -> None:
             ),
             "chat analisa o modelo de teste por categoria",
         )
+
+    print("\n=== 10. Provedores e proteção da chave ===")
+    checar(
+        config_do_provedor("Personalizado") == ("", ""),
+        "Personalizado não herda a configuração da OpenAI",
+    )
+    checar(
+        config_do_provedor(SELECAO_VAZIA) == ("", ""),
+        "seleção vazia não tem Base URL nem modelo padrão",
+    )
+    checar(
+        config_do_provedor("Big Pickle (OpenCode)")
+        == ("https://opencode.ai/inference/openai/v1", "big-pickle"),
+        "Big Pickle aponta para o endpoint e o modelo corretos",
+    )
+
+    casos_chave = (
+        ("oc_sk_abc", "Big Pickle (OpenCode)", "alta"),
+        ("sk-or-v1-abc", "OpenRouter (modelos :free)", "alta"),
+        ("gsk_abc", "Groq (grátis)", "alta"),
+        ("csk-abc", "Cerebras (grátis)", "alta"),
+        ("csk_abc", "Cerebras (grátis)", "alta"),
+        ("AIzaSyABC", "Google Gemini (grátis)", "alta"),
+        ("sk-proj-abc", "OpenAI", "baixa"),
+        ("", None, ""),
+        ("chave-qualquer", None, ""),
+        ("ollama", None, ""),
+    )
+    for chave, esperado, confianca in casos_chave:
+        nome, grau = detectar_provedor(chave)
+        rotulo = esperado or "nenhum"
+        checar(
+            nome == esperado and grau == confianca,
+            f"detecção de chave '{chave[:12] or '(vazia)'}' -> {rotulo} ({confianca or 'sem padrão'})",
+        )
+
+    texto_app = (Path(__file__).resolve().parents[1] / "app.py").read_text(
+        encoding="utf-8"
+    )
+    checar("st.secrets" not in texto_app, "app não lê chaves dos Secrets")
+    checar("load_dotenv" not in texto_app, "app não lê chaves do .env")
+    checar('type="password"' in texto_app, "campo da chave é mascarado")
+    checar(
+        'key="api_key"' in texto_app,
+        "chave fica no estado da sessão (somente memória)",
+    )
 
     print("\n=== RESULTADO ===")
     if FALHAS:

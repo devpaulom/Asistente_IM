@@ -3,38 +3,30 @@
 from __future__ import annotations
 
 import json
-import os
 import re
 import time
 from datetime import datetime
 
 import pandas as pd
 import streamlit as st
-from dotenv import load_dotenv
 
 from src import data_sources as fontes
 from src import modelo as modelador
 from src.analyst import aplicar_filtros
 from src.charts import criar_figura
-from src.llm import Contexto, ProvedorOpenAI, ProvedorTeste
-
-load_dotenv()
-
-
-def ler_chave(nome: str) -> str:
-    """Lê uma chave do .env local ou dos secrets do Streamlit Cloud."""
-    valor = os.getenv(nome)
-    if valor:
-        return valor
-    try:
-        return str(st.secrets.get(nome, "") or "")
-    except Exception:
-        return ""
-
-
-def usar_chave_salva(valor: str) -> None:
-    """Callback do botão: carrega a chave salva no campo, só quando pedido."""
-    st.session_state["api_key"] = valor
+from src.llm import (
+    Contexto,
+    ErroProvedor,
+    ProvedorOpenAI,
+    ProvedorTeste,
+    listar_modelos,
+)
+from src.providers import (
+    PROVEDORES,
+    SELECAO_VAZIA,
+    config_do_provedor,
+    detectar_provedor,
+)
 
 
 st.set_page_config(
@@ -427,63 +419,6 @@ SUGESTOES = [
     "Crie um dashboard de receita por região e canal",
 ]
 
-# (base URL, modelo sugerido, variável de ambiente da chave)
-PROVEDORES = {
-    "Big Pickle (OpenCode)": (
-        "https://opencode.ai/inference/openai/v1",
-        "big-pickle",
-        "OPENCODE_API_KEY",
-    ),
-    "OpenAI": ("https://api.openai.com/v1", "gpt-4o-mini", "OPENAI_API_KEY"),
-    "Google Gemini (grátis)": (
-        "https://generativelanguage.googleapis.com/v1beta/openai",
-        "gemini-3.8-flash",
-        "GEMINI_API_KEY",
-    ),
-    "Groq (grátis)": (
-        "https://api.groq.com/openai/v1",
-        "openai/gpt-oss-20b",
-        "GROQ_API_KEY",
-    ),
-    "OpenRouter (modelos :free)": (
-        "https://openrouter.ai/api/v1",
-        "openrouter/free",
-        "OPENROUTER_API_KEY",
-    ),
-    "Cerebras (grátis)": (
-        "https://api.cerebras.ai/v1",
-        "gpt-oss-120b",
-        "CEREBRAS_API_KEY",
-    ),
-    "Ollama (local, grátis)": (
-        "http://localhost:11434/v1",
-        "llama3.2",
-        "OLLAMA_API_KEY",
-    ),
-    "Personalizado": ("https://api.openai.com/v1", "gpt-4o-mini", "OPENAI_API_KEY"),
-}
-
-# Prefixos típicos de cada provedor; a chave nunca é exibida na interface.
-PADROES_CHAVE = (
-    ("Big Pickle (OpenCode)", ("oc_sk_",)),
-    ("OpenRouter (modelos :free)", ("sk-or-",)),
-    ("Groq (grátis)", ("gsk_",)),
-    ("Cerebras (grátis)", ("csk-", "csk_")),
-    ("Google Gemini (grátis)", ("aiza",)),
-    ("OpenAI", ("sk-",)),
-    ("Ollama (local, grátis)", ("ollama",)),
-)
-
-
-def detectar_provedor(chave: str) -> str | None:
-    """Infere o provedor a partir do formato da chave informada."""
-    valor = (chave or "").strip().casefold()
-    for nome, prefixos in PADROES_CHAVE:
-        if any(valor.startswith(prefixo) for prefixo in prefixos):
-            return nome
-    return None
-
-
 def renderir_bloco(
     bloco: dict,
     profundidade: int = 0,
@@ -610,73 +545,179 @@ st.sidebar.divider()
 st.sidebar.markdown(
     '<div class="corp-side-label">Assistente</div>', unsafe_allow_html=True
 )
+
+
+def ao_mudar_modo() -> None:
+    """Ao sair do modo API, remove a chave da memória da sessão."""
+    if st.session_state.get("modo") != "Com IA (API)":
+        st.session_state.pop("api_key", None)
+        st.session_state.pop("dica_provedor", None)
+
+
 modo = st.sidebar.selectbox(
     "Modo",
     ["Teste (sem API)", "Com IA (API)"],
+    key="modo",
     label_visibility="collapsed",
     help="O modo teste analisa os dados com regras locais e não precisa de chave.",
+    on_change=ao_mudar_modo,
 )
+
 provedor = ProvedorTeste()
-nome_provedor = provedor.nome
-modelo_usado = "motor local (sem modelo externo)"
+nome_provedor = "Nenhum (motor local)"
+modelo_usado = "—"
 base_usada = "—"
+chave = ""
 chave_ok = False
+api_ativa = False
 modelo_em_uso = "Motor local (regras)"
 
 if modo == "Com IA (API)":
-    chave_atual = st.session_state.get("api_key", "")
+    if st.session_state.get("provedor") not in PROVEDORES and st.session_state.get(
+        "provedor"
+    ) != SELECAO_VAZIA:
+        st.session_state["provedor"] = SELECAO_VAZIA
+    st.session_state.setdefault("provedor", SELECAO_VAZIA)
+    st.session_state.setdefault("base_url", "")
+    st.session_state.setdefault("modelo", "")
 
-    # Chave salva é opcional: nunca entra sozinha no campo.
-    chave_salva = ""
-    if not chave_atual:
-        for _, (_, _, variavel) in PROVEDORES.items():
-            valor_salvo = ler_chave(variavel)
-            if valor_salvo:
-                chave_salva = valor_salvo
-                break
+    def ao_mudar_provedor() -> None:
+        """Preenche Base URL e Modelo com os padrões do provedor escolhido."""
+        base, modelo_padrao = config_do_provedor(st.session_state["provedor"])
+        st.session_state["base_url"] = base
+        st.session_state["modelo"] = modelo_padrao
+        st.session_state.pop("dica_provedor", None)
 
-    detectado = detectar_provedor(chave_atual)
-    nome_provedor = detectado or "Personalizado"
-    base_padrao, modelo_padrao, _ = PROVEDORES[nome_provedor]
-    st.session_state["base_url"] = base_padrao
-    st.session_state["modelo"] = modelo_padrao
+    def ao_mudar_chave() -> None:
+        """Usa o prefixo só como atalho: alta confiança pré-seleciona o provedor."""
+        nome, confianca = detectar_provedor(st.session_state.get("api_key", ""))
+        if nome and confianca == "alta":
+            # Se o provedor já é o mesmo, preserva edições manuais de Base URL/modelo.
+            if st.session_state.get("provedor") != nome:
+                st.session_state["provedor"] = nome
+                base, modelo_padrao = config_do_provedor(nome)
+                st.session_state["base_url"] = base
+                st.session_state["modelo"] = modelo_padrao
+            st.session_state.pop("dica_provedor", None)
+        elif nome:
+            st.session_state["dica_provedor"] = nome
+        else:
+            st.session_state.pop("dica_provedor", None)
 
+    def esquecer_chave() -> None:
+        """Apaga a chave da memória da sessão."""
+        st.session_state["api_key"] = ""
+        st.session_state.pop("dica_provedor", None)
+
+    st.sidebar.selectbox(
+        "Provedor",
+        [SELECAO_VAZIA, *PROVEDORES],
+        key="provedor",
+        on_change=ao_mudar_provedor,
+        help=(
+            "Escolha o provedor ou use Personalizado para qualquer endpoint "
+            "compatível com OpenAI."
+        ),
+    )
+    st.sidebar.text_input(
+        "Base URL",
+        key="base_url",
+        placeholder="https://api.exemplo.com/v1",
+        help="O app chama {Base URL}/chat/completions.",
+    )
+    st.sidebar.text_input(
+        "Modelo",
+        key="modelo",
+        placeholder="nome-do-modelo",
+        help="Identificador do modelo aceito pelo provedor.",
+    )
     chave = st.sidebar.text_input(
         "Chave de API",
         type="password",
         key="api_key",
-        help="Cole somente a chave. Provedor, modelo e Base URL são detectados automaticamente.",
+        on_change=ao_mudar_chave,
+        help=(
+            "A chave fica apenas na memória desta sessão. Não é gravada em disco, "
+            "no navegador nem nos logs."
+        ),
+    )
+    chave = (chave or "").strip()
+
+    dica = st.session_state.get("dica_provedor")
+    if dica and st.session_state["provedor"] != dica:
+        st.sidebar.caption(
+            f"O formato da chave também é usado por **{dica}** e outros gateways. "
+            "Confirme o provedor e use **Testar conexão**."
+        )
+    elif chave and st.session_state["provedor"] == SELECAO_VAZIA:
+        st.sidebar.caption(
+            "Chave não reconhecida. Escolha o provedor ou use **Personalizado**."
+        )
+
+    st.sidebar.caption(
+        "🔒 A chave não é armazenada: fica só na memória desta sessão e some ao "
+        "recarregar a página."
     )
 
-    if chave_salva and not chave:
-        st.sidebar.button(
-            "Usar chave salva",
-            on_click=usar_chave_salva,
-            args=(chave_salva,),
-            help="Carrega a chave do .env local ou dos Secrets do Streamlit.",
+    base_url = st.session_state["base_url"].strip()
+    modelo = st.session_state["modelo"].strip()
+    selecionado = st.session_state["provedor"]
+    configurado = selecionado != SELECAO_VAZIA and bool(base_url) and bool(modelo)
+
+    col_teste, col_esquecer = st.sidebar.columns(2)
+    with col_teste:
+        testar = st.button(
+            "Testar conexão",
+            width="stretch",
+            disabled=not (chave and configurado),
+        )
+    with col_esquecer:
+        st.button(
+            "Esquecer chave",
+            width="stretch",
+            disabled=not chave,
+            on_click=esquecer_chave,
         )
 
-    if detectado:
-        st.sidebar.caption(f"Provedor detectado: **{detectado}**")
-    elif chave:
-        st.sidebar.caption(
-            "Chave não reconhecida; usando uma configuração OpenAI-compatível padrão."
-        )
-    else:
-        st.sidebar.caption("Cole a chave para detectar o provedor automaticamente.")
+    if testar:
+        with st.sidebar:
+            with st.spinner("Testando conexão..."):
+                try:
+                    modelos = listar_modelos(base_url, chave)
+                except ErroProvedor as erro:
+                    st.error(str(erro))
+                else:
+                    if modelos:
+                        st.success(
+                            f"Conexão OK — {len(modelos)} modelo(s) disponível(is)."
+                        )
+                        amostra = ", ".join(modelos[:8])
+                        if len(modelos) > 8:
+                            amostra += ", ..."
+                        st.caption(amostra)
+                    else:
+                        st.success("Conexão OK (o provedor não listou modelos).")
 
-    modelo = st.session_state["modelo"]
-    base_url = st.session_state["base_url"]
-    modelo_usado = modelo
-    base_usada = base_url
+    modelo_usado = modelo or "—"
+    base_usada = base_url or "—"
     chave_ok = bool(chave)
+    api_ativa = bool(chave) and configurado
 
-    if chave:
+    if api_ativa:
         provedor = ProvedorOpenAI(chave, modelo, base_url)
-        modelo_em_uso = f"{nome_provedor} · {modelo}"
+        nome_provedor = selecionado
+        modelo_em_uso = f"{selecionado} · {modelo}"
     else:
-        modelo_em_uso = "Motor local (regras) — sem chave de API"
-        st.sidebar.warning("Sem chave de API: usando o modo teste.")
+        nome_provedor = (
+            selecionado if selecionado != SELECAO_VAZIA else "Nenhum (motor local)"
+        )
+        modelo_em_uso = "Motor local (regras)"
+        if not chave:
+            st.sidebar.warning("Sem chave de API: usando o motor local.")
+        elif not configurado:
+            st.sidebar.warning(
+                "Escolha o provedor e preencha Base URL e Modelo para usar a API."
+            )
 
 if st.sidebar.button("Limpar conversa", width="stretch"):
     st.session_state.mensagens = []
@@ -1008,14 +1049,14 @@ with aba_chat:
                 )
 
     st.markdown(
-        '<div class="corp-footer">Análise local • IA opcional • Suas chaves nunca são exibidas</div>',
+        '<div class="corp-footer">Análise local • IA opcional • Sua chave não é armazenada</div>',
         unsafe_allow_html=True,
     )
 
 with aba_dados:
     st.subheader("Modelo em uso")
     st.markdown(
-        f'<span class="corp-badge">{"API ativa" if chave_ok else "Motor local"}</span>',
+        f'<span class="corp-badge">{"API ativa" if api_ativa else "Motor local"}</span>',
         unsafe_allow_html=True,
     )
     st.markdown(
@@ -1024,11 +1065,16 @@ with aba_dados:
         f"| Provedor selecionado | {nome_provedor} |\n"
         f"| Modelo selecionado | `{modelo_usado}` |\n"
         f"| Base URL | `{base_usada}` |\n"
-        f"| Chave de API | {'configurada' if chave_ok else 'não informada'} |\n"
+        f"| Chave de API | {'em memória' if chave_ok else 'não informada'} |\n"
         f"| **Em uso agora** | **{modelo_em_uso}** |"
     )
-    if not chave_ok and modo == "Com IA (API)":
-        st.warning("Sem chave, o app responde com o motor de regras local.")
+    if modo == "Com IA (API)" and not api_ativa:
+        if not chave_ok:
+            st.warning("Sem chave, o app responde com o motor de regras local.")
+        else:
+            st.warning(
+                "Escolha o provedor e preencha Base URL e Modelo para usar a API."
+            )
     elif modo == "Teste (sem API)":
         st.caption(
             "O modo teste não chama nenhum modelo externo: as respostas vêm das "

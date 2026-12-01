@@ -66,6 +66,74 @@ def _detalhe_erro(resposta: requests.Response) -> str:
         return ""
 
 
+def explicar_erro_http(
+    status: int, detalhe: str, base_url: str, modelo: str = ""
+) -> str:
+    """Mensagem amigável para um erro HTTP, sem incluir credenciais."""
+    sufixo = f" Detalhe do provedor: {detalhe}." if detalhe else ""
+    if status in (401, 403):
+        return (
+            "Chave de API inválida ou sem permissão. Confira a chave e a Base URL "
+            f"selecionadas (Servidor: {base_url}).{sufixo}"
+        )
+    if status == 404:
+        alvo = f"Modelo ou endpoint não encontrado em {base_url}"
+        if modelo:
+            alvo += f" (modelo: {modelo})"
+        return f"{alvo}.{sufixo}"
+    if status == 429:
+        return (
+            "Limite de requisições do provedor atingido. "
+            f"Tente novamente em instantes.{sufixo}"
+        )
+    return f"Erro {status} ao consultar {base_url}.{sufixo}"
+
+
+def listar_modelos(base_url: str, api_key: str, timeout: int = 20) -> list[str]:
+    """Lista os modelos do provedor via ``GET {base_url}/models``.
+
+    Serve para validar Base URL e chave. A chave é usada apenas no cabeçalho
+    da requisição; nada é gravado em disco ou em cache.
+    """
+    base = (base_url or "").strip().rstrip("/")
+    if not base:
+        raise ErroProvedor("Informe a Base URL para testar a conexão.")
+    if not (api_key or "").strip():
+        raise ErroProvedor("Informe a chave de API para testar a conexão.")
+
+    try:
+        resposta = requests.get(
+            f"{base}/models",
+            headers={"Authorization": f"Bearer {api_key.strip()}"},
+            timeout=timeout,
+        )
+        resposta.raise_for_status()
+    except requests.HTTPError as erro:
+        raise ErroProvedor(
+            explicar_erro_http(
+                erro.response.status_code,
+                _detalhe_erro(erro.response),
+                base,
+            )
+        ) from erro
+    except requests.RequestException as erro:
+        raise ErroProvedor(f"Falha de conexão com {base}: {erro}") from erro
+
+    try:
+        dados = resposta.json()
+    except ValueError as erro:
+        raise ErroProvedor("O provedor não devolveu JSON em /models.") from erro
+
+    itens = dados.get("data") if isinstance(dados, dict) else dados
+    if not isinstance(itens, list):
+        raise ErroProvedor("Resposta inesperada de /models (sem lista de modelos).")
+    return [
+        str(item["id"])
+        for item in itens
+        if isinstance(item, dict) and item.get("id")
+    ]
+
+
 @dataclass
 class Contexto:
     pergunta: str
@@ -105,14 +173,18 @@ class ProvedorOpenAI:
     def __init__(
         self,
         api_key: str,
-        modelo: str = "gpt-4o-mini",
-        base_url: str = "https://api.openai.com/v1",
+        modelo: str,
+        base_url: str,
     ) -> None:
         if not api_key:
             raise ValueError("É necessário informar a chave de API.")
+        if not (modelo or "").strip():
+            raise ValueError("É necessário informar o modelo.")
+        if not (base_url or "").strip():
+            raise ValueError("É necessário informar a Base URL.")
         self.api_key = api_key
-        self.modelo = modelo
-        self.base_url = base_url.rstrip("/")
+        self.modelo = modelo.strip()
+        self.base_url = base_url.strip().rstrip("/")
         self.e_groq = "groq" in self.base_url.lower()
 
     def responder(self, contexto: Contexto) -> dict:
@@ -165,20 +237,7 @@ class ProvedorOpenAI:
         )
 
     def _explicar_erro(self, status: int, detalhe: str) -> str:
-        sufixo = f" Detalhe do provedor: {detalhe}." if detalhe else ""
-        if status in (401, 403):
-            return (
-                "Chave de API inválida ou sem permissão. Confira a chave e a Base URL "
-                f"selecionadas (Servidor: {self.base_url}).{sufixo}"
-            )
-        if status == 404:
-            return (
-                f"Modelo ou endpoint não encontrado em {self.base_url} "
-                f"(modelo: {self.modelo}).{sufixo}"
-            )
-        if status == 429:
-            return f"Limite de requisições do provedor atingido. Tente novamente em instantes.{sufixo}"
-        return f"Erro {status} ao consultar {self.base_url}.{sufixo}"
+        return explicar_erro_http(status, detalhe, self.base_url, self.modelo)
 
     def _montar_contexto(self, contexto: Contexto) -> str:
         partes = [
